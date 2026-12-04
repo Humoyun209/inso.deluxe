@@ -1,6 +1,7 @@
-import InsoCareers from '@/components/InsoCareers';
+import { redirect } from 'next/navigation';
 
 export default async function CareerPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const { lang } = await searchParams;
-  return <InsoCareers lang={lang === 'uz' || lang === 'en' || lang === 'zh' ? lang : 'ru'} />;
+  const targetLang = lang === 'uz' || lang === 'en' || lang === 'zh' ? lang : 'ru';
+  redirect(`/?lang=${targetLang}#career`);
 }

@@ -32,8 +32,10 @@ import InsoLeadership from '@/components/InsoLeadership';
 import InsoCredentials from '@/components/InsoCredentials';
 import InsoScrollPalette from '@/components/InsoScrollPalette';
 import InsoFooter from '@/components/InsoFooter';
-import InsoPartnerContact from '@/components/InsoPartnerContact';
+import InsoPartnerContact, { type InsoPartnerContactHandle } from '@/components/InsoPartnerContact';
 import InsoBusinessLines from '@/components/InsoBusinessLines';
+import InsoCareers from '@/components/InsoCareers';
+import InsoStoryVideo from '@/components/InsoStoryVideo';
 
 // Minimalist, branded language badge aligned with pharma corporate aesthetic (no flags)
 function LanguageBadge({ code, active = false }: { code: Language; active?: boolean }) {
@@ -254,6 +256,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
   const [mobileAccordionBrand, setMobileAccordionBrand] = useState<string | null>('inom');
   const [licensesModalOpen, setLicensesModalOpen] = useState<boolean>(false);
   const [palette, setPalette] = useState<'indigo' | 'emerald'>('indigo');
+  const contactRef = useRef<InsoPartnerContactHandle>(null);
 
   useEffect(() => {
     try {
@@ -383,7 +386,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
               {t.navBrands}
             </a>
             <a
-              href={`/career?lang=${lang}`}
+              href="#career"
               className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
             >
               {t.navCareer}
@@ -560,7 +563,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                         { href: '#about', label: t.navAbout },
                         { href: '#news', label: t.navNews },
                         { href: '#subbrands', label: t.navBrands },
-                        { href: `/career?lang=${lang}`, label: t.navCareer },
+                        { href: '#career', label: t.navCareer },
                       ].map((navItem) => (
                         <a
                           key={navItem.href}
@@ -1094,93 +1097,95 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         id="about"
         className="scroll-mt-20 pt-10 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
       >
-        <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
-          {/* Part 1: Editorial Header — Narrative on Left, Clean Office Photo on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-            {/* Left Column: Heading & Narrative */}
-            <div className="lg:col-span-6 space-y-4">
+        <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
+          {/* Part 1: Split Editorial Header — Title Left, Narrative Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+            <div className="lg:col-span-6 space-y-3">
               <div className="hero-eyebrow text-xs font-semibold text-[var(--inso-badge-color)] uppercase tracking-[0.16em]">
-                <span>
-                  {lang === 'ru'
-                    ? '03 · ИСТОРИЯ INSO'
-                    : lang === 'uz'
-                    ? '03 · INSO TARIXI'
-                    : lang === 'zh'
-                    ? '03 · INSO 发展历程'
-                    : '03 · INSO HISTORY'}
-                </span>
+                <span>{dict.about.badge}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]">
                 <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">{dict.about.title}</em>
               </h2>
-
-              <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-xl">
-                {lang === 'ru'
-                  ? 'В 2017 году мы начали поставлять лекарства в Ташкенте по прямым контрактам с производителями. Сегодня INSO Group объединяет шесть специализированных суббрендов.'
-                  : lang === 'uz'
-                  ? '2017-yilda Toshkentda ishlab chiqaruvchilar bilan bevosita shartnomalar asosida dori yetkazib berishni boshladik. Bugun INSO Group oltita ixtisoslashgan sub-brendni birlashtiradi.'
-                  : lang === 'zh'
-                  ? '2017年，我们以与国际制药厂商直接签署供货协议为起点在塔什干开启业务。如今，INSO Group已凝聚六大高度专业化的子品牌业务线。'
-                  : 'We began supplying medicines in Tashkent in 2017 through direct contracts with manufacturers. Today, INSO Group brings together six specialist brands.'}
-              </p>
             </div>
 
-            {/* Right Column: Clean Office Photo without any badges/plates */}
-            <div className="lg:col-span-6 space-y-3">
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-                <Image
-                  src="/assets/photos/office-entrance.jpg"
-                  alt={
-                    lang === 'ru'
-                      ? 'Главный офис и запуск первых прямых поставок'
-                      : lang === 'uz'
-                      ? 'Bosh ofis va ilk toʻgʻridan-toʻgʻri taʼminot yoʻlga qoʻyilishi'
-                      : lang === 'zh'
-                      ? '总部大厦与首批直供业务启动'
-                      : 'Main headquarters and initial direct supply contracts'
-                  }
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-normal">
-                {lang === 'ru'
-                  ? 'Главный офис и запуск первых прямых поставок'
-                  : lang === 'uz'
-                  ? 'Bosh ofis va ilk toʻgʻridan-toʻgʻri taʼminot yoʻlga qoʻyilishi'
-                  : lang === 'zh'
-                  ? '总部大厦与首批直供业务启动'
-                  : 'Main headquarters and initial direct supply contracts'}
+            <div className="lg:col-span-6 lg:pb-1">
+              <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-xl lg:ml-auto">
+                {dict.about.lead}
               </p>
             </div>
           </div>
 
-          {/* Part 2: Pure Horizontal Timeline on a Single 1px Line */}
-          <div className="border-t border-slate-200 pt-8 sm:pt-10 lg:pt-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
+          {/* Part 2: Wide Cinema Video Frame with Caption & Playback Toggle */}
+          <InsoStoryVideo lang={lang} caption={dict.about.videoCaption} />
+
+          {/* Part 3: Connected Horizontal Timeline (Solid past -> Concentric current -> Dashed future) */}
+          <div className="pt-2 sm:pt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-0">
               {INSO_MILESTONES.map((milestone) => (
                 <div key={milestone.year} className="flex flex-col">
-                  <div
-                    className={`text-2xl sm:text-3xl lg:text-[34px] tracking-tight leading-none ${
-                      milestone.isCurrent
-                        ? 'font-extrabold text-[var(--inso-primary)]'
-                        : milestone.isFuture
-                        ? 'font-medium text-slate-400'
-                        : 'font-bold text-slate-900'
-                    }`}
-                  >
-                    {milestone.year}
+                  {/* Horizontal Connector Rail + Node Dot */}
+                  <div className="hidden lg:flex items-center h-5 mb-4">
+                    {milestone.isCurrent ? (
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 w-5 h-5 rounded-full bg-[var(--inso-bg-surface,#F7F4EE)] border-2 border-[var(--inso-primary)] flex items-center justify-center shrink-0"
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--inso-primary)]" />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className={`relative z-10 w-2.5 h-2.5 rounded-full shrink-0 ${
+                          milestone.isFuture ? 'bg-slate-400' : 'bg-[var(--inso-primary)]'
+                        }`}
+                      />
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`flex-1 h-0 border-t-[1.5px] ${
+                        milestone.isCurrent || milestone.isFuture
+                          ? 'border-dashed border-slate-300'
+                          : 'border-solid border-[var(--inso-primary)]/80'
+                      }`}
+                    />
                   </div>
 
-                  <h3 className="text-[15px] sm:text-base font-bold text-slate-900 mt-3 leading-snug">
-                    {milestone.title[lang]}
-                  </h3>
+                  {/* Mobile / Tablet subtle top rule + dot */}
+                  <div className="flex lg:hidden items-center gap-2.5 mb-3 pt-4 border-t border-slate-200">
+                    <span
+                      aria-hidden="true"
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                        milestone.isFuture ? 'bg-slate-400' : 'bg-[var(--inso-primary)]'
+                      }`}
+                    />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      {milestone.year}
+                    </span>
+                  </div>
 
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {milestone.desc[lang]}
-                  </p>
+                  <div className="lg:pr-7">
+                    <div
+                      className={`hidden lg:block text-2xl sm:text-3xl lg:text-[32px] tracking-tight leading-none tabular-nums ${
+                        milestone.isCurrent
+                          ? 'font-extrabold text-[var(--inso-primary)]'
+                          : milestone.isFuture
+                          ? 'font-semibold text-slate-400'
+                          : 'font-bold text-slate-900'
+                      }`}
+                    >
+                      {milestone.year}
+                    </div>
+
+                    <h3 className="text-[15px] sm:text-base font-bold text-slate-900 lg:mt-3 leading-snug">
+                      {milestone.title[lang]}
+                    </h3>
+
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                      {milestone.desc[lang]}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1217,7 +1222,23 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 07. NEWS & PRESS CENTER (#news) — Social proof before FAQ and contact */}
+      {/* 07. CAREERS & TEAM CULTURE (#career) */}
+      <InsoCareers
+        lang={lang}
+        onApply={(trackTitle) => {
+          contactRef.current?.applyPreset(
+            'career',
+            trackTitle ? `${dict.career.tracksTitle}: ${trackTitle}` : undefined
+          );
+        }}
+      />
+
+      {/* Elegant Hairline Transition Rule */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-px w-full border-t border-slate-200" />
+      </div>
+
+      {/* 08. NEWS & PRESS CENTER (#news) — Social proof before FAQ and contact */}
       <InsoNews lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
@@ -1225,8 +1246,8 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 08. PARTNER FAQ & 09. CONTACT FORM (#faq, #contacts) */}
-      <InsoPartnerContact lang={lang} directMail={directMail} />
+      {/* 09. PARTNER FAQ & 10. CONTACT FORM (#faq, #contacts) */}
+      <InsoPartnerContact ref={contactRef} lang={lang} directMail={directMail} />
 
       {/* FOOTER */}
       <InsoFooter

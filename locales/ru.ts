@@ -46,6 +46,7 @@ export const ru: Dictionary = {
     title: 'От первого контракта до национального холдинга',
     lead: 'В 2017 году мы начали поставлять лекарства в Ташкенте по прямым контрактам с производителями. Сегодня INSO Group объединяет шесть специализированных суббрендов.',
     photoCaption: 'Центральный офис INSO Group в Ташкенте',
+    videoCaption: 'Команда INSO Group в Ташкенте: ежедневная работа, аналитика и партнёрские встречи',
   },
   distribution: {
     badge: '02 · ИНФРАСТРУКТУРА И ЛОГИСТИКА',
@@ -120,7 +121,7 @@ export const ru: Dictionary = {
     },
   },
   news: {
-    badge: '07 · НОВОСТИ И ПРЕСС-ЦЕНТР',
+    badge: '08 · НОВОСТИ И ПРЕСС-ЦЕНТР',
     titleMain: 'События и развитие',
     titleAccent: 'холдинга',
     subtitle:
@@ -129,7 +130,7 @@ export const ru: Dictionary = {
     closeModal: 'Закрыть',
   },
   faq: {
-    badge: '08 · ВОПРОСЫ И ОТВЕТЫ (FAQ)',
+    badge: '09 · ВОПРОСЫ И ОТВЕТЫ (FAQ)',
     titleMain: 'Часто задаваемые',
     titleAccent: 'вопросы',
     subtitle:
@@ -147,7 +148,7 @@ export const ru: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · СВЯЗАТЬСЯ С НАМИ',
+    badge: '10 · СВЯЗАТЬСЯ С НАМИ',
     title: 'Обсудим сотрудничество',
     name: 'Имя и организация',
     contact: 'Почта или телефон для ответа',
@@ -164,6 +165,53 @@ export const ru: Dictionary = {
     formTitle: 'Написать нам',
     phone: 'Телефон и фармаконадзор',
     invalid: 'Заполните имя, обратный контакт и сообщение.',
+  },
+  career: {
+    badge: '07 · КАРЬЕРА В INSO GROUP',
+    titleMain: 'Команда, где растут',
+    titleAccent: 'по результатам и фактам',
+    subtitle:
+      'С 2017 года мы объединяем специалистов в Ташкенте и 13 регионах Узбекистана. Наша цель к 2029 году — стать лучшим работодателем фармацевтической отрасли Центральной Азии.',
+    ctaTitle: 'Присоединяйтесь к команде',
+    ctaDesc:
+      'Открыты позиции в головном офисе в Ташкенте, на центральном GDP-комплексе и в региональных представительствах.',
+    ctaButton: 'Отправить резюме в HR',
+    hrEmailLabel: 'Прямая почта HR: hr@inso.uz',
+    cultureTitle: 'Принципы ежедневной работы команды',
+    practiceLabel: 'Как это работает у нас:',
+    tracksTitle: 'Открытые направления в холдинге',
+    tracksSubtitle: 'Выберите направление — форма отклика сразу откроется с нужной темой.',
+    applyAction: 'Откликнуться',
+    photoTrainingCaption: 'Внутреннее обучение и разбор процессов в офисе INSO Group',
+    photoMentoringCaption: 'Открытый диалог, онбординг и наставничество специалистов',
+    photoOfficeCaption: 'Координация и документооборот в головном офисе в Ташкенте',
+    photoLogisticsCaption: 'Операционная команда центрального GDP-комплекса',
+    tracks: [
+      {
+        id: 'promo',
+        title: 'Медицинская промоция и КАМ',
+        subbrand: 'INOM · Health Biotech · LPS',
+        location: 'Ташкент и 13 регионов',
+      },
+      {
+        id: 'logistics',
+        title: 'GDP-логистика и цепочки поставок',
+        subbrand: 'Neues Leben · Greenwell',
+        location: 'Ташкент (GDP-комплекс)',
+      },
+      {
+        id: 'regulatory',
+        title: 'Регуляторика и регистрация (CTD)',
+        subbrand: 'INSO Service',
+        location: 'Головной офис · Ташкент',
+      },
+      {
+        id: 'international',
+        title: 'Международное развитие и ВЭД',
+        subbrand: 'INSO Group International',
+        location: 'Узбекистан и страны ЦА',
+      },
+    ],
   },
   footer: {
     ctaLead: 'Готовы обсудить',

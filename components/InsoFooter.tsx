@@ -110,12 +110,12 @@ export default function InsoFooter({
               >
                 {t.brands}
               </a>
-              <Link
-                href={`/career?lang=${lang}`}
+              <a
+                href="#career"
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.careers}
-              </Link>
+              </a>
             </nav>
           </div>
 

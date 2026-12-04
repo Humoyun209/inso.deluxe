@@ -46,6 +46,7 @@ export const zh: Dictionary = {
     title: '从首份直签合同到国家级医药控股集团',
     lead: '2017年，我们以与国际制药厂商直接签署供货协议为起点在塔什干开启业务。如今，INSO Group已凝聚六大高度专业化的子品牌业务线。',
     photoCaption: 'INSO Group 塔什干总部大楼',
+    videoCaption: 'INSO Group 塔什干团队：日常运营、专业研判与伙伴协作现场',
   },
   distribution: {
     badge: '02 · 基础设施与仓储物流',
@@ -120,7 +121,7 @@ export const zh: Dictionary = {
     },
   },
   news: {
-    badge: '07 · 新闻与动态',
+    badge: '08 · 新闻与动态',
     titleMain: '集团新闻与',
     titleAccent: '里程碑事件',
     subtitle:
@@ -129,7 +130,7 @@ export const zh: Dictionary = {
     closeModal: '关闭',
   },
   faq: {
-    badge: '08 · 常见问题解答 (FAQ)',
+    badge: '09 · 常见问题解答 (FAQ)',
     titleMain: '合作伙伴',
     titleAccent: '常见问题',
     subtitle:
@@ -147,7 +148,7 @@ export const zh: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · 商务合作与联络',
+    badge: '10 · 商务合作与联络',
     title: '洽谈商务合作',
     name: '姓名与机构名称',
     contact: '回复邮箱或联系电话',
@@ -164,6 +165,52 @@ export const zh: Dictionary = {
     formTitle: '在线致信',
     phone: '咨询热线与药物警戒',
     invalid: '请完整填写您的姓名、联系方式及需求内容。',
+  },
+  career: {
+    badge: '07 · 加入 INSO GROUP',
+    titleMain: '以实干与事实为准则的',
+    titleAccent: '成长型医药团队',
+    subtitle:
+      '自2017年以来，我们在塔什干总部及乌兹别克斯坦13个行政大区持续汇聚专业医药人才。2029年的目标是成为中亚医药行业最具吸引力的雇主品牌。',
+    ctaTitle: '加入我们的成长团队',
+    ctaDesc: '塔什干总部、中央GDP物流园区及各区域办事处常年开放核心专业岗位。',
+    ctaButton: '向HR部门投递简历',
+    hrEmailLabel: 'HR直投邮箱：hr@inso.uz',
+    cultureTitle: '团队日常工作准则',
+    practiceLabel: '我们的工作实践：',
+    tracksTitle: '集团旗下开放职业方向',
+    tracksSubtitle: '选择意向方向，系统将自动跳转至沟通表单并为您预设招聘主题。',
+    applyAction: '申请岗位',
+    photoTrainingCaption: 'INSO Group 总部内部专业培训与业务流程研讨',
+    photoMentoringCaption: '坦诚交流、入职引导与专业导师带教',
+    photoOfficeCaption: '塔什干总部日常运营协同与文件规范流转',
+    photoLogisticsCaption: '塔什干中央 GDP 医药仓储与物流运营团队',
+    tracks: [
+      {
+        id: 'promo',
+        title: '医学学术推广与大客户管理 (KAM)',
+        subbrand: 'INOM · Health Biotech · LPS',
+        location: '塔什干及全国13个大区',
+      },
+      {
+        id: 'logistics',
+        title: 'GDP 医药仓储与冷链供应链',
+        subbrand: 'Neues Leben · Greenwell',
+        location: '塔什干（GDP物流枢纽）',
+      },
+      {
+        id: 'regulatory',
+        title: '药品法规事务与 CTD 注册准入',
+        subbrand: 'INSO Service',
+        location: '集团总部 · 塔什干',
+      },
+      {
+        id: 'international',
+        title: '国际业务拓展与全球采购',
+        subbrand: 'INSO Group International',
+        location: '乌兹别克斯坦及中亚区域',
+      },
+    ],
   },
   footer: {
     ctaLead: '准备好开启',

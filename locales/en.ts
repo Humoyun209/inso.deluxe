@@ -46,6 +46,7 @@ export const en: Dictionary = {
     title: 'From First Contract to a Nationwide Pharma Holding',
     lead: 'We began supplying medicines in Tashkent in 2017 through direct contracts with manufacturers. Today, INSO Group brings together six specialist brands.',
     photoCaption: 'INSO Group Headquarters in Tashkent',
+    videoCaption: 'INSO Group Tashkent team: daily operations, analytics, and partner meetings',
   },
   distribution: {
     badge: '02 · INFRASTRUCTURE & LOGISTICS',
@@ -120,7 +121,7 @@ export const en: Dictionary = {
     },
   },
   news: {
-    badge: '07 · NEWS & MEDIA CENTER',
+    badge: '08 · NEWS & MEDIA CENTER',
     titleMain: 'Corporate News &',
     titleAccent: 'Milestones',
     subtitle:
@@ -129,7 +130,7 @@ export const en: Dictionary = {
     closeModal: 'Close',
   },
   faq: {
-    badge: '08 · FREQUENTLY ASKED QUESTIONS (FAQ)',
+    badge: '09 · FREQUENTLY ASKED QUESTIONS (FAQ)',
     titleMain: 'Frequently Asked',
     titleAccent: 'Questions',
     subtitle:
@@ -147,7 +148,7 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · CONTACT & PARTNERSHIP',
+    badge: '10 · CONTACT & PARTNERSHIP',
     title: 'Discuss a partnership',
     name: 'Name and organisation',
     contact: 'Email or phone for a reply',
@@ -164,6 +165,53 @@ export const en: Dictionary = {
     formTitle: 'Write to us',
     phone: 'Phone and pharmacovigilance',
     invalid: 'Enter your name, contact details and message.',
+  },
+  career: {
+    badge: '07 · CAREERS AT INSO GROUP',
+    titleMain: 'A Team Built on',
+    titleAccent: 'Merit, Facts, and Growth',
+    subtitle:
+      'Since 2017, we have brought together specialists across Tashkent and 13 regions of Uzbekistan. Our 2029 goal is to become the pharmaceutical employer of choice in Central Asia.',
+    ctaTitle: 'Join Our Growing Team',
+    ctaDesc:
+      'Open roles across our Tashkent headquarters, central GDP logistics complex, and regional offices.',
+    ctaButton: 'Apply to HR Department',
+    hrEmailLabel: 'Direct HR email: hr@inso.uz',
+    cultureTitle: 'How Our Team Works Every Day',
+    practiceLabel: 'How we practice this:',
+    tracksTitle: 'Open Career Tracks Across the Holding',
+    tracksSubtitle: 'Select a track to jump directly to the inquiry form with the HR topic pre-selected.',
+    applyAction: 'Apply now',
+    photoTrainingCaption: 'Internal workshops and business-process training at INSO Group HQ',
+    photoMentoringCaption: 'Open dialogue, onboarding, and specialist mentorship',
+    photoOfficeCaption: 'Operations coordination and regulatory workflow in Tashkent',
+    photoLogisticsCaption: 'Operations & GDP warehouse logistics team in Tashkent',
+    tracks: [
+      {
+        id: 'promo',
+        title: 'Medical Promotion & KAM',
+        subbrand: 'INOM · Health Biotech · LPS',
+        location: 'Tashkent & 13 Regions',
+      },
+      {
+        id: 'logistics',
+        title: 'GDP Logistics & Cold Chain',
+        subbrand: 'Neues Leben · Greenwell',
+        location: 'Tashkent (GDP Hub)',
+      },
+      {
+        id: 'regulatory',
+        title: 'Regulatory Affairs & CTD',
+        subbrand: 'INSO Service',
+        location: 'Headquarters · Tashkent',
+      },
+      {
+        id: 'international',
+        title: 'International Business & Sourcing',
+        subbrand: 'INSO Group International',
+        location: 'Uzbekistan & Central Asia',
+      },
+    ],
   },
   footer: {
     ctaLead: 'Ready to discuss',

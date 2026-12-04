@@ -1,383 +1,318 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, Briefcase, Users } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CORE_VALUES, type Language } from '@/lib/insopharm-data';
+import { getDictionary } from '@/locales';
 
 const hrCultureValues = CORE_VALUES.slice(2);
 
-export default function InsoCareers({ lang }: { lang: Language }) {
-  const handleApplyCareerTrack = (title: string) => {
-    window.location.href = 'mailto:hr@inso.uz?subject=' + encodeURIComponent(title);
+const CULTURE_MEDIA = [
+  {
+    src: '/assets/photos/team-training-lps.jpg',
+    objectPosition: 'object-[55%_35%]',
+  },
+  {
+    src: '/assets/photos/office-executive-docs.jpg',
+    objectPosition: 'object-[60%_85%]',
+  },
+  {
+    src: '/assets/photos/team-training-session.jpg',
+    objectPosition: 'object-center',
+  },
+  {
+    src: '/assets/photos/team-specialists-men.jpg',
+    objectPosition: 'object-[50%_20%]',
+  },
+] as const;
+
+export default function InsoCareers({
+  lang,
+  onApply,
+}: {
+  lang: Language;
+  onApply?: (trackTitle?: string) => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const t = getDictionary(lang).career;
+
+  const captions = [
+    t.photoTrainingCaption,
+    t.photoOfficeCaption,
+    t.photoMentoringCaption,
+    t.photoLogisticsCaption,
+  ];
+
+  const handleApply = (trackTitle?: string) => {
+    if (onApply) {
+      onApply(trackTitle);
+      document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const subject = trackTitle ? `INSO Career · ${trackTitle}` : 'INSO Career · CV';
+    window.location.href = `mailto:hr@inso.uz?subject=${encodeURIComponent(subject)}`;
   };
 
+  const activeStepNumber = String(activeIndex + 1).padStart(2, '0');
+
   return (
-    <>
-      <header className="inso-masthead flex items-center justify-between gap-5 px-4 sm:px-8 h-18 sm:h-20 max-w-[1360px] mx-auto w-full">
-        <Link href={`/?lang=${lang}`} className="inline-flex items-center gap-3 font-semibold text-teal-900 group">
-          <span className="text-xl transition-transform group-hover:-translate-x-1">←</span>
-          <Image
-            src="/logos/INSO-Group_A_GROUP_horizontal_black.png"
-            alt="INSO Group"
-            width={160}
-            height={56}
-            priority
-            className="h-10 sm:h-12 md:h-[50px] w-auto object-contain"
-          />
-        </Link>
-        <nav aria-label={{ ru: 'Язык', uz: 'Til', en: 'Language', zh: '语言' }[lang]} className="flex items-center gap-5 text-[16px] font-semibold text-slate-800">
-          {(['ru', 'uz', 'en', 'zh'] as const).map(code => (
-            <Link
-              href={`/career?lang=${code}`}
-              key={code}
-              aria-current={code === lang ? 'page' : undefined}
-              className={code === lang ? 'font-bold text-[#0B3B60] underline underline-offset-4' : 'text-slate-600 hover:text-[#0B3B60] transition-colors'}
+    <section
+      id="career"
+      aria-labelledby="career-title"
+      className="scroll-mt-20 pt-10 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
+    >
+      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
+        {/* =================================================================
+            1. EDITORIAL HERO BANNER (Blended Dark Navy + Right Team Photo)
+           ================================================================= */}
+        <div className="relative rounded-2xl overflow-hidden inso-vision-banner border border-slate-200/40 shadow-xs isolate min-h-[340px] sm:min-h-[380px] grid grid-cols-1 md:grid-cols-12 items-stretch">
+          {/* Right-side blended background photo */}
+          <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-[58%] min-h-[240px] md:min-h-full order-2 md:order-none">
+            <Image
+              src="/assets/photos/team-mentoring-dialogue.jpg"
+              alt={t.photoMentoringCaption}
+              fill
+              sizes="(min-width: 1280px) 780px, (min-width: 768px) 58vw, 100vw"
+              className="object-cover object-center brightness-[0.88]"
+            />
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute inset-0 bg-gradient-to-r from-[var(--inso-midnight,#0A1930)] via-[var(--inso-midnight,#0A1930)]/55 via-30% to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="md:hidden absolute inset-0 bg-gradient-to-b from-[var(--inso-midnight,#0A1930)]/70 via-transparent to-transparent"
+            />
+          </div>
+
+          {/* Left panel with footer-style watermark emblem */}
+          <div className="relative z-10 md:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -bottom-24 -left-16 sm:-bottom-28 sm:-left-12 w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] opacity-[0.05] mix-blend-screen -z-10"
             >
-              {code.toUpperCase()}
-            </Link>
-          ))}
-        </nav>
-      </header>
-      <main
-        id="career"
-        className="relative py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] border-b border-slate-200/80 overflow-hidden"
-      >
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Header Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0D9488] uppercase tracking-wider">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>
-                  {lang === 'ru'
-                    ? 'Карьера в INSO Group · HR-бренд холдинга'
-                    : lang === 'uz'
-                    ? 'INSO Group karyera · Xolding HR-brendi'
-                    : 'Career at INSO Group · Employer Brand'}
-                </span>
-              </div>
+              <Image
+                src="/photos/bg-element.svg"
+                alt=""
+                width={460}
+                height={460}
+                className="w-full h-full object-contain"
+                priority={false}
+              />
+            </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 text-balance leading-[1.15]">
-                {lang === 'ru'
-                  ? 'Строим лучшее место работы в фармацевтической отрасли Центральной Азии'
-                  : lang === 'uz'
-                  ? 'Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish joyini barpo etmoqdamiz'
-                  : 'Building the Best Workplace in Central Asia’s Pharmaceutical Industry'}
-              </h1>
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--inso-dark-accent)]">
+              <span aria-hidden="true" className="h-px w-6 bg-[var(--inso-dark-accent)]" />
+              <span>{t.badge}</span>
+            </div>
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {lang === 'ru'
-                  ? 'С 2017 года команда INSO Group растёт вместе с масштабом бизнеса. Наша цель к 2029 году — стать лучшим работодателем отрасли, где сильные специалисты растут по результатам, опираются на факты и видят реальный вклад своей работы в здоровье пациентов.'
-                  : lang === 'uz'
-                  ? '2017-yildan buyon INSO Group jamoasi biznes miqyosi bilan birga kengayib bormoqda. 2029-yilgacha boʻlgan maqsadimiz — kuchli mutaxassislar natijaga koʻra oʻsadigan, dalillarga tayanadigan va bemorlar salomatligiga real hissa qoʻshadigan sohadagi eng yaxshi ish beruvchiga aylanishdir.'
-                  : 'Since 2017, the INSO Group team has grown alongside our regional footprint. Our 2029 goal is to be the industry’s best employer — where professionals advance on merit, rely on facts, and make a tangible impact on patient health.'}
+            <div className="space-y-4 max-w-xl">
+              <h2
+                id="career-title"
+                className="text-2xl sm:text-3xl lg:text-[36px] leading-[1.15] font-normal tracking-tight text-white text-balance font-serif italic"
+              >
+                <em className="font-serif italic font-normal text-white">
+                  {t.titleMain} {t.titleAccent}
+                </em>
+              </h2>
+
+              <p className="text-sm sm:text-[15px] text-white/75 font-light leading-relaxed max-w-md">
+                {t.ctaDesc}
               </p>
-            </div>
 
-            <div className="lg:col-span-5 flex lg:justify-end">
-              <div className="w-full sm:w-auto p-6 rounded-2xl bg-white border border-slate-200/90 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-extrabold text-[#0B3B60] uppercase tracking-wider">
-                  <Users className="w-4 h-4 text-[#0D9488]" />
-                  <span>
-                    {lang === 'ru'
-                      ? 'Присоединяйтесь к команде'
-                      : lang === 'uz'
-                      ? 'Jamoamizga qoʻshiling'
-                      : 'Join Our Growing Team'}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {lang === 'ru'
-                    ? 'Открыты вакансии в головном офисе в Ташкенте, в 13 региональных представительствах и новых зарубежных офисах.'
-                    : lang === 'uz'
-                    ? 'Toshkentdagi bosh ofisda, 13 ta hududiy vakolatxonada va yangi xorijiy ofislarda boʻsh ish oʻrinlari ochiq.'
-                    : 'Open positions at our Tashkent HQ, across 13 regional offices, and in our new international representative offices.'}
-                </p>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
                 <button
                   type="button"
-                  onClick={() => handleApplyCareerTrack({ ru: 'Резюме', uz: 'Rezyume', en: 'CV', zh: '简历' }[lang])}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B3B60] hover:bg-[#082B47] text-xs font-bold text-white transition-colors cursor-pointer"
+                  onClick={() => handleApply()}
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-[var(--inso-primary)] px-6 py-2.5 text-xs sm:text-sm font-semibold hover:bg-[var(--inso-bg-surface)] transition-colors cursor-pointer shadow-sm group"
                 >
-                  <span>
-                    {lang === 'ru'
-                      ? 'Отправить резюме в HR-департамент'
-                      : lang === 'uz'
-                      ? 'HR boʻlimiga rezyume yuborish'
-                      : 'Submit CV to HR Department'}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{t.ctaButton}</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
-              </div>
-            </div>
-          </div>
 
-          {/* Synthon-Style Editorial People & Culture Diptych (Real INSO Group Warehouse & Quality Specialists) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative lg:col-span-6 min-h-[320px] sm:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900"
-            >
-              <Image
-                src="/assets/photos/team-specialists-men.jpg"
-                alt={
-                  lang === 'ru'
-                    ? 'Специалисты складской GDP-логистики INSO Group в Ташкенте'
-                    : lang === 'uz'
-                    ? 'Toshkentdagi INSO Group GDP-ombor logistikasi mutaxassislari'
-                    : 'INSO Group GDP warehouse logistics specialists in Tashkent'
-                }
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04101E]/90 via-[#04101E]/25 to-transparent" />
-
-              <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#04101E]/75 backdrop-blur-md border border-white/15 font-[family-name:var(--font-mono)] text-[11px] font-semibold text-teal-300">
-                  <span>06 · ЦЕНИМ ЛЮДЕЙ · TASHKENT GDP HUB</span>
-                </span>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 text-white">
-                <div className="text-[12px] font-bold uppercase tracking-[0.18em] text-teal-300">
-                  {lang === 'ru'
-                    ? 'Команда операционной и GDP-логистики'
-                    : lang === 'uz'
-                    ? 'Operatsion va GDP-logistika jamoasi'
-                    : 'Operations & GDP Logistics Team'}
-                </div>
-                <h3 className="mt-1.5 text-xl sm:text-[22px] lg:text-[24px] font-bold tracking-tight text-white leading-snug">
-                  {lang === 'ru'
-                    ? 'Сотрудник для нас — партнёр, а не ресурс: точность, ответственность и взаимное уважение в каждой смене'
-                    : lang === 'uz'
-                    ? 'Xodim biz uchun resurs emas, hamkor: har bir ish smenasida aniqlik, masʼuliyat va oʻzaro hurmat'
-                    : 'Colleagues Are Partners, Not Resources: Precision, Ownership, and Mutual Respect on Every Shift'}
-                </h3>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative lg:col-span-6 min-h-[320px] sm:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900"
-            >
-              <Image
-                src="/assets/photos/team-specialists-women.jpg"
-                alt={
-                  lang === 'ru'
-                    ? 'Специалисты контроля качества и комплектации фармацевтического склада INSO Group'
-                    : lang === 'uz'
-                    ? 'INSO Group farmatsevtika ombori sifat nazorati va komplektatsiya mutaxassislari'
-                    : 'INSO Group pharmaceutical quality control and order fulfillment specialists'
-                }
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04101E]/90 via-[#04101E]/25 to-transparent" />
-
-              <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#04101E]/75 backdrop-blur-md border border-white/15 font-[family-name:var(--font-mono)] text-[11px] font-semibold text-white/90">
-                  <span>01 · БЕРЕЖЁМ ДОВЕРИЕ · QA & GDP</span>
-                </span>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 text-white">
-                <div className="text-[12px] font-bold uppercase tracking-[0.18em] text-teal-300">
-                  {lang === 'ru'
-                    ? 'Контроль качества и фармацевтический порядок'
-                    : lang === 'uz'
-                    ? 'Sifat nazorati va farmatsevtik tartib'
-                    : 'Quality Assurance & Order Fulfillment'}
-                </div>
-                <h3 className="mt-1.5 text-xl sm:text-[22px] lg:text-[24px] font-bold tracking-tight text-white leading-snug">
-                  {lang === 'ru'
-                    ? 'За каждой упаковкой стоит пациент: строгие стандарты комплектации и хранения'
-                    : lang === 'uz'
-                    ? 'Har bir qadoq ortida bemor turadi: saqlash va yetkazib berishning qatʼiy standartlari'
-                    : 'Behind Every Package Is a Patient: Rigorous Standards in Pharmaceutical Handling'}
-                </h3>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* 4 HR Culture Pillars from Teksty dlya sayta Page 7 ("Опираемся на факты", "Доводим до конца", "Видим дальше", "Ценим людей") */}
-          <div className="space-y-4">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#0D9488]">
-              {lang === 'ru'
-                ? 'КУЛЬТУРА РАБОТЫ В INSO GROUP · 4 ПРИНЦИПА КОМАНДЫ С ПРИМЕРАМИ ИЗ ПРАВИЛ ПОВЕДЕНИЯ'
-                : lang === 'uz'
-                ? 'INSO GROUP MEHNAT MADANIYATI · JAMOANING 4 TA AMALIY PRINSIPI'
-                : 'WORKING CULTURE AT INSO GROUP · 4 TEAM PRINCIPLES IN ACTION'}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
-              {hrCultureValues.map((val) => (
-                <div
-                  key={val.id}
-                  className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#0B3B60]/40 p-5 flex flex-col justify-between transition-all shadow-2xs"
+                <a
+                  href="mailto:hr@inso.uz"
+                  className="text-xs sm:text-sm font-medium text-white/80 hover:text-white underline underline-offset-4 decoration-white/30 transition-colors"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
-                      <span className="px-2.5 py-0.5 rounded-md bg-[#0B3B60] text-white font-[family-name:var(--font-mono)] text-xs font-bold">
-                        {val.number}
-                      </span>
-                      <span className="text-[10px] font-extrabold text-[#0D9488] uppercase tracking-wider text-right">
-                        {val.keywords[lang] || val.keywords.en}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3.5 text-base sm:text-lg font-extrabold text-slate-900">
-                      {val.title[lang] || val.title.en}
-                    </h3>
-
-                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                      {val.description[lang] || val.description.en}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-200/70 space-y-1.5">
-                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0B3B60]">
-                      {lang === 'ru'
-                        ? 'Как это работает у нас:'
-                        : lang === 'uz'
-                        ? 'Bizda bu qanday ishlaydi:'
-                        : lang === 'zh'
-                        ? '我们的实践方式：'
-                        : 'How we practice this:'}
-                    </div>
-                    {(val.weDo[lang] || val.weDo.en || val.weDo.ru).slice(0, 2).map((rule, i) => (
-                      <div key={i} className="flex items-start gap-1.5 text-xs text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] shrink-0 mt-0.5" />
-                        <span>{rule}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Open Career Directions Across the Holding */}
-          <div className="rounded-3xl bg-slate-50 border border-slate-200/90 p-5 sm:p-8 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="text-xl sm:text-[22px] lg:text-[24px] font-extrabold text-slate-900">
-                  {lang === 'ru'
-                    ? 'Открытые карьерные направления в субрендах холдинга'
-                    : lang === 'uz'
-                    ? 'Xolding sub-brendlarida ochiq karyera yoʻnalishlari'
-                    : 'Open Career Tracks Across Holding Sub-Brands'}
-                </h3>
-                <p className="text-[15px] sm:text-[16px] text-slate-600">
-                  {lang === 'ru'
-                    ? 'Выберите профильное направление, чтобы отправить отклик напрямую в HR-департамент'
-                    : lang === 'uz'
-                    ? 'HR boʻlimiga toʻgʻridan-toʻgʻri murojaat yuborish uchun yoʻnalishni tanlang'
-                    : 'Select a track below to submit your application directly to our HR team'}
-                </p>
+                  hr@inso.uz
+                </a>
               </div>
-              <span className="font-[family-name:var(--font-mono)] text-xs font-bold text-[#0D9488]">
-                hr@inso.uz · info@inso.uz
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {[
-                {
-                  title:
-                    lang === 'ru'
-                      ? 'Медицинская промоция и КАМ'
-                      : lang === 'uz'
-                      ? 'Tibbiy targʻibot va KAM'
-                      : 'Medical Promotion & KAM',
-                  subbrand: 'INOM · Health Biotech · LPS',
-                  location:
-                    lang === 'ru'
-                      ? 'Ташкент и 13 регионов'
-                      : lang === 'uz'
-                      ? 'Toshkent va 13 viloyat'
-                      : 'Tashkent & 13 Regions',
-                },
-                {
-                  title:
-                    lang === 'ru'
-                      ? 'GDP-логистика и цепочки поставок'
-                      : lang === 'uz'
-                      ? 'GDP-logistika va taʼminot zanjiri'
-                      : 'GDP Logistics & Cold Chain',
-                  subbrand: 'NovaLine · GreenWell',
-                  location:
-                    lang === 'ru'
-                      ? 'Ташкент (GDP-комплекс)'
-                      : lang === 'uz'
-                      ? 'Toshkent (GDP-majmua)'
-                      : 'Tashkent (GDP Hub)',
-                },
-                {
-                  title:
-                    lang === 'ru'
-                      ? 'Регуляторика и регистрация (CTD)'
-                      : lang === 'uz'
-                      ? 'Regulyatorika va roʻyxatdan oʻtkazish'
-                      : 'Regulatory Affairs & CTD',
-                  subbrand: 'INSO Service',
-                  location:
-                    lang === 'ru'
-                      ? 'Головной офис · Ташкент'
-                      : lang === 'uz'
-                      ? 'Bosh ofis · Toshkent'
-                      : 'Headquarters · Tashkent',
-                },
-                {
-                  title:
-                    lang === 'ru'
-                      ? 'Международное развитие и ВЭД'
-                      : lang === 'uz'
-                      ? 'Xalqaro rivojlanish va TIF'
-                      : 'International Business & Sourcing',
-                  subbrand: 'INSO Group International',
-                  location:
-                    lang === 'ru'
-                      ? 'Узбекистан и страны ЦА'
-                      : lang === 'uz'
-                      ? 'Oʻzbekiston va MO davlatlari'
-                      : 'Uzbekistan & Central Asia',
-                },
-              ].map((track) => (
-                <button
-                  key={track.title}
-                  type="button"
-                  onClick={() => handleApplyCareerTrack(track.title)}
-                  className="group text-left p-4 rounded-2xl bg-white hover:bg-[#0B3B60] border border-slate-200/90 hover:border-[#0B3B60] transition-all flex flex-col justify-between gap-3 cursor-pointer shadow-2xs"
-                >
-                  <div>
-                    <div className="text-[11px] font-bold text-[#0D9488] group-hover:text-teal-300 font-[family-name:var(--font-mono)]">
-                      {track.subbrand}
-                    </div>
-                    <div className="mt-1 text-sm font-extrabold text-slate-900 group-hover:text-white leading-snug">
-                      {track.title}
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-slate-100 group-hover:border-white/15 flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-slate-200">
-                    <span>{track.location}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#0D9488] group-hover:text-teal-300 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
-                </button>
-              ))}
             </div>
           </div>
         </div>
-      </main>
-    </>
+
+        {/* =================================================================
+            2. INTERACTIVE CULTURE & LIFE DIPTYCH (Pre-mounted GPU crossfade)
+           ================================================================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Clean Photo Frame + Caption + Thumbnails */}
+          <div className="lg:col-span-6 space-y-4">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-slate-900 border border-slate-200/80 shadow-[0_18px_45px_-24px_rgba(17,36,77,0.22)]">
+              {CULTURE_MEDIA.map((item, idx) => {
+                const active = idx === activeIndex;
+                return (
+                  <Image
+                    key={item.src}
+                    src={item.src}
+                    alt={captions[idx] ?? t.photoTrainingCaption}
+                    fill
+                    loading="eager"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    aria-hidden={!active}
+                    className={`object-cover ${item.objectPosition} will-change-[opacity,transform] transition-[opacity,transform] duration-300 ease-out ${
+                      active
+                        ? 'opacity-100 scale-100 z-10'
+                        : 'opacity-0 scale-[1.015] z-0 pointer-events-none'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-0.5">
+              <p className="text-xs sm:text-sm text-slate-600 font-normal flex items-baseline gap-2.5 min-h-[2.5rem] sm:min-h-[1.5rem]">
+                <span className="font-bold text-[var(--inso-primary)] tabular-nums shrink-0">
+                  {activeStepNumber}
+                </span>
+                <span>{captions[activeIndex]}</span>
+              </p>
+
+              {/* Compact Interactive Thumbnails */}
+              <div className="flex items-center gap-2 shrink-0">
+                {CULTURE_MEDIA.map((item, idx) => {
+                  const active = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={hrCultureValues[idx]?.title[lang] ?? `Culture ${idx + 1}`}
+                      aria-pressed={active}
+                      className={`relative w-12 h-9 rounded-md overflow-hidden border transition-opacity cursor-pointer ${
+                        active
+                          ? 'border-2 border-[var(--inso-primary)] opacity-100 shadow-xs'
+                          : 'border-slate-200 opacity-60 hover:opacity-95'
+                      }`}
+                    >
+                      <Image
+                        src={item.src}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        className={`object-cover ${item.objectPosition}`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: 4 Editorial Serif Rows (Fixed min-height prevents ResizeObserver thrashing) */}
+          <div className="lg:col-span-6 lg:min-h-[360px] flex flex-col justify-center">
+            <div className="divide-y divide-[var(--inso-border-subtle)]">
+              {hrCultureValues.map((val, idx) => {
+                const active = idx === activeIndex;
+                const num = String(idx + 1).padStart(2, '0');
+                return (
+                  <button
+                    key={val.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-expanded={active}
+                    className="w-full text-left py-4 sm:py-5 group cursor-pointer"
+                  >
+                    <div
+                      className={`pl-4 sm:pl-5 border-l-[3px] transition-colors duration-200 ${
+                        active
+                          ? 'border-[var(--inso-primary)]'
+                          : 'border-transparent group-hover:border-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-baseline gap-3.5 min-w-0">
+                        <span
+                          className={`text-xs font-semibold tabular-nums transition-colors duration-200 shrink-0 ${
+                            active
+                              ? 'text-[var(--inso-primary)]'
+                              : 'text-slate-400 group-hover:text-slate-600'
+                          }`}
+                        >
+                          {num}
+                        </span>
+                        <span
+                          className={`font-serif italic text-xl sm:text-[22px] tracking-tight transition-colors duration-200 ${
+                            active
+                              ? 'text-[var(--inso-accent-italic)] font-normal'
+                              : 'text-slate-500 group-hover:text-slate-800 font-normal'
+                          }`}
+                        >
+                          {val.title[lang] || val.title.en}
+                        </span>
+                      </div>
+
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                          active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="pl-7 pt-2 text-sm text-slate-600 leading-relaxed font-normal max-w-md">
+                            {val.description[lang] || val.description.en}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* =================================================================
+            3. OPEN CAREER TRACKS (4 Clean White Cards with Circular Arrow)
+           ================================================================= */}
+        <div className="space-y-6 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <h3 className="text-xl sm:text-2xl lg:text-[26px] font-serif italic font-normal tracking-tight text-[var(--inso-accent-italic)]">
+              {t.tracksTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-500 font-normal">
+              {t.tracksSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {t.tracks.map((track) => (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => handleApply(track.title)}
+                className="group text-left p-5 sm:p-6 rounded-2xl bg-white hover:bg-white border border-[var(--inso-border-subtle)] hover:border-[var(--inso-primary)]/50 transition-all flex flex-col justify-between gap-6 cursor-pointer shadow-[0_6px_20px_-14px_rgba(17,36,77,0.14)] hover:shadow-[0_14px_30px_-14px_rgba(17,36,77,0.22)]"
+              >
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--inso-primary)]/80">
+                    {track.subbrand}
+                  </div>
+                  <div className="text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[var(--inso-primary)] transition-colors leading-snug">
+                    {track.title}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <span className="text-xs text-slate-500 font-normal">
+                    {track.location}
+                  </span>
+                  <span className="w-8 h-8 rounded-full border border-slate-200 group-hover:border-[var(--inso-primary)] group-hover:bg-[var(--inso-primary)] text-[var(--inso-primary)] group-hover:text-white flex items-center justify-center transition-all shrink-0">
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

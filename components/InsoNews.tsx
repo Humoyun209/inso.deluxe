@@ -101,12 +101,12 @@ export const INSO_NEWS: NewsItem[] = [
       en: '2 min',
       zh: '2分钟',
     },
-    image: '/assets/photos/partner-meeting.jpg',
+    image: '/assets/photos/partner-negotiation-1.jpg',
     imageAlt: {
-      ru: 'Подписание соглашений с европейскими фармацевтическими партнерами',
-      uz: 'Yevropa farmatsevtika hamkorlari bilan bitimlar imzolanishi',
-      en: 'Signing ceremonies with European pharmaceutical manufacturers',
-      zh: '与欧洲制药企业正式签署独家分销战略合作协议',
+      ru: 'Переговоры руководства INSO Group по международным контрактам',
+      uz: 'INSO Group rahbariyatining xalqaro shartnomalar boʻyicha muzokaralari',
+      en: 'INSO Group leadership negotiating international distribution agreements',
+      zh: 'INSO Group 管理层就国际分销合作协议开展商务会谈',
     },
     title: {
       ru: 'Подписаны прямые дистрибьюторские контракты с 12 европейскими производителями',

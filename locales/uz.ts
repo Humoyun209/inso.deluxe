@@ -46,6 +46,7 @@ export const uz: Dictionary = {
     title: 'Ilk distribyutsiya shartnomasidan milliy farmxoldinggacha',
     lead: '2017-yilda Toshkentda ishlab chiqaruvchilar bilan bevosita shartnomalar asosida dori yetkazib berishni boshladik. Bugun INSO Group oltita ixtisoslashgan sub-brendni birlashtiradi.',
     photoCaption: 'INSO Groupning Toshkentdagi bosh ofisi',
+    videoCaption: 'INSO Group Toshkent jamoasi: kundalik ish jarayoni, tahlil va hamkorlik uchrashuvlari',
   },
   distribution: {
     badge: '02 · INFRATUZILMA VA LOGISTIKA',
@@ -120,7 +121,7 @@ export const uz: Dictionary = {
     },
   },
   news: {
-    badge: '07 · YANGILIKLAR VA MATBUOT MARKAZI',
+    badge: '08 · YANGILIKLAR VA MATBUOT MARKAZI',
     titleMain: 'Xoldingning muhim voqealari va',
     titleAccent: 'rivojlanishi',
     subtitle:
@@ -129,7 +130,7 @@ export const uz: Dictionary = {
     closeModal: 'Yopish',
   },
   faq: {
-    badge: '08 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
+    badge: '09 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
     titleMain: 'Hamkorlar uchun muhim',
     titleAccent: 'savollar',
     subtitle:
@@ -147,7 +148,7 @@ export const uz: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · ALOQA VA HAMKORLIK',
+    badge: '10 · ALOQA VA HAMKORLIK',
     title: 'Hamkorlikni muhokama qilaylik',
     name: 'Ism va tashkilot',
     contact: 'Javob uchun email yoki telefon',
@@ -164,6 +165,53 @@ export const uz: Dictionary = {
     formTitle: 'Bizga yozing',
     phone: 'Telefon va farmakonazorat',
     invalid: 'Ism, aloqa maʼlumoti va xabarni kiriting.',
+  },
+  career: {
+    badge: '07 · INSO GROUP KARYERASI',
+    titleMain: 'Natija va dalillar asosida',
+    titleAccent: 'oʻsadigan jamoa',
+    subtitle:
+      '2017-yildan buyon Toshkent va Oʻzbekistonning 13 ta hududida kuchli mutaxassislarni birlashtiramiz. 2029-yilgacha maqsadimiz — Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish beruvchiga aylanish.',
+    ctaTitle: 'Jamoamizga qoʻshiling',
+    ctaDesc:
+      'Toshkentdagi bosh ofis, markaziy GDP-majmua va hududiy vakolatxonalarda boʻsh ish oʻrinlari ochiq.',
+    ctaButton: 'HR boʻlimiga murojaat qilish',
+    hrEmailLabel: 'HR elektron pochtasi: hr@inso.uz',
+    cultureTitle: 'Jamoamizning kundalik ish prinsiplari',
+    practiceLabel: 'Bizda bu qanday ishlaydi:',
+    tracksTitle: 'Xoldingdagi ochiq yoʻnalishlar',
+    tracksSubtitle: 'Yoʻnalishni tanlang — murojaat shakli kerakli mavzu bilan ochiladi.',
+    applyAction: 'Ariza topshirish',
+    photoTrainingCaption: 'INSO Group ofisida ichki oʻquv mashgʻulotlari va jarayonlar tahlili',
+    photoMentoringCaption: 'Ochiq muloqot, adaptatsiya va mutaxassislarga ustozlik',
+    photoOfficeCaption: 'Toshkentdagi bosh ofisda hujjat aylanishi va muvofiqlashtirish',
+    photoLogisticsCaption: 'Markaziy GDP-majmuaning operatsion logistika jamoasi',
+    tracks: [
+      {
+        id: 'promo',
+        title: 'Tibbiy targʻibot va KAM',
+        subbrand: 'INOM · Health Biotech · LPS',
+        location: 'Toshkent va 13 viloyat',
+      },
+      {
+        id: 'logistics',
+        title: 'GDP-logistika va taʼminot zanjiri',
+        subbrand: 'Neues Leben · Greenwell',
+        location: 'Toshkent (GDP-majmua)',
+      },
+      {
+        id: 'regulatory',
+        title: 'Regulyatorika va roʻyxatdan oʻtkazish (CTD)',
+        subbrand: 'INSO Service',
+        location: 'Bosh ofis · Toshkent',
+      },
+      {
+        id: 'international',
+        title: 'Xalqaro rivojlanish va TIF',
+        subbrand: 'INSO Group International',
+        location: 'Oʻzbekiston va Markaziy Osiyo',
+      },
+    ],
   },
   footer: {
     ctaLead: 'Hamkorlikni muhokama qilishga',

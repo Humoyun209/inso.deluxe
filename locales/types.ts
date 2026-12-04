@@ -44,6 +44,7 @@ export interface AboutLocale {
   title: string;
   lead: string;
   photoCaption: string;
+  videoCaption: string;
 }
 
 export interface DistributionLocale {
@@ -142,6 +143,34 @@ export interface FaqLocale {
   };
 }
 
+export interface CareerTrackLocale {
+  id: string;
+  title: string;
+  subbrand: string;
+  location: string;
+}
+
+export interface CareerLocale {
+  badge: string;
+  titleMain: string;
+  titleAccent: string;
+  subtitle: string;
+  ctaTitle: string;
+  ctaDesc: string;
+  ctaButton: string;
+  hrEmailLabel: string;
+  cultureTitle: string;
+  practiceLabel: string;
+  tracksTitle: string;
+  tracksSubtitle: string;
+  applyAction: string;
+  photoTrainingCaption: string;
+  photoMentoringCaption: string;
+  photoOfficeCaption: string;
+  photoLogisticsCaption: string;
+  tracks: CareerTrackLocale[];
+}
+
 export interface ContactLocale {
   badge: string;
   title: string;
@@ -214,6 +243,7 @@ export interface Dictionary {
   news: NewsLocale;
   faq: FaqLocale;
   contact: ContactLocale;
+  career: CareerLocale;
   footer: FooterLocale;
   map: MapLocale;
 }

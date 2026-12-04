@@ -3,21 +3,44 @@
 import Image from 'next/image';
 import InsoTopicSelect from './InsoTopicSelect';
 import InsoPartnerFaq from './InsoPartnerFaq';
-import { useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { ArrowUpRight, MapPin, Phone, Mail } from 'lucide-react';
 import { sendInquiry } from '@/app/actions/send-inquiry';
 import { inquiryTopics, type InquiryTopic } from '@/lib/inquiries';
 import type { Language } from '@/lib/insopharm-data';
 import { getDictionary } from '@/locales';
 
-export default function InsoPartnerContact({ lang, directMail }: { lang: Language; directMail: boolean }) {
+export interface InsoPartnerContactHandle {
+  applyPreset: (topic: InquiryTopic, message?: string) => void;
+}
+
+const InsoPartnerContact = forwardRef<
+  InsoPartnerContactHandle,
+  {
+    lang: Language;
+    directMail: boolean;
+  }
+>(function InsoPartnerContact({ lang, directMail }, ref) {
   const t = getDictionary(lang).contact;
   const [topic, setTopic] = useState<InquiryTopic>('distribution');
   const [status, setStatus] = useState<'idle' | 'pending' | 'ok' | 'error' | 'invalid'>('idle');
   const attempt = useRef<{ payload: string; id: string } | null>(null);
   const department = inquiryTopics[topic];
   const nameInput = useRef<HTMLInputElement>(null);
+  const messageInput = useRef<HTMLTextAreaElement>(null);
   const field = 'mt-1.5 block w-full rounded-xl border border-[var(--inso-border-subtle)] bg-white px-3.5 py-3 text-base font-normal text-slate-900 focus:outline-[var(--inso-primary)]';
+
+  useImperativeHandle(ref, () => ({
+    applyPreset(nextTopic, presetMessage) {
+      if (status === 'pending') return;
+      setTopic(nextTopic);
+      setStatus('idle');
+      if (presetMessage && messageInput.current) {
+        messageInput.current.value = presetMessage;
+      }
+      nameInput.current?.focus({ preventScroll: true });
+    },
+  }), [status]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,6 +100,16 @@ export default function InsoPartnerContact({ lang, directMail }: { lang: Languag
               </div>
             </div>
 
+            <div className="mt-6 relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-[var(--inso-border-subtle)]">
+              <Image
+                src="/assets/photos/partner-negotiation-2.jpg"
+                alt={t.address}
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover object-center"
+              />
+            </div>
+
           </div>
           <form id="inquiry-form" onSubmit={submit} onChange={() => { if (status !== 'pending') setStatus('idle'); }}
             className="partner-form relative overflow-hidden isolate min-w-0 scroll-mt-24 rounded-3xl p-5 text-[var(--inso-heading-text)] sm:p-8">
@@ -99,7 +132,7 @@ export default function InsoPartnerContact({ lang, directMail }: { lang: Languag
                 <label>{t.name}<input ref={nameInput} name="name" required maxLength={120} autoComplete="name" className={field} /></label>
                 <label>{t.contact}<input name="contact" required maxLength={160} className={field} /></label>
                 <InsoTopicSelect label={t.topic} lang={lang} value={topic} onChange={next => { setTopic(next); setStatus('idle'); }} />
-                <label>{t.message}<textarea name="message" required maxLength={2000} rows={3} className={field} /></label>
+                <label>{t.message}<textarea ref={messageInput} name="message" required maxLength={2000} rows={3} className={field} /></label>
                 <a href={`mailto:${department.email}`} className="w-fit text-sm underline underline-offset-4">{department.email}</a>
                 {!directMail && <p className="text-sm font-normal text-slate-600">{t.hint}</p>}
                 <button className="inso-action w-fit cursor-pointer rounded-full px-6 py-3 font-semibold disabled:opacity-60">{status === 'pending' ? t.pending : directMail ? t.send : t.draft}</button>
@@ -110,4 +143,6 @@ export default function InsoPartnerContact({ lang, directMail }: { lang: Languag
       </section>
     </>
   );
-}
+});
+
+export default InsoPartnerContact;

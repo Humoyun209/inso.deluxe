@@ -522,11 +522,13 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'ПРОФЕССИОНАЛИЗМ',
       uz: 'PROFESSIONALLIK',
       en: 'PROFESSIONALISM',
+      zh: '专业精神',
     },
     description: {
       ru: 'Знаем своё дело и смело отстаиваем позицию: решает аргумент, а не статус.',
       uz: 'Oʻz ishimizni puxta bilamiz va fikrimizni dadil himoya qilamiz: unvon emas, dalil hal qiladi.',
       en: 'We know our craft and stand our ground: the argument decides, not the rank.',
+      zh: '深耕专业并敢于坚持正确立场：靠论据说话，而非靠职级压人。',
     },
     weDo: {
       ru: [
@@ -543,6 +545,11 @@ export const CORE_VALUES: CoreValueItem[] = [
         'Bring data and verified facts to discussions rather than opinions',
         'Voice disagreement openly with arguments — including to leadership',
         'Acknowledge when facts prove us wrong and update our decision',
+      ],
+      zh: [
+        '带着具体数据与事实参与讨论，而不是仅凭主观臆断',
+        '有理有据地坦诚表达不同意见，包括向管理层建言',
+        '当事实证明原有判断有误时勇于承认并及时调整决策',
       ],
     },
     weDont: {
@@ -579,11 +586,13 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'ЦЕЛЕУСТРЕМЛЁННОСТЬ',
       uz: 'MAQSADGA INTILISH',
       en: 'DRIVE',
+      zh: '执行力',
     },
     description: {
       ru: 'Действуем быстро, настойчиво идём к цели и не бросаем начатое на полпути.',
       uz: 'Tez harakat qilamiz, maqsad sari qatʼiyat bilan boramiz va boshlagan ishni yarim yoʻlda tashlamaymiz.',
       en: 'We move fast, pursue the goal with persistence and never leave work half-done.',
+      zh: '行动敏捷、持之以恒地推进目标，绝不半途而废。',
     },
     weDo: {
       ru: [
@@ -600,6 +609,11 @@ export const CORE_VALUES: CoreValueItem[] = [
         'Make decisions as soon as facts are sufficient without waiting for perfect conditions',
         'Set a measurable target and timeline for every initiative',
         'Drive projects to real market results, not just status reports',
+      ],
+      zh: [
+        '一旦事实和依据充分即果断决策，不空等完美条件',
+        '为每项工作设定可衡量的目标与明确时间节点',
+        '追求真实的业务落地成果，而不仅仅是提交汇报材料',
       ],
     },
     weDont: {
@@ -636,11 +650,13 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'ИННОВАЦИИ',
       uz: 'INNOVATSIYA',
       en: 'INNOVATION',
+      zh: '创新进取',
     },
     description: {
       ru: 'Смотрим дальше рынка и первыми внедряем новое — то, что работает на годы, а не на сезон.',
       uz: 'Bozordan bir qadam oldinda yuramiz va yangilikni birinchilardan boʻlib joriy qilamiz — bir mavsumga emas, yillarga moʻljallab.',
       en: 'We look beyond the market and are first to put new ideas to work — built for years, not for a season.',
+      zh: '前瞻市场趋势并率先落地新思路——打造经得起多年检验的长效方案。',
     },
     weDo: {
       ru: [
@@ -657,6 +673,11 @@ export const CORE_VALUES: CoreValueItem[] = [
         'Scout new molecules, markets, and partners ahead of the competition',
         'Test innovations iteratively: pilot, measure, scale',
         'Adopt digital tools where they save real time for our teams and partners',
+      ],
+      zh: [
+        '领先于市场竞争对手挖掘潜力药品、新市场与优质合作伙伴',
+        '以小步快跑的方式验证创新：试点、评估、规模化复制',
+        '在真正能够为团队节省时间的环节积极引入数字化与智能化工具',
       ],
     },
     weDont: {
@@ -693,11 +714,13 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'УВАЖЕНИЕ',
       uz: 'HURMAT',
       en: 'RESPECT',
+      zh: '尊重关怀',
     },
     description: {
       ru: 'Ведём личным примером, справедливы и человечны: сотрудник для нас — партнёр, а не ресурс.',
       uz: 'Oʻz namunamiz bilan yetaklaymiz, adolatli va insonparvarmiz: xodim biz uchun resurs emas, hamkor.',
       en: 'We lead by example and treat people fairly and humanely: our colleagues are partners, not resources.',
+      zh: '以身作则、公平待人：每一位员工都是并肩前行的事业伙伴，而非简单的消耗性资源。',
     },
     weDo: {
       ru: [
@@ -714,6 +737,11 @@ export const CORE_VALUES: CoreValueItem[] = [
         'Explain the rationale behind decisions rather than merely announcing them',
         'Evaluate colleagues by transparent, consistent standards',
         'Give regular constructive feedback and recognize every person’s contribution',
+      ],
+      zh: [
+        '不仅公布决策结果，更坦诚说明决策背后的考量与原因',
+        '以统一、透明且清晰的评估标准衡量团队成员的工作表现',
+        '定期提供建设性反馈，并真诚肯定每个人的专业贡献',
       ],
     },
     weDont: {
