@@ -372,7 +372,7 @@ export default function InsoPartnerFaq({
         {/* =================================================================
             2. CATEGORY FILTER TABS
            ================================================================= */}
-        <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-200">
+        <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[var(--inso-border-subtle)]">
           {(
             [
               'logistics',
@@ -391,16 +391,16 @@ export default function InsoPartnerFaq({
                 key={catKey}
                 type="button"
                 onClick={() => setSelectedCategory(catKey)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-2 ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-2 border ${
                   active
-                    ? 'bg-[var(--inso-primary)] text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
+                    ? 'bg-[var(--inso-primary)] border-[var(--inso-primary)] text-white shadow-xs'
+                    : 'bg-white/80 border-[var(--inso-border-subtle)] text-slate-600 hover:bg-white hover:text-slate-900'
                 }`}
               >
                 <span>{categories[catKey][lang]}</span>
                 <span
                   className={`text-[11px] px-1.5 py-0.2 rounded-full ${
-                    active ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-500'
+                    active ? 'bg-white/20 text-white' : 'bg-[var(--inso-bg-surface)] text-slate-500'
                   }`}
                 >
                   {count}
@@ -413,7 +413,7 @@ export default function InsoPartnerFaq({
         {/* =================================================================
             3. ACCORDION LIST (13 Deep B2B Questions with Clean 1px Separators)
            ================================================================= */}
-        <div className="border-t border-slate-200 divide-y divide-slate-200">
+        <div className="border-t border-[var(--inso-border-subtle)] divide-y divide-[var(--inso-border-subtle)]">
           {filteredItems.map((item, index) => {
             const isOpen = openIds.has(item.id);
             const numStr = String(index + 1).padStart(2, '0');
@@ -436,10 +436,10 @@ export default function InsoPartnerFaq({
                   </div>
 
                   <span
-                    className={`size-8 rounded-full border border-slate-200 flex items-center justify-center shrink-0 text-slate-600 transition-all duration-200 ${
+                    className={`size-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
                       isOpen
                         ? 'bg-[var(--inso-primary)] text-white border-[var(--inso-primary)] rotate-45'
-                        : 'bg-slate-50 group-hover:bg-slate-100'
+                        : 'bg-white/85 border-[var(--inso-border-subtle)] text-slate-600 group-hover:bg-white'
                     }`}
                   >
                     <Plus className="w-4 h-4" />
@@ -497,7 +497,7 @@ export default function InsoPartnerFaq({
         {/* =================================================================
             4. BOTTOM CTA BAR (Still have questions?)
            ================================================================= */}
-        <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="rounded-2xl bg-white/85 border border-[var(--inso-border-subtle)] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xs">
           <div className="space-y-1 max-w-xl">
             <h4 className="text-base sm:text-lg font-bold text-slate-900">
               {t.needConsult}
@@ -511,7 +511,7 @@ export default function InsoPartnerFaq({
             href="#contacts"
             className="inso-action inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 shadow-xs"
           >
-            <Send className="w-3.5 h-3.5 text-teal-300" />
+            <Send className="w-3.5 h-3.5 text-current opacity-85" />
             <span>{t.askQuestion}</span>
           </a>
         </div>

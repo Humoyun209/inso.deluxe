@@ -77,7 +77,7 @@ const InsoPartnerContact = forwardRef<
         nameInput.current?.focus({ preventScroll: true });
       }} />
       <section id="contacts" aria-labelledby="partner-contact-title" className="scroll-mt-18 px-4 pb-12 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="mx-auto grid max-w-[1216px] items-center gap-6 border-t border-[var(--inso-border-subtle)] pt-10 text-[var(--inso-heading-text)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-14">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-8 border-t border-[var(--inso-border-subtle)] pt-10 text-[var(--inso-heading-text)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-14">
           <div className="min-w-0">
             <div className="hero-eyebrow text-xs font-semibold text-[var(--inso-badge-color)] uppercase tracking-[0.16em] mb-3">
               <span>{t.badge}</span>

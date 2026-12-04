@@ -121,7 +121,7 @@ export const en: Dictionary = {
     },
   },
   news: {
-    badge: '07 · NEWS & MEDIA CENTER',
+    badge: '06 · NEWS & MEDIA CENTER',
     titleMain: 'Corporate News &',
     titleAccent: 'Milestones',
     subtitle:
@@ -167,7 +167,7 @@ export const en: Dictionary = {
     invalid: 'Enter your name, contact details and message.',
   },
   career: {
-    badge: '06 · CAREERS & VALUES AT INSO',
+    badge: '07 · CAREERS & VALUES AT INSO',
     titleMain: 'A Team Built on',
     titleAccent: 'Merit, Facts, and Growth',
     subtitle:

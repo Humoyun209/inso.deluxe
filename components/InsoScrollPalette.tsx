@@ -3,22 +3,21 @@ import { useEffect, useRef, type ReactNode } from 'react';
 const indigoTones: Record<string, string> = {
   credentials: '#F7F4EE',
   about: '#F5F2EA',
-  values: '#F7F4EE',
-  leadership: '#F6F3EC',
-  career: '#F7F4EE',
   subbrands: '#F7F4EE',
+  leadership: '#F6F3EC',
   news: '#F5F2EA',
-  faq: '#F7F4EE',
-  contacts: '#F5F2EA',
+  career: '#F7F4EE',
+  faq: '#F5F2EA',
+  contacts: '#F7F4EE',
 };
 
 const emeraldTones: Record<string, string> = {
   credentials: '#daf0ea',
   about: '#eef5f3',
-  values: '#e2eff0',
-  leadership: '#eaf4f0',
-  career: '#e8f3ef',
   subbrands: '#e8f2ef',
+  leadership: '#eaf4f0',
+  news: '#eef5f3',
+  career: '#e8f3ef',
   faq: '#e2eff4',
   contacts: '#e3f0ec',
 };

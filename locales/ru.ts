@@ -121,7 +121,7 @@ export const ru: Dictionary = {
     },
   },
   news: {
-    badge: '07 · НОВОСТИ И ПРЕСС-ЦЕНТР',
+    badge: '06 · НОВОСТИ И ПРЕСС-ЦЕНТР',
     titleMain: 'События и развитие',
     titleAccent: 'холдинга',
     subtitle:
@@ -167,7 +167,7 @@ export const ru: Dictionary = {
     invalid: 'Заполните имя, обратный контакт и сообщение.',
   },
   career: {
-    badge: '06 · КАРЬЕРА И ЦЕННОСТИ INSO',
+    badge: '07 · КАРЬЕРА И ЦЕННОСТИ INSO',
     titleMain: 'Команда, где растут',
     titleAccent: 'по результатам и фактам',
     subtitle:

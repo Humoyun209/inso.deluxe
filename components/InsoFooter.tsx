@@ -34,7 +34,7 @@ export default function InsoFooter({
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* =================================================================
             1. ВЕРХНЯЯ ЧАСТЬ: МИНИМАЛИСТИЧНАЯ СТРОКА CTA
            ================================================================= */}

@@ -361,7 +361,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             />
           </motion.a>
 
-          {/* Zone 2: Main Menu on Header: О нас, Новости, Бренды, Карьера */}
+          {/* Zone 2: Main Menu on Header: О нас, Бренды, Новости, Карьера */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-7 xl:gap-8 text-[16px] font-semibold text-slate-800"
@@ -373,16 +373,16 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
               {t.navAbout}
             </a>
             <a
-              href="#news"
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
-            >
-              {t.navNews}
-            </a>
-            <a
               href="#subbrands"
               className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
             >
               {t.navBrands}
+            </a>
+            <a
+              href="#news"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
+            >
+              {t.navNews}
             </a>
             <a
               href="#career"
@@ -560,8 +560,8 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                     <div className="grid grid-cols-2 gap-2">
                       {[
                         { href: '#about', label: t.navAbout },
-                        { href: '#news', label: t.navNews },
                         { href: '#subbrands', label: t.navBrands },
+                        { href: '#news', label: t.navNews },
                         { href: '#career', label: t.navCareer },
                       ].map((navItem) => (
                         <a
@@ -1086,7 +1086,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
       {/* Elegant Hairline Transition Rule */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
       {/* =====================================================================
@@ -1194,7 +1194,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
       {/* Elegant Hairline Transition Rule */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
       {/* 04. SUBBRANDS & BUSINESS LINES (#subbrands, #brands) */}
@@ -1202,7 +1202,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
       {/* Elegant Hairline Transition Rule */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
       {/* 05. LEADERSHIP (#leadership) */}
@@ -1210,10 +1210,18 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
       {/* Elegant Hairline Transition Rule */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
-      {/* 06. CAREERS & ALL 6 VALUES (#career, #values) */}
+      {/* 06. NEWS & PRESS CENTER (#news) — Business momentum after leadership */}
+      <InsoNews lang={lang} />
+
+      {/* Elegant Hairline Transition Rule */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
+      </div>
+
+      {/* 07. CAREERS & ALL 6 VALUES (#career, #values) */}
       <InsoCareers
         lang={lang}
         onApply={(trackTitle) => {
@@ -1226,15 +1234,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
       {/* Elegant Hairline Transition Rule */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
-      </div>
-
-      {/* 07. NEWS & PRESS CENTER (#news) — Social proof before FAQ and contact */}
-      <InsoNews lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
+        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
       {/* 08. PARTNER FAQ & 09. CONTACT FORM (#faq, #contacts) */}

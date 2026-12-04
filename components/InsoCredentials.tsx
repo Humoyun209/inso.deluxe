@@ -39,7 +39,7 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left Column: Clean, Unobstructed Warehouse Photo (7 Cols) */}
           <div className="lg:col-span-7 space-y-3.5">
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-[var(--inso-border-subtle)]">
               <Image
                 src="/assets/pharma/sklad2.webp"
                 alt={t.photoCaption}
@@ -93,7 +93,7 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
             </div>
 
             {/* Subtle Hairline Divider between right blocks */}
-            <div className="my-8 lg:my-10 border-t border-slate-200" />
+            <div className="my-8 lg:my-10 border-t border-[var(--inso-border-subtle)]" />
 
             {/* Block 2: Nationwide Delivery */}
             <div className="space-y-3">
@@ -122,10 +122,10 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
         {/* =================================================================
             3. KEY METRICS ROW (Clean, Frameless, Pure Swiss Typography)
            ================================================================= */}
-        <div className="border-y border-slate-200 py-8 lg:py-10">
+        <div className="border-y border-[var(--inso-border-subtle)] py-8 lg:py-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
             {/* Metric 1 */}
-            <div className="md:pr-8 md:border-r border-slate-200">
+            <div className="md:pr-8 md:border-r border-[var(--inso-border-subtle)]">
               <div className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight leading-none">
                 {t.metric1Val}
               </div>
@@ -135,7 +135,7 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
             </div>
 
             {/* Metric 2 */}
-            <div className="md:px-8 md:border-r border-slate-200">
+            <div className="md:px-8 md:border-r border-[var(--inso-border-subtle)]">
               <div className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight leading-none">
                 {t.metric2Val}
               </div>

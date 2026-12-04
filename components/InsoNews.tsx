@@ -272,7 +272,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
             >
               <div>
                 {/* Clean, Unobstructed Photograph */}
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 mb-4 sm:mb-5">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-[var(--inso-border-subtle)] mb-4 sm:mb-5">
                   <Image
                     src={item.image}
                     alt={item.imageAlt[lang]}
@@ -330,7 +330,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
           onClick={() => setActiveArticle(null)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-y-auto p-6 sm:p-8"
+            className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl border border-[var(--inso-border-subtle)] shadow-2xl overflow-y-auto p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}

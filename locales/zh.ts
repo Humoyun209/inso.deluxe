@@ -121,7 +121,7 @@ export const zh: Dictionary = {
     },
   },
   news: {
-    badge: '07 · 新闻与动态',
+    badge: '06 · 新闻与动态',
     titleMain: '集团新闻与',
     titleAccent: '里程碑事件',
     subtitle:
@@ -167,7 +167,7 @@ export const zh: Dictionary = {
     invalid: '请完整填写您的姓名、联系方式及需求内容。',
   },
   career: {
-    badge: '06 · 加入 INSO 与企业价值观',
+    badge: '07 · 加入 INSO 与企业价值观',
     titleMain: '以实干与事实为准则的',
     titleAccent: '成长型医药团队',
     subtitle:

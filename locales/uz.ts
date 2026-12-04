@@ -121,7 +121,7 @@ export const uz: Dictionary = {
     },
   },
   news: {
-    badge: '07 · YANGILIKLAR VA MATBUOT MARKAZI',
+    badge: '06 · YANGILIKLAR VA MATBUOT MARKAZI',
     titleMain: 'Xoldingning muhim voqealari va',
     titleAccent: 'rivojlanishi',
     subtitle:
@@ -167,7 +167,7 @@ export const uz: Dictionary = {
     invalid: 'Ism, aloqa maʼlumoti va xabarni kiriting.',
   },
   career: {
-    badge: '06 · INSO KARYERA VA QADRIYATLARI',
+    badge: '07 · INSO KARYERA VA QADRIYATLARI',
     titleMain: 'Natija va dalillar asosida',
     titleAccent: 'oʻsadigan jamoa',
     subtitle:
