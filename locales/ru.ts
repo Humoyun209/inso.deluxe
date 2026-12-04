@@ -96,7 +96,7 @@ export const ru: Dictionary = {
     photoAlt: 'Сотрудницы фармацевтического направления INSO Group у стеллажей с продукцией',
   },
   leadership: {
-    sectionBadge: '06 · РУКОВОДСТВО ХОЛДИНГА',
+    sectionBadge: '05 · РУКОВОДСТВО ХОЛДИНГА',
     sectionTitle: 'Команда, которая ведёт INSO вперёд',
     sectionLead:
       'Сочетание стратегической визионерности, технологической экспертизы и системного управления.',
@@ -121,7 +121,7 @@ export const ru: Dictionary = {
     },
   },
   news: {
-    badge: '08 · НОВОСТИ И ПРЕСС-ЦЕНТР',
+    badge: '07 · НОВОСТИ И ПРЕСС-ЦЕНТР',
     titleMain: 'События и развитие',
     titleAccent: 'холдинга',
     subtitle:
@@ -130,7 +130,7 @@ export const ru: Dictionary = {
     closeModal: 'Закрыть',
   },
   faq: {
-    badge: '09 · ВОПРОСЫ И ОТВЕТЫ (FAQ)',
+    badge: '08 · ВОПРОСЫ И ОТВЕТЫ (FAQ)',
     titleMain: 'Часто задаваемые',
     titleAccent: 'вопросы',
     subtitle:
@@ -148,7 +148,7 @@ export const ru: Dictionary = {
     },
   },
   contact: {
-    badge: '10 · СВЯЗАТЬСЯ С НАМИ',
+    badge: '09 · СВЯЗАТЬСЯ С НАМИ',
     title: 'Обсудим сотрудничество',
     name: 'Имя и организация',
     contact: 'Почта или телефон для ответа',
@@ -167,7 +167,7 @@ export const ru: Dictionary = {
     invalid: 'Заполните имя, обратный контакт и сообщение.',
   },
   career: {
-    badge: '07 · КАРЬЕРА В INSO GROUP',
+    badge: '06 · КАРЬЕРА И ЦЕННОСТИ INSO',
     titleMain: 'Команда, где растут',
     titleAccent: 'по результатам и фактам',
     subtitle:
@@ -182,9 +182,11 @@ export const ru: Dictionary = {
     tracksTitle: 'Открытые направления в холдинге',
     tracksSubtitle: 'Выберите направление — форма отклика сразу откроется с нужной темой.',
     applyAction: 'Откликнуться',
+    photoTrustCaption: 'Контроль качества и бережное отношение к каждому заказу',
+    photoOfficeCaption: 'Координация и ответственность за результат в головном офисе',
     photoTrainingCaption: 'Внутреннее обучение и разбор процессов в офисе INSO Group',
-    photoMentoringCaption: 'Открытый диалог, онбординг и наставничество специалистов',
-    photoOfficeCaption: 'Координация и документооборот в головном офисе в Ташкенте',
+    photoConsultationCaption: 'Деловые переговоры и доведение проектов до результата',
+    photoMentoringCaption: 'Открытый диалог, развитие и наставничество специалистов',
     photoLogisticsCaption: 'Операционная команда центрального GDP-комплекса',
     tracks: [
       {

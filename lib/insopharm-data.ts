@@ -413,6 +413,7 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'Говорим правду и не жертвуем качеством, безопасностью и этикой ради скорости или прибыли — за каждым препаратом стоит пациент.',
       uz: 'Rostini aytamiz va sifat, xavfsizlik hamda axloqni tezlik yoki foyda uchun qurbon qilmaymiz — har bir dori ortida bemor turadi.',
       en: 'We tell the truth and never trade quality, safety or ethics for speed or profit — behind every medicine is a patient.',
+      zh: '实事求是，绝不因追求速度或利润而牺牲质量、安全与职业操守——每一款药品背后都是患者的生命健康。',
     },
     weDo: {
       ru: [
@@ -470,6 +471,7 @@ export const CORE_VALUES: CoreValueItem[] = [
       ru: 'Выполняем обещанное партнёрам и команде, не ищем оправданий и не перекладываем задачи на других.',
       uz: 'Hamkorlar va jamoaga bergan vaʼdamizni bajaramiz, bahona izlamaymiz va ishni boshqalarga yuklamaymiz.',
       en: 'We deliver on our promises to partners and colleagues — no excuses, no passing the buck.',
+      zh: '信守对合作伙伴与团队的承诺，不找借口，不推诿责任。',
     },
     weDo: {
       ru: [

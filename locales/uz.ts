@@ -96,7 +96,7 @@ export const uz: Dictionary = {
     photoAlt: 'INSO Group xodimalari ombor javonlari yonida',
   },
   leadership: {
-    sectionBadge: '06 · XOLDING RAHBARIYATI',
+    sectionBadge: '05 · XOLDING RAHBARIYATI',
     sectionTitle: 'INSO guruhini olg‘a yetaklayotgan jamoa',
     sectionLead:
       'Strategik qarash, texnologik tajriba va tizimli boshqaruv uyg‘unligi.',
@@ -121,7 +121,7 @@ export const uz: Dictionary = {
     },
   },
   news: {
-    badge: '08 · YANGILIKLAR VA MATBUOT MARKAZI',
+    badge: '07 · YANGILIKLAR VA MATBUOT MARKAZI',
     titleMain: 'Xoldingning muhim voqealari va',
     titleAccent: 'rivojlanishi',
     subtitle:
@@ -130,7 +130,7 @@ export const uz: Dictionary = {
     closeModal: 'Yopish',
   },
   faq: {
-    badge: '09 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
+    badge: '08 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
     titleMain: 'Hamkorlar uchun muhim',
     titleAccent: 'savollar',
     subtitle:
@@ -148,7 +148,7 @@ export const uz: Dictionary = {
     },
   },
   contact: {
-    badge: '10 · ALOQA VA HAMKORLIK',
+    badge: '09 · ALOQA VA HAMKORLIK',
     title: 'Hamkorlikni muhokama qilaylik',
     name: 'Ism va tashkilot',
     contact: 'Javob uchun email yoki telefon',
@@ -167,7 +167,7 @@ export const uz: Dictionary = {
     invalid: 'Ism, aloqa maʼlumoti va xabarni kiriting.',
   },
   career: {
-    badge: '07 · INSO GROUP KARYERASI',
+    badge: '06 · INSO KARYERA VA QADRIYATLARI',
     titleMain: 'Natija va dalillar asosida',
     titleAccent: 'oʻsadigan jamoa',
     subtitle:
@@ -182,9 +182,11 @@ export const uz: Dictionary = {
     tracksTitle: 'Xoldingdagi ochiq yoʻnalishlar',
     tracksSubtitle: 'Yoʻnalishni tanlang — murojaat shakli kerakli mavzu bilan ochiladi.',
     applyAction: 'Ariza topshirish',
+    photoTrustCaption: 'Sifat nazorati va har bir buyurtmaga masʼuliyatli munosabat',
+    photoOfficeCaption: 'Bosh ofisda hujjat aylanishi va natija uchun masʼuliyat',
     photoTrainingCaption: 'INSO Group ofisida ichki oʻquv mashgʻulotlari va jarayonlar tahlili',
+    photoConsultationCaption: 'Ishchi uchrashuvlar va loyihalarni oxirigacha yetkazish',
     photoMentoringCaption: 'Ochiq muloqot, adaptatsiya va mutaxassislarga ustozlik',
-    photoOfficeCaption: 'Toshkentdagi bosh ofisda hujjat aylanishi va muvofiqlashtirish',
     photoLogisticsCaption: 'Markaziy GDP-majmuaning operatsion logistika jamoasi',
     tracks: [
       {

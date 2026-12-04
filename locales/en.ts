@@ -96,7 +96,7 @@ export const en: Dictionary = {
     photoAlt: 'INSO Group specialists beside pharmaceutical warehouse storage racks',
   },
   leadership: {
-    sectionBadge: '06 · EXECUTIVE LEADERSHIP',
+    sectionBadge: '05 · EXECUTIVE LEADERSHIP',
     sectionTitle: 'The Team Driving INSO Forward',
     sectionLead:
       'Combining strategic vision, technology leadership, and institutional discipline.',
@@ -121,7 +121,7 @@ export const en: Dictionary = {
     },
   },
   news: {
-    badge: '08 · NEWS & MEDIA CENTER',
+    badge: '07 · NEWS & MEDIA CENTER',
     titleMain: 'Corporate News &',
     titleAccent: 'Milestones',
     subtitle:
@@ -130,7 +130,7 @@ export const en: Dictionary = {
     closeModal: 'Close',
   },
   faq: {
-    badge: '09 · FREQUENTLY ASKED QUESTIONS (FAQ)',
+    badge: '08 · FREQUENTLY ASKED QUESTIONS (FAQ)',
     titleMain: 'Frequently Asked',
     titleAccent: 'Questions',
     subtitle:
@@ -148,7 +148,7 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    badge: '10 · CONTACT & PARTNERSHIP',
+    badge: '09 · CONTACT & PARTNERSHIP',
     title: 'Discuss a partnership',
     name: 'Name and organisation',
     contact: 'Email or phone for a reply',
@@ -167,7 +167,7 @@ export const en: Dictionary = {
     invalid: 'Enter your name, contact details and message.',
   },
   career: {
-    badge: '07 · CAREERS AT INSO GROUP',
+    badge: '06 · CAREERS & VALUES AT INSO',
     titleMain: 'A Team Built on',
     titleAccent: 'Merit, Facts, and Growth',
     subtitle:
@@ -182,9 +182,11 @@ export const en: Dictionary = {
     tracksTitle: 'Open Career Tracks Across the Holding',
     tracksSubtitle: 'Select a track to jump directly to the inquiry form with the HR topic pre-selected.',
     applyAction: 'Apply now',
+    photoTrustCaption: 'Quality assurance and safeguarding trust in every shipment',
+    photoOfficeCaption: 'Ownership and operations coordination at Tashkent HQ',
     photoTrainingCaption: 'Internal workshops and business-process training at INSO Group HQ',
-    photoMentoringCaption: 'Open dialogue, onboarding, and specialist mentorship',
-    photoOfficeCaption: 'Operations coordination and regulatory workflow in Tashkent',
+    photoConsultationCaption: 'Focused consultations and seeing initiatives through',
+    photoMentoringCaption: 'Open dialogue, growth, and specialist mentorship',
     photoLogisticsCaption: 'Operations & GDP warehouse logistics team in Tashkent',
     tracks: [
       {

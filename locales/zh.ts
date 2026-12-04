@@ -96,7 +96,7 @@ export const zh: Dictionary = {
     photoAlt: 'INSO集团医药专家与现代仓储货架',
   },
   leadership: {
-    sectionBadge: '06 · 集团管理团队',
+    sectionBadge: '05 · 集团管理团队',
     sectionTitle: '引领INSO前行的领导集体',
     sectionLead:
       '融合战略前瞻力、医药专业深耕与现代化企业管理体系。',
@@ -121,7 +121,7 @@ export const zh: Dictionary = {
     },
   },
   news: {
-    badge: '08 · 新闻与动态',
+    badge: '07 · 新闻与动态',
     titleMain: '集团新闻与',
     titleAccent: '里程碑事件',
     subtitle:
@@ -130,7 +130,7 @@ export const zh: Dictionary = {
     closeModal: '关闭',
   },
   faq: {
-    badge: '09 · 常见问题解答 (FAQ)',
+    badge: '08 · 常见问题解答 (FAQ)',
     titleMain: '合作伙伴',
     titleAccent: '常见问题',
     subtitle:
@@ -148,7 +148,7 @@ export const zh: Dictionary = {
     },
   },
   contact: {
-    badge: '10 · 商务合作与联络',
+    badge: '09 · 商务合作与联络',
     title: '洽谈商务合作',
     name: '姓名与机构名称',
     contact: '回复邮箱或联系电话',
@@ -167,7 +167,7 @@ export const zh: Dictionary = {
     invalid: '请完整填写您的姓名、联系方式及需求内容。',
   },
   career: {
-    badge: '07 · 加入 INSO GROUP',
+    badge: '06 · 加入 INSO 与企业价值观',
     titleMain: '以实干与事实为准则的',
     titleAccent: '成长型医药团队',
     subtitle:
@@ -181,9 +181,11 @@ export const zh: Dictionary = {
     tracksTitle: '集团旗下开放职业方向',
     tracksSubtitle: '选择意向方向，系统将自动跳转至沟通表单并为您预设招聘主题。',
     applyAction: '申请岗位',
+    photoTrustCaption: '严守药品质量关，守护每一份交付的信任',
+    photoOfficeCaption: '塔什干总部规范高效协同，对最终成果负责',
     photoTrainingCaption: 'INSO Group 总部内部专业培训与业务流程研讨',
+    photoConsultationCaption: '深度务实沟通，确保项目切实落地推进',
     photoMentoringCaption: '坦诚交流、入职引导与专业导师带教',
-    photoOfficeCaption: '塔什干总部日常运营协同与文件规范流转',
     photoLogisticsCaption: '塔什干中央 GDP 医药仓储与物流运营团队',
     tracks: [
       {

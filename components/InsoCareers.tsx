@@ -6,16 +6,22 @@ import { ArrowUpRight } from 'lucide-react';
 import { CORE_VALUES, type Language } from '@/lib/insopharm-data';
 import { getDictionary } from '@/locales';
 
-const hrCultureValues = CORE_VALUES.slice(2);
-
 const CULTURE_MEDIA = [
+  {
+    src: '/assets/photos/team-specialists-women.jpg',
+    objectPosition: 'object-[50%_20%]',
+  },
+  {
+    src: '/assets/photos/office-executive-docs.jpg',
+    objectPosition: 'object-[60%_85%]',
+  },
   {
     src: '/assets/photos/team-training-lps.jpg',
     objectPosition: 'object-[55%_35%]',
   },
   {
-    src: '/assets/photos/office-executive-docs.jpg',
-    objectPosition: 'object-[60%_85%]',
+    src: '/assets/photos/team-consultation.jpg',
+    objectPosition: 'object-center',
   },
   {
     src: '/assets/photos/team-training-session.jpg',
@@ -38,8 +44,10 @@ export default function InsoCareers({
   const t = getDictionary(lang).career;
 
   const captions = [
-    t.photoTrainingCaption,
+    t.photoTrustCaption,
     t.photoOfficeCaption,
+    t.photoTrainingCaption,
+    t.photoConsultationCaption,
     t.photoMentoringCaption,
     t.photoLogisticsCaption,
   ];
@@ -143,10 +151,13 @@ export default function InsoCareers({
         </div>
 
         {/* =================================================================
-            2. INTERACTIVE CULTURE & LIFE DIPTYCH (Pre-mounted GPU crossfade)
+            2. ALL 6 CORPORATE VALUES & TEAM CULTURE DIPTYCH (#values)
            ================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Clean Photo Frame + Caption + Thumbnails */}
+        <div
+          id="values"
+          className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+        >
+          {/* Left: Clean Photo Frame + Caption + 6 Thumbnails */}
           <div className="lg:col-span-6 space-y-4">
             <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-slate-900 border border-slate-200/80 shadow-[0_18px_45px_-24px_rgba(17,36,77,0.22)]">
               {CULTURE_MEDIA.map((item, idx) => {
@@ -155,7 +166,7 @@ export default function InsoCareers({
                   <Image
                     key={item.src}
                     src={item.src}
-                    alt={captions[idx] ?? t.photoTrainingCaption}
+                    alt={captions[idx] ?? t.photoTrustCaption}
                     fill
                     loading="eager"
                     sizes="(min-width: 1024px) 50vw, 100vw"
@@ -178,8 +189,8 @@ export default function InsoCareers({
                 <span>{captions[activeIndex]}</span>
               </p>
 
-              {/* Compact Interactive Thumbnails */}
-              <div className="flex items-center gap-2 shrink-0">
+              {/* Compact Interactive Thumbnails for all 6 values */}
+              <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                 {CULTURE_MEDIA.map((item, idx) => {
                   const active = idx === activeIndex;
                   return (
@@ -187,9 +198,9 @@ export default function InsoCareers({
                       key={item.src}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      aria-label={hrCultureValues[idx]?.title[lang] ?? `Culture ${idx + 1}`}
+                      aria-label={CORE_VALUES[idx]?.title[lang] ?? `Value ${idx + 1}`}
                       aria-pressed={active}
-                      className={`relative w-12 h-9 rounded-md overflow-hidden border transition-opacity cursor-pointer ${
+                      className={`relative w-11 h-8 rounded-md overflow-hidden border transition-opacity cursor-pointer ${
                         active
                           ? 'border-2 border-[var(--inso-primary)] opacity-100 shadow-xs'
                           : 'border-slate-200 opacity-60 hover:opacity-95'
@@ -199,7 +210,7 @@ export default function InsoCareers({
                         src={item.src}
                         alt=""
                         fill
-                        sizes="48px"
+                        sizes="44px"
                         className={`object-cover ${item.objectPosition}`}
                       />
                     </button>
@@ -209,19 +220,18 @@ export default function InsoCareers({
             </div>
           </div>
 
-          {/* Right: 4 Editorial Serif Rows (Fixed min-height prevents ResizeObserver thrashing) */}
-          <div className="lg:col-span-6 lg:min-h-[360px] flex flex-col justify-center">
+          {/* Right: All 6 Corporate Values (Fixed min-height prevents ResizeObserver thrashing) */}
+          <div className="lg:col-span-6 lg:min-h-[450px] flex flex-col justify-center">
             <div className="divide-y divide-[var(--inso-border-subtle)]">
-              {hrCultureValues.map((val, idx) => {
+              {CORE_VALUES.map((val, idx) => {
                 const active = idx === activeIndex;
-                const num = String(idx + 1).padStart(2, '0');
                 return (
                   <button
                     key={val.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-expanded={active}
-                    className="w-full text-left py-4 sm:py-5 group cursor-pointer"
+                    className="w-full text-left py-3 sm:py-3.5 group cursor-pointer"
                   >
                     <div
                       className={`pl-4 sm:pl-5 border-l-[3px] transition-colors duration-200 ${
@@ -238,10 +248,10 @@ export default function InsoCareers({
                               : 'text-slate-400 group-hover:text-slate-600'
                           }`}
                         >
-                          {num}
+                          {val.number}
                         </span>
                         <span
-                          className={`font-serif italic text-xl sm:text-[22px] tracking-tight transition-colors duration-200 ${
+                          className={`font-serif italic text-lg sm:text-[21px] tracking-tight transition-colors duration-200 ${
                             active
                               ? 'text-[var(--inso-accent-italic)] font-normal'
                               : 'text-slate-500 group-hover:text-slate-800 font-normal'
@@ -257,7 +267,7 @@ export default function InsoCareers({
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <p className="pl-7 pt-2 text-sm text-slate-600 leading-relaxed font-normal max-w-md">
+                          <p className="pl-7 pt-1.5 text-sm text-slate-600 leading-relaxed font-normal max-w-md">
                             {val.description[lang] || val.description.en}
                           </p>
                         </div>

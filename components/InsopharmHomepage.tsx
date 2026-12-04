@@ -27,7 +27,6 @@ import {
 import { getDictionary } from '@/locales';
 import InsoHero from '@/components/InsoHero';
 import InsoNews from '@/components/InsoNews';
-import InsoVisionValues from '@/components/InsoVisionValues';
 import InsoLeadership from '@/components/InsoLeadership';
 import InsoCredentials from '@/components/InsoCredentials';
 import InsoScrollPalette from '@/components/InsoScrollPalette';
@@ -1206,15 +1205,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 05. VISION & VALUES (#values) */}
-      <InsoVisionValues lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-slate-200" />
-      </div>
-
-      {/* 06. LEADERSHIP (#leadership) */}
+      {/* 05. LEADERSHIP (#leadership) */}
       <InsoLeadership lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
@@ -1222,7 +1213,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 07. CAREERS & TEAM CULTURE (#career) */}
+      {/* 06. CAREERS & ALL 6 VALUES (#career, #values) */}
       <InsoCareers
         lang={lang}
         onApply={(trackTitle) => {
@@ -1238,7 +1229,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 08. NEWS & PRESS CENTER (#news) — Social proof before FAQ and contact */}
+      {/* 07. NEWS & PRESS CENTER (#news) — Social proof before FAQ and contact */}
       <InsoNews lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
@@ -1246,7 +1237,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <div className="h-px w-full border-t border-slate-200" />
       </div>
 
-      {/* 09. PARTNER FAQ & 10. CONTACT FORM (#faq, #contacts) */}
+      {/* 08. PARTNER FAQ & 09. CONTACT FORM (#faq, #contacts) */}
       <InsoPartnerContact ref={contactRef} lang={lang} directMail={directMail} />
 
       {/* FOOTER */}
