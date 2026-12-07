@@ -59,6 +59,8 @@ export interface DistributionLocale {
   metric2Label: string;
   metric3Val: string;
   metric3Label: string;
+  metric4Val: string;
+  metric4Label: string;
   licenseTitle: string;
   licenseDesc: string;
   pdfAction: string;
