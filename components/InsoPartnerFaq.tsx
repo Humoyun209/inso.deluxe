@@ -346,7 +346,7 @@ export default function InsoPartnerFaq({
       aria-labelledby="partner-faq-title"
       className="scroll-mt-20 pt-10 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
     >
-      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
         {/* =================================================================
             1. SECTION HEADER (Swiss Editorial Typography)
            ================================================================= */}
@@ -357,14 +357,14 @@ export default function InsoPartnerFaq({
 
           <h2
             id="partner-faq-title"
-            className="text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]"
+            className="text-2xl sm:text-3xl lg:text-[2.375rem] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]"
           >
             <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">
               {t.titleMain} {t.titleAccent}
             </em>
           </h2>
 
-          <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-[1.0625rem] text-slate-600 font-normal leading-relaxed max-w-2xl">
             {t.subtitle}
           </p>
         </div>
@@ -399,7 +399,7 @@ export default function InsoPartnerFaq({
               >
                 <span>{categories[catKey][lang]}</span>
                 <span
-                  className={`text-[11px] px-1.5 py-0.2 rounded-full ${
+                  className={`text-[0.6875rem] px-1.5 py-0.2 rounded-full ${
                     active ? 'bg-white/20 text-white' : 'bg-[var(--inso-bg-surface)] text-slate-500'
                   }`}
                 >
@@ -430,7 +430,7 @@ export default function InsoPartnerFaq({
                     <span className="text-xs sm:text-sm font-semibold text-[var(--inso-primary)]/80 tabular-nums shrink-0 mt-0.5">
                       {numStr}
                     </span>
-                    <h3 className="text-base sm:text-lg lg:text-[19px] font-bold text-slate-900 tracking-tight leading-snug group-hover:text-[var(--inso-primary)] transition-colors">
+                    <h3 className="text-base sm:text-lg lg:text-[1.1875rem] font-bold text-slate-900 tracking-tight leading-snug group-hover:text-[var(--inso-primary)] transition-colors">
                       {item.question[lang]}
                     </h3>
                   </div>
@@ -448,7 +448,7 @@ export default function InsoPartnerFaq({
 
                 {isOpen && (
                   <div className="mt-3.5 pl-7 sm:pl-9 pr-2 sm:pr-12 space-y-3.5 animate-in fade-in duration-200">
-                    <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal">
+                    <p className="text-sm sm:text-[0.9375rem] text-slate-600 leading-relaxed font-normal">
                       {item.answer[lang]}
                     </p>
 

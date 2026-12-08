@@ -34,12 +34,12 @@ export default function InsoFooter({
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="relative z-10 mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* =================================================================
             1. ВЕРХНЯЯ ЧАСТЬ: МИНИМАЛИСТИЧНАЯ СТРОКА CTA
            ================================================================= */}
         <div className="border-b border-white/10 pb-10 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-tight text-white leading-tight font-serif italic">
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.125rem] font-normal tracking-tight text-white leading-tight font-serif italic">
             <em className="font-serif italic font-normal text-[var(--inso-dark-accent)]">
               {t.ctaLead} {t.ctaLeadAccent}
             </em>

@@ -13,7 +13,7 @@ export default function InsoVisionValues({ lang }: { lang: Language }) {
       aria-labelledby="vision-title"
       className="scroll-mt-20 pt-8 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
     >
-      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
         {/* =================================================================
             1. ВЕРХНИЙ БАННЕР («НАШЕ ВИДЕНИЕ • 2029»)
             - Строгое скругление rounded-2xl (16px)
@@ -52,7 +52,7 @@ export default function InsoVisionValues({ lang }: { lang: Language }) {
             <div className="mt-8 md:mt-0">
               <h2
                 id="vision-title"
-                className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[35px] leading-[1.2] font-normal tracking-tight text-white text-balance font-serif italic"
+                className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.1875rem] leading-[1.2] font-normal tracking-tight text-white text-balance font-serif italic"
               >
                 <em className="font-serif italic font-normal text-[var(--inso-dark-accent)]">
                   {copy.lead} {copy.region}{copy.end}
@@ -90,13 +90,13 @@ export default function InsoVisionValues({ lang }: { lang: Language }) {
             </div>
             <h3
               id="values-title"
-              className="text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight leading-[1.12] font-serif italic text-[var(--inso-accent-italic)]"
+              className="text-2xl sm:text-3xl lg:text-[2.375rem] font-normal tracking-tight leading-[1.12] font-serif italic text-[var(--inso-accent-italic)]"
             >
               <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">
                 {copy.valuesMain} {copy.valuesAccent}
               </em>
             </h3>
-            <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-[1.0625rem] text-slate-600 font-normal leading-relaxed max-w-2xl">
               {copy.valuesDesc}
             </p>
           </div>
@@ -119,7 +119,7 @@ export default function InsoVisionValues({ lang }: { lang: Language }) {
                 </div>
 
                 {/* Описание ценности с чистой контрастностью 100% */}
-                <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 font-normal">
+                <p className="text-sm sm:text-[0.9375rem] leading-relaxed text-slate-600 font-normal">
                   {value.summary[lang]}
                 </p>
               </div>

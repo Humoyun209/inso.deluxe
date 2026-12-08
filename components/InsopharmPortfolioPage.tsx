@@ -43,7 +43,7 @@ import {
 function LanguageBadge({ code, active = false }: { code: Language; active?: boolean }) {
   return (
     <span
-      className={`font-[family-name:var(--font-mono)] text-[11px] font-bold px-1.5 py-0.5 rounded transition-colors uppercase ${
+      className={`font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-1.5 py-0.5 rounded transition-colors uppercase ${
         active
           ? 'bg-white/20 text-white'
           : 'bg-teal-50 text-[#185d53] border border-teal-200/60'
@@ -403,7 +403,7 @@ export default function InsopharmPortfolioPage({
           1. STICKY HEADER (Consistent 4-Item Navigation + Language Switcher)
          ===================================================================== */}
       <header className="inso-masthead sticky top-0 z-40 h-18 sm:h-20 backdrop-blur-md transition-colors">
-        <div className="max-w-[1360px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-[85rem] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Official Holding Brand Logo */}
           <Link
             href="/"
@@ -423,13 +423,13 @@ export default function InsopharmPortfolioPage({
           {/* Desktop 4 Core Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 xl:gap-8 text-[16px] font-semibold text-slate-800"
+            className="hidden lg:flex items-center gap-7 xl:gap-8 text-[1rem] font-semibold text-slate-800"
           >
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setCatalogDropdownOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 py-1 text-[#0B3B60] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer text-[16px]"
+                className="inline-flex items-center gap-1.5 py-1 text-[#0B3B60] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer text-[1rem]"
               >
                 <span>{t.navCatalog}</span>
                 <ChevronDown
@@ -472,25 +472,25 @@ export default function InsopharmPortfolioPage({
 
             <Link
               href={`/?lang=${lang}#about`}
-              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[16px]"
+              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navAbout}
             </Link>
             <Link
               href={`/?lang=${lang}#news`}
-              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[16px]"
+              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navNews}
             </Link>
             <Link
               href={`/?lang=${lang}#subbrands`}
-              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[16px]"
+              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navSubbrands}
             </Link>
             <Link
               href={`/career?lang=${lang}`}
-              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[16px]"
+              className="py-1 hover:text-[#0B3B60] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navCareer}
             </Link>
@@ -549,7 +549,7 @@ export default function InsopharmPortfolioPage({
                           >
                             <div className="flex items-center gap-2.5">
                               <span
-                                className={`font-[family-name:var(--font-mono)] text-[11px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                                className={`font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-1.5 py-0.5 rounded uppercase ${
                                   active
                                     ? 'bg-white/20 text-white'
                                     : 'bg-teal-50 text-[#185d53] border border-teal-200/60'
@@ -575,7 +575,7 @@ export default function InsopharmPortfolioPage({
 
             <Link
               href="/#contacts"
-              className="hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-5 text-[15px] sm:text-[16px] font-semibold text-white bg-[#0B3B60] hover:bg-[#082B47] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-xs"
+              className="hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-5 text-[0.9375rem] sm:text-[1rem] font-semibold text-white bg-[#0B3B60] hover:bg-[#082B47] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-xs"
             >
               <Phone className="w-3.5 h-3.5 text-teal-300" />
               <span>{t.ctaContact}</span>
@@ -643,7 +643,7 @@ export default function InsopharmPortfolioPage({
                           }`}
                         >
                           <span
-                            className={`font-[family-name:var(--font-mono)] text-[11px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                            className={`font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-1.5 py-0.5 rounded uppercase ${
                               active
                                 ? 'bg-white/20 text-white'
                                 : 'bg-teal-50 text-[#185d53]'
@@ -737,7 +737,7 @@ export default function InsopharmPortfolioPage({
       <main className="flex-1 relative py-10 sm:py-14 lg:py-20 bg-gradient-to-b from-[#F8FAFC] via-white to-teal-50/35 overflow-hidden">
         <MedicalAmbientBackground variant="light" />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+        <div className="relative z-10 max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
           {/* Back to Main Corporate Information Landing Page */}
           <div>
             <Link
@@ -835,7 +835,7 @@ export default function InsopharmPortfolioPage({
                       <X className="w-4 h-4" />
                     </button>
                   )}
-                  <span className="font-[family-name:var(--font-mono)] text-[11px] font-bold px-2 py-1 rounded-lg bg-[#0B3B60]/10 text-[#0B3B60]">
+                  <span className="font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-2 py-1 rounded-lg bg-[#0B3B60]/10 text-[#0B3B60]">
                     {filteredProducts.length}/{PRODUCTS.length}
                   </span>
                 </div>
@@ -899,7 +899,7 @@ export default function InsopharmPortfolioPage({
             {/* Quick-Search Pills for Brands & Active Ingredients */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 mr-1">
                   {lang === 'ru'
                     ? 'Быстрый поиск:'
                     : lang === 'uz'
@@ -977,7 +977,7 @@ export default function InsopharmPortfolioPage({
                     >
                       <span>{chip.term}</span>
                       <span
-                        className={`text-[10px] font-[family-name:var(--font-mono)] px-1.5 py-0.2 rounded ${
+                        className={`text-[0.625rem] font-[family-name:var(--font-mono)] px-1.5 py-0.2 rounded ${
                           isChipActive
                             ? 'bg-white/20 text-white'
                             : 'bg-white text-slate-500 border border-slate-200/70'
@@ -1016,7 +1016,7 @@ export default function InsopharmPortfolioPage({
           {/* Sub-Brand Filter Strip (INSO Group 5 Product Sub-Brands from Platform v12 Appendix 1) */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-4 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">
                 {lang === 'ru'
                   ? 'Фильтр по субренду холдинга INSO Group (75 позиций в прайс-листах):'
                   : lang === 'uz'
@@ -1057,7 +1057,7 @@ export default function InsopharmPortfolioPage({
                     : 'All Sub-brands'}
                 </span>
                 <span
-                  className={`font-[family-name:var(--font-mono)] text-[10px] px-1.5 py-0.5 rounded-md ${
+                  className={`font-[family-name:var(--font-mono)] text-[0.625rem] px-1.5 py-0.5 rounded-md ${
                     selectedSubbrand === 'all'
                       ? 'bg-white/15 text-teal-300'
                       : 'bg-white text-slate-500 border border-slate-200/80'
@@ -1085,7 +1085,7 @@ export default function InsopharmPortfolioPage({
                   >
                     <span>{sb.name}</span>
                     <span
-                      className={`font-[family-name:var(--font-mono)] text-[10px] px-1.5 py-0.5 rounded-md ${
+                      className={`font-[family-name:var(--font-mono)] text-[0.625rem] px-1.5 py-0.5 rounded-md ${
                         active
                           ? 'bg-white/20 text-white'
                           : 'bg-slate-100 text-slate-600'
@@ -1134,7 +1134,7 @@ export default function InsopharmPortfolioPage({
                       <span className="text-xs font-bold truncate">{cat.label}</span>
                     </div>
                     <span
-                      className={`font-[family-name:var(--font-mono)] text-[11px] font-bold shrink-0 ${
+                      className={`font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold shrink-0 ${
                         isSelected ? 'text-teal-300' : 'text-slate-400'
                       }`}
                     >
@@ -1243,7 +1243,7 @@ export default function InsopharmPortfolioPage({
               <div className="lg:col-span-7 p-4 sm:p-6 lg:p-7 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-[11px] font-bold tracking-wider uppercase text-teal-300">
+                    <div className="text-[0.6875rem] font-bold tracking-wider uppercase text-teal-300">
                       {activeCategoryMeta.subtitle[lang] || activeCategoryMeta.subtitle.ru}
                     </div>
                     <h2 className="text-lg sm:text-2xl font-extrabold text-white mt-0.5">
@@ -1619,7 +1619,7 @@ export default function InsopharmPortfolioPage({
                     <span>·</span>
                     <span>{activeProduct.standard}</span>
                   </div>
-                  <h3 className="mt-1 text-xl sm:text-[22px] lg:text-[24px] font-extrabold text-slate-900">
+                  <h3 className="mt-1 text-xl sm:text-[1.375rem] lg:text-[1.5rem] font-extrabold text-slate-900">
                     {activeProduct.name[lang] || activeProduct.name.ru}
                   </h3>
                   <p className="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
@@ -1736,7 +1736,7 @@ export default function InsopharmPortfolioPage({
           4. CORPORATE FOOTER
          ===================================================================== */}
       <footer className="bg-[#071526] text-slate-400 border-t border-slate-800/80 py-8">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-teal-400" />
             <span className="text-white font-bold">© 2017–2026 INSO Group</span>

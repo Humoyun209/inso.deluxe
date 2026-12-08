@@ -70,7 +70,7 @@ export default function InsoCareers({
       aria-labelledby="career-title"
       className="scroll-mt-20 pt-10 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
     >
-      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16">
         {/* =================================================================
             1. EDITORIAL HERO BANNER (Blended Dark Navy + Right Team Photo)
            ================================================================= */}
@@ -118,14 +118,14 @@ export default function InsoCareers({
             <div className="space-y-4 max-w-xl">
               <h2
                 id="career-title"
-                className="text-2xl sm:text-3xl lg:text-[36px] leading-[1.15] font-normal tracking-tight text-white text-balance font-serif italic"
+                className="text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.15] font-normal tracking-tight text-white text-balance font-serif italic"
               >
                 <em className="font-serif italic font-normal text-white">
                   {t.titleMain} {t.titleAccent}
                 </em>
               </h2>
 
-              <p className="text-sm sm:text-[15px] text-white/75 font-light leading-relaxed max-w-md">
+              <p className="text-sm sm:text-[0.9375rem] text-white/75 font-light leading-relaxed max-w-md">
                 {t.ctaDesc}
               </p>
 
@@ -251,7 +251,7 @@ export default function InsoCareers({
                           {val.number}
                         </span>
                         <span
-                          className={`font-serif italic text-lg sm:text-[21px] tracking-tight transition-colors duration-200 ${
+                          className={`font-serif italic text-lg sm:text-[1.3125rem] tracking-tight transition-colors duration-200 ${
                             active
                               ? 'text-[var(--inso-accent-italic)] font-normal'
                               : 'text-slate-500 group-hover:text-slate-800 font-normal'
@@ -285,7 +285,7 @@ export default function InsoCareers({
            ================================================================= */}
         <div className="space-y-6 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h3 className="text-xl sm:text-2xl lg:text-[26px] font-serif italic font-normal tracking-tight text-[var(--inso-accent-italic)]">
+            <h3 className="text-xl sm:text-2xl lg:text-[1.625rem] font-serif italic font-normal tracking-tight text-[var(--inso-accent-italic)]">
               {t.tracksTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-normal">
@@ -302,10 +302,10 @@ export default function InsoCareers({
                 className="group text-left p-5 sm:p-6 rounded-2xl bg-white hover:bg-white border border-[var(--inso-border-subtle)] hover:border-[var(--inso-primary)]/50 transition-all flex flex-col justify-between gap-6 cursor-pointer shadow-[0_6px_20px_-14px_rgba(17,36,77,0.14)] hover:shadow-[0_14px_30px_-14px_rgba(17,36,77,0.22)]"
               >
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--inso-primary)]/80">
+                  <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[var(--inso-primary)]/80">
                     {track.subbrand}
                   </div>
-                  <div className="text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[var(--inso-primary)] transition-colors leading-snug">
+                  <div className="text-base sm:text-[1.0625rem] font-bold text-slate-900 group-hover:text-[var(--inso-primary)] transition-colors leading-snug">
                     {track.title}
                   </div>
                 </div>

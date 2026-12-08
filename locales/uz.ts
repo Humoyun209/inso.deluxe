@@ -52,8 +52,11 @@ export const uz: Dictionary = {
     badge: '02 · INFRATUZILMA VA LOGISTIKA',
     title: 'INSO Group distribyutsiyasi qanday ishlaydi',
     subtitle:
-      '«A» toifali shaxsiy farmatsevtika ombor majmuasi, uzluksiz sovuqlik zanjiri va klinika hamda dorixonalarni tezkor taʼminlash uchun 13 ta hududiy filial.',
+      '«A» toifali shaxsiy ombor, sovuqlik zanjiri va mamlakat bo‘ylab 13 ta hududiy filial.',
     photoCaption: 'Toshkentdagi markaziy logistika majmuasi, «A» toifasi',
+    fleetCaption: 'Avtopark +2…+8 °C',
+    aisleCaption: 'Saqlash · «A» toifa',
+    insetCaption: 'GDP nazorati va Asl Belgisi',
     photoLink: 'Majmua parametrlari',
     metric1Val: '10 000 m²',
     metric1Label: 'Toshkentdagi «A» toifali ombor majmuasi',
@@ -63,14 +66,14 @@ export const uz: Dictionary = {
     metric3Label: 'Shaxsiy filiallar va taqsimlash markazlari',
     metric4Val: '12–24 soat',
     metric4Label: 'Dorixona va klinikalarga yetkazib berish',
-    licenseTitle: 'GDP standarti boʻyicha rasmiy ulgurji distribyutsiya',
+    licenseTitle: 'GDP standarti boʻyicha ulgurji distribyutsiya',
     licenseDesc:
-      'Ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar, xalqaro GDP qoidalariga toʻliq muvofiqlik va Oʻzbekiston Respublikasi Sogʻliqni saqlash vazirligi reyestri (Litsenziya № 18563).',
+      'Ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar. OʻzR SSV № 18563 litsenziyasi va xalqaro GDP talablariga toʻliq muvofiqlik.',
     pdfAction: 'GDP sertifikati (PDF)',
     licenseAction: 'Litsenziya toʻplamini soʻrash',
-    deliveryTitle: 'Butun Oʻzbekiston boʻylab yetkazib berish',
+    deliveryTitle: 'Butun Oʻzbekiston boʻylab logistika',
     deliveryDesc:
-      '13 ta hududiy filial va taqsimlash markazlari klinika hamda dorixonalarni 12–24 soat ichida dori vositalari bilan uzluksiz taʼminlaydi.',
+      '13 ta hududiy taqsimlash markazi — klinika va dorixonalarga 12–24 soat ichida muntazam yetkazib berish.',
     deliveryCities:
       'Toshkent, Samarqand, Fargʻona, Buxoro, Andijon, Namangan va barcha viloyatlar.',
     deliveryAction: 'Yetkazib berish shartlari',

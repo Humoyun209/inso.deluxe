@@ -77,26 +77,26 @@ const InsoPartnerContact = forwardRef<
         nameInput.current?.focus({ preventScroll: true });
       }} />
       <section id="contacts" aria-labelledby="partner-contact-title" className="scroll-mt-18 px-4 pb-12 sm:px-6 lg:px-8 lg:pb-20">
-        <div className="mx-auto grid max-w-[1360px] items-center gap-8 border-t border-[var(--inso-border-subtle)] pt-10 text-[var(--inso-heading-text)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-14">
+        <div className="mx-auto grid max-w-[85rem] items-center gap-8 border-t border-[var(--inso-border-subtle)] pt-10 text-[var(--inso-heading-text)] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:pt-14">
           <div className="min-w-0">
             <div className="hero-eyebrow text-xs font-semibold text-[var(--inso-badge-color)] uppercase tracking-[0.16em] mb-3">
               <span>{t.badge}</span>
             </div>
-            <h2 id="partner-contact-title" className="text-balance text-3xl sm:text-4xl lg:text-[38px] font-normal leading-[1.08] tracking-tight font-serif italic text-[var(--inso-accent-italic)]">
+            <h2 id="partner-contact-title" className="text-balance text-3xl sm:text-4xl lg:text-[2.375rem] font-normal leading-[1.08] tracking-tight font-serif italic text-[var(--inso-accent-italic)]">
               <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">{t.title}</em>
             </h2>
             <div className="mt-6 flex items-start gap-3">
               <Phone aria-hidden="true" className="mt-1 size-4 shrink-0 text-[var(--inso-primary)]" />
-              <div><p className="mb-1 text-[12px] text-[var(--inso-muted-text)]">{t.phone}</p>
+              <div><p className="mb-1 text-[0.75rem] text-[var(--inso-muted-text)]">{t.phone}</p>
                 <a className="block w-fit text-xl font-semibold hover:underline" href="tel:+998935056552">+998 93 505 65 52</a>
-                <a className="mt-1 block w-fit text-[15px] sm:text-[16px] hover:underline" href="tel:+998712006552">+998 71 200 65 52</a>
+                <a className="mt-1 block w-fit text-[0.9375rem] sm:text-[1rem] hover:underline" href="tel:+998712006552">+998 71 200 65 52</a>
               </div>
             </div>
-            <a className="mt-4 inline-flex items-center gap-3 text-[16px] sm:text-[17px] hover:underline" href="mailto:sales@inso.uz"><Mail aria-hidden="true" className="size-4 text-[var(--inso-primary)]" />sales@inso.uz</a>
+            <a className="mt-4 inline-flex items-center gap-3 text-[1rem] sm:text-[1.0625rem] hover:underline" href="mailto:sales@inso.uz"><Mail aria-hidden="true" className="size-4 text-[var(--inso-primary)]" />sales@inso.uz</a>
             <div id="map" className="mt-4 flex scroll-mt-24 items-start gap-3 border-t border-[var(--inso-border-subtle)] pt-4">
               <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-[var(--inso-primary)]" />
-              <div><p className="text-[16px] sm:text-[17px]">{t.address}</p>
-                <a className="mt-1.5 inline-flex items-center gap-1 text-[15px] sm:text-[16px] font-semibold text-[var(--inso-primary)] hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=160+Bogishamol+Street%2C+Yunusabad%2C+Tashkent%2C+Uzbekistan" target="_blank" rel="noreferrer">{t.route}<ArrowUpRight aria-hidden="true" className="size-4" /></a>
+              <div><p className="text-[1rem] sm:text-[1.0625rem]">{t.address}</p>
+                <a className="mt-1.5 inline-flex items-center gap-1 text-[0.9375rem] sm:text-[1rem] font-semibold text-[var(--inso-primary)] hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=160+Bogishamol+Street%2C+Yunusabad%2C+Tashkent%2C+Uzbekistan" target="_blank" rel="noreferrer">{t.route}<ArrowUpRight aria-hidden="true" className="size-4" /></a>
               </div>
             </div>
 
@@ -127,7 +127,7 @@ const InsoPartnerContact = forwardRef<
                 priority={false}
               />
             </div>
-            <h3 className="relative z-10 mb-5 text-xl sm:text-[22px] lg:text-[24px] font-semibold tracking-tight">{t.formTitle}</h3>
+            <h3 className="relative z-10 mb-5 text-xl sm:text-[1.375rem] lg:text-[1.5rem] font-semibold tracking-tight">{t.formTitle}</h3>
               <fieldset disabled={status === 'pending'} className="relative z-10 grid gap-4 text-sm font-semibold text-[var(--inso-heading-text)]">
                 <label>{t.name}<input ref={nameInput} name="name" required maxLength={120} autoComplete="name" className={field} /></label>
                 <label>{t.contact}<input name="contact" required maxLength={160} className={field} /></label>

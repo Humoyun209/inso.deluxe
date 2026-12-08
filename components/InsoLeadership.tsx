@@ -138,18 +138,18 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
       tabIndex={0}
       ref={containerRef}
     >
-      <div className="mx-auto max-w-[1360px] w-full px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8">
         {/* Section Header (Native light styling matching the page) */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <p className="text-[12px] font-semibold tracking-[0.18em] uppercase text-[var(--inso-badge-color)] mb-2 flex items-center justify-center gap-2.5">
+          <p className="text-[0.75rem] font-semibold tracking-[0.18em] uppercase text-[var(--inso-badge-color)] mb-2 flex items-center justify-center gap-2.5">
             <span className="w-6 h-px bg-[var(--inso-badge-color)]/50" />
             {t.sectionBadge}
             <span className="w-6 h-px bg-[var(--inso-badge-color)]/50" />
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[38px] font-normal tracking-tight text-[var(--inso-accent-italic)] mb-2 leading-tight font-serif italic">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.375rem] font-normal tracking-tight text-[var(--inso-accent-italic)] mb-2 leading-tight font-serif italic">
             <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">{t.sectionTitle}</em>
           </h2>
-          <p className="text-[16px] sm:text-[17px] text-[var(--inso-muted-text)] font-light max-w-xl mx-auto leading-relaxed">
+          <p className="text-[1rem] sm:text-[1.0625rem] text-[var(--inso-muted-text)] font-light max-w-xl mx-auto leading-relaxed">
             {t.sectionLead}
           </p>
         </div>
@@ -221,7 +221,7 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
 
                     {/* Top Role Badge */}
                     <div className="absolute top-0 inset-x-0 p-4 z-20 flex justify-between items-center bg-gradient-to-b from-black/60 to-transparent">
-                      <span className="text-[11px] font-semibold tracking-wider text-[var(--inso-dark-accent)] uppercase px-3 py-1 rounded-full bg-black/40 border border-[var(--inso-dark-accent)]/30 backdrop-blur-md">
+                      <span className="text-[0.6875rem] font-semibold tracking-wider text-[var(--inso-dark-accent)] uppercase px-3 py-1 rounded-full bg-black/40 border border-[var(--inso-dark-accent)]/30 backdrop-blur-md">
                         {localize(person.role, lang)}
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
                     {/* Bottom Info Overlay directly inside the card */}
                     <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-20 bg-gradient-to-t from-[#0A1930]/95 via-[#0A1930]/80 via-50% to-transparent flex flex-col justify-end text-left text-white">
                       {/* Full Name in Georgia serif italic */}
-                      <h3 className="text-xl sm:text-[22px] lg:text-[24px] font-normal tracking-tight leading-snug font-serif italic text-white">
+                      <h3 className="text-xl sm:text-[1.375rem] lg:text-[1.5rem] font-normal tracking-tight leading-snug font-serif italic text-white">
                         <em className="font-serif italic font-normal text-[var(--inso-dark-accent)]">
                           {localize(person.name, lang)}
                         </em>

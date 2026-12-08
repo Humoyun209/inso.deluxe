@@ -748,7 +748,7 @@ export default function InsoBrandStage({
           style={{ bottom: '84.5%' }}
           className="pointer-events-none absolute right-5 sm:right-6 z-20 text-right"
         >
-          <span className="inline-block whitespace-nowrap text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90 leading-tight drop-shadow-xs">
+          <span className="inline-block whitespace-nowrap text-[0.625rem] sm:text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/90 leading-tight drop-shadow-xs">
             {brand.callout[lang]}
           </span>
         </div>
@@ -776,7 +776,7 @@ export default function InsoBrandStage({
           })}
         </div>
         <div className="px-2.5 py-2 border-t border-white/10">
-          <p className="text-[10px] sm:text-[11px] font-medium text-white/90 truncate text-center">
+          <p className="text-[0.625rem] sm:text-[0.6875rem] font-medium text-white/90 truncate text-center">
             {brand.miniCardTitle[lang]}
           </p>
         </div>

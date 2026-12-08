@@ -52,8 +52,11 @@ export const zh: Dictionary = {
     badge: '02 · 基础设施与仓储物流',
     title: 'INSO Group 全程医药分销与物流体系',
     subtitle:
-      '拥有符合国际标准的自有甲级（Class A）医药仓储物流综合体、全程验证冷链体系，以及覆盖乌兹别克斯坦全境的13个区域配送枢纽。',
+      '自建甲级医药仓储、全程冷链温控与覆盖全国的13个区域枢纽直供网络。',
     photoCaption: '位于塔什干的中央甲级医药仓储物流综合体',
+    fleetCaption: '冷链车队 +2…+8 °C',
+    aisleCaption: '甲级高架立体库区',
+    insetCaption: 'GDP质检与追溯',
     photoLink: '园区详细参数',
     metric1Val: '10 000 м²',
     metric1Label: '塔什干甲级现代化仓储综合体',
@@ -63,14 +66,14 @@ export const zh: Dictionary = {
     metric3Label: '自营分公司与区域分拨中心',
     metric4Val: '12–24小时',
     metric4Label: '药房与医疗机构标准配送时效',
-    licenseTitle: '符合WHO GDP标准的正规医药批发分销',
+    licenseTitle: '符合GDP标准的正规医药批发分销',
     licenseDesc:
-      '与全球制药商直接签订分销协议。严格执行国际《药品优良分销规范》（GDP），获乌兹别克斯坦卫生部正式许可认证（执照编号 № 18563）。',
+      '与制药企业直签合作。持有乌兹别克斯坦卫生部 № 18563 许可，全面执行国际GDP规范。',
     pdfAction: 'GDP资质认证 (PDF)',
     licenseAction: '申请完整资质文件包',
-    deliveryTitle: '覆盖乌兹别克斯坦全境的配送网络',
+    deliveryTitle: '覆盖乌兹别克斯坦全境的物流体系',
     deliveryDesc:
-      '13个区域分公司与现代仓储中心，实现12至24小时内向各级医院、诊所及连锁药房直供配送。',
+      '13个区域分拨中心面向医院与药房每日配送，12至24小时高效履约。',
     deliveryCities:
       '塔什干、撒马尔罕、费尔干纳、布哈拉、安集延、纳曼干及乌兹别克斯坦全部行政区。',
     deliveryAction: '区域供货合作细则',

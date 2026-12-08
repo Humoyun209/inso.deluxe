@@ -114,6 +114,12 @@
   }
 }
 
+@media (min-width: 1560px) {
+  html {
+    font-size: clamp(16px, 0.95vw + 1.2px, 22px);
+  }
+}
+
 @layer base {
   body {
     font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -369,7 +375,7 @@ nextjs-portal,
 .hero-track {
   --masthead-height: 5rem;
   scroll-margin-top: var(--masthead-height);
-  --gutter: max(clamp(1rem, 4.4vw, 4rem), calc((100% - 1216px) / 2));
+  --gutter: max(clamp(1rem, 4.4vw, 4rem), calc((100% - 76rem) / 2));
   position: relative;
   background: var(--inso-bg-surface, #F7F4EE);
 }

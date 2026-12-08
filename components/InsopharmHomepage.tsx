@@ -40,7 +40,7 @@ import InsoStoryVideo from '@/components/InsoStoryVideo';
 function LanguageBadge({ code, active = false }: { code: Language; active?: boolean }) {
   return (
     <span
-      className={`font-[family-name:var(--font-mono)] text-[11px] font-bold px-1.5 py-0.5 rounded transition-colors uppercase ${
+      className={`font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-1.5 py-0.5 rounded transition-colors uppercase ${
         active
           ? 'bg-white/20 text-white'
           : 'bg-teal-50 text-[#185d53] border border-teal-200/60'
@@ -341,7 +341,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
           1. STICKY HEADER (Main Menu: About Us · Subbrands · News · Career)
          ===================================================================== */}
       <header className="inso-masthead sticky top-0 z-40 h-18 sm:h-20 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="max-w-[85rem] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Official Holding Brand Logo */}
           <motion.a
             href="#top"
@@ -364,29 +364,29 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
           {/* Zone 2: Main Menu on Header: О нас, Бренды, Новости, Карьера */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 xl:gap-8 text-[16px] font-semibold text-slate-800"
+            className="hidden lg:flex items-center gap-7 xl:gap-8 text-[1rem] font-semibold text-slate-800"
           >
             <a
               href="#about"
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navAbout}
             </a>
             <a
               href="#subbrands"
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navBrands}
             </a>
             <a
               href="#news"
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navNews}
             </a>
             <a
               href="#career"
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[16px]"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
             >
               {t.navCareer}
             </a>
@@ -446,7 +446,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                           >
                             <div className="flex items-center gap-2.5">
                               <span
-                                className={`text-[11px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                                className={`text-[0.6875rem] font-bold px-1.5 py-0.5 rounded uppercase ${
                                   active
                                     ? 'bg-white/20 text-white'
                                     : 'bg-[var(--inso-primary)]/10 text-[var(--inso-primary)] border border-[var(--inso-border-subtle)]'
@@ -474,7 +474,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             <a
               href="#contacts"
               onClick={togglePalette}
-              className="inso-action hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-5 text-[15px] sm:text-[16px] font-semibold rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+              className="inso-action hidden sm:inline-flex items-center gap-2 h-10 sm:h-11 px-5 text-[0.9375rem] sm:text-[1rem] font-semibold rounded-full whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5 text-current opacity-80" />
               <span>{t.ctaContact}</span>
@@ -541,7 +541,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                           }`}
                         >
                           <span
-                            className={`text-[11px] font-bold px-1.5 py-0.5 rounded uppercase ${
+                            className={`text-[0.6875rem] font-bold px-1.5 py-0.5 rounded uppercase ${
                               active
                                 ? 'bg-white/20 text-white'
                                 : 'bg-[var(--inso-primary)]/10 text-[var(--inso-primary)]'
@@ -627,13 +627,13 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       <section id="top" className="relative isolate bg-[#fafaf6] text-[#183f48]">
         <InsoHero key={animatedHero ? 'animated' : 'static'} animated={animatedHero} copy={dict.hero} lang={lang} onDocuments={() => setLicensesModalOpen(true)} onBrandsHidden={closeBrands}>
         <div className="inso-brand-strip relative z-30 border-t border-[var(--brand-rule)]">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8">
             {/* Desktop View (>= 1024px): "Наши бренды" + 6 clickable names in one row */}
             <div className="hidden lg:flex items-center justify-between py-3">
               <div className="flex items-center gap-4 xl:gap-6 w-full min-w-0">
                 <div className="flex items-center gap-2 shrink-0 pr-4 border-r border-[var(--brand-rule)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-accent)]" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand-accent)] font-[family-name:var(--font-mono)] whitespace-nowrap">
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-[var(--brand-accent)] font-[family-name:var(--font-mono)] whitespace-nowrap">
                     {lang === 'ru'
                       ? 'Наши бренды'
                       : lang === 'uz'
@@ -702,10 +702,10 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                               <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-white/10">
                                 <div>
                                   <div className="flex items-center gap-2">
-                                    <span className="font-[family-name:var(--font-mono)] text-[10px] font-bold text-teal-300 uppercase tracking-wider">
+                                    <span className="font-[family-name:var(--font-mono)] text-[0.625rem] font-bold text-teal-300 uppercase tracking-wider">
                                       {sb.shortCode}
                                     </span>
-                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-200 border border-teal-400/20 font-medium">
+                                    <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-200 border border-teal-400/20 font-medium">
                                       {sb.badge[lang] || sb.badge.ru}
                                     </span>
                                   </div>
@@ -728,7 +728,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                               </p>
 
                               <div className="mt-3.5 pt-2.5 border-t border-white/10 flex items-center justify-between">
-                                <span className="text-[10px] text-slate-400 font-[family-name:var(--font-mono)]">
+                                <span className="text-[0.625rem] text-slate-400 font-[family-name:var(--font-mono)]">
                                   {sb.skuCountLabel[lang] || sb.skuCountLabel.ru}
                                 </span>
                                 <Link
@@ -816,7 +816,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                       ? 'INSO 集团控股品牌'
                       : 'INSO Holding Brands'}
                   </h3>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-300 border border-teal-400/20 font-[family-name:var(--font-mono)]">
+                  <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-300 border border-teal-400/20 font-[family-name:var(--font-mono)]">
                     6
                   </span>
                 </div>
@@ -847,7 +847,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                         className="w-full flex items-center justify-between py-1 text-left cursor-pointer"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="font-[family-name:var(--font-mono)] text-[11px] font-bold text-teal-300 w-14 shrink-0">
+                          <span className="font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold text-teal-300 w-14 shrink-0">
                             {sb.shortCode}
                           </span>
                           <span
@@ -874,7 +874,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                             className="overflow-hidden pt-2 pb-1 pl-3.5 border-l-2 border-teal-400/40 ml-2"
                           >
-                            <div className="text-[11px] font-medium text-teal-300 mb-1">
+                            <div className="text-[0.6875rem] font-medium text-teal-300 mb-1">
                               {sb.badge[lang] || sb.badge.ru}
                             </div>
                             <p className="text-xs text-slate-300/90 leading-relaxed">
@@ -993,12 +993,12 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                           {doc.title[lang] || doc.title.ru}
                         </span>
                         {doc.fileSize && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-400/10 text-teal-300 border border-teal-400/20 font-[family-name:var(--font-mono)]">
+                          <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-md bg-teal-400/10 text-teal-300 border border-teal-400/20 font-[family-name:var(--font-mono)]">
                             {doc.fileSize}
                           </span>
                         )}
                         {doc.statusLabel && (
-                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/10 text-slate-300">
+                          <span className="text-[0.625rem] font-medium px-2 py-0.5 rounded-md bg-white/10 text-slate-300">
                             {doc.statusLabel[lang] || doc.statusLabel.ru}
                           </span>
                         )}
@@ -1006,7 +1006,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                       <div className="text-xs text-teal-200/90 font-medium">
                         {doc.authority[lang] || doc.authority.ru}
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-300/80 leading-relaxed">
+                      <p className="text-[0.6875rem] sm:text-xs text-slate-300/80 leading-relaxed">
                         {doc.details[lang] || doc.details.ru}
                       </p>
                     </div>
@@ -1050,7 +1050,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
               {/* Modal Footer */}
               <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400 shrink-0">
-                <div className="flex items-center gap-1.5 text-[11px]">
+                <div className="flex items-center gap-1.5 text-[0.6875rem]">
                   <ShieldCheck className="w-4 h-4 text-teal-300 shrink-0" />
                   <span>
                     {lang === 'ru'
@@ -1085,7 +1085,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       <InsoCredentials lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
@@ -1094,30 +1094,29 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
          ===================================================================== */}
       <section
         id="about"
-        className="scroll-mt-20 pt-10 sm:pt-12 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
+        className="scroll-mt-20 py-10 sm:py-12 lg:py-[clamp(1.75rem,3.5svh,3rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-slate-900"
       >
-        <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
-          {/* Part 1: Split Editorial Header — Title Left, Narrative Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
-            <div className="lg:col-span-6 space-y-3">
-              <div className="hero-eyebrow text-xs font-semibold text-[var(--inso-badge-color)] uppercase tracking-[0.16em]">
+        <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-[clamp(1.75rem,3.6svh,2.75rem)]">
+          {/* Part 1 & 2: Editorial Split — Title & Narrative Left (5 cols), 16:9 Story Video Right (7 cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="hero-eyebrow !mb-2 text-xs font-semibold text-[var(--inso-badge-color)] uppercase tracking-[0.16em]">
                 <span>{dict.about.badge}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.5rem] font-normal tracking-tight leading-[1.1] text-balance font-serif italic text-[var(--inso-accent-italic)]">
                 <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">{dict.about.title}</em>
               </h2>
-            </div>
 
-            <div className="lg:col-span-6 lg:pb-1">
-              <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-xl lg:ml-auto">
+              <p className="text-sm sm:text-base xl:text-[1.0625rem] text-slate-600 font-normal leading-relaxed max-w-lg pt-1">
                 {dict.about.lead}
               </p>
             </div>
-          </div>
 
-          {/* Part 2: Wide Cinema Video Frame with Caption & Playback Toggle */}
-          <InsoStoryVideo lang={lang} caption={dict.about.videoCaption} />
+            <div className="lg:col-span-7">
+              <InsoStoryVideo lang={lang} caption={dict.about.videoCaption} />
+            </div>
+          </div>
 
           {/* Part 3: Connected Horizontal Timeline (Solid past -> Concentric current -> Dashed future) */}
           <div className="pt-2 sm:pt-4">
@@ -1166,7 +1165,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
 
                   <div className="lg:pr-7">
                     <div
-                      className={`hidden lg:block text-2xl sm:text-3xl lg:text-[32px] tracking-tight leading-none tabular-nums ${
+                      className={`hidden lg:block text-2xl sm:text-3xl lg:text-[2rem] tracking-tight leading-none tabular-nums ${
                         milestone.isCurrent
                           ? 'font-extrabold text-[var(--inso-primary)]'
                           : milestone.isFuture
@@ -1177,7 +1176,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                       {milestone.year}
                     </div>
 
-                    <h3 className="text-[15px] sm:text-base font-bold text-slate-900 lg:mt-3 leading-snug">
+                    <h3 className="text-[0.9375rem] sm:text-base font-bold text-slate-900 lg:mt-3 leading-snug">
                       {milestone.title[lang]}
                     </h3>
 
@@ -1193,7 +1192,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       </section>
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
@@ -1201,7 +1200,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       <InsoBusinessLines lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
@@ -1209,7 +1208,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       <InsoLeadership lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
@@ -1217,7 +1216,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       <InsoNews lang={lang} />
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 
@@ -1233,7 +1232,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       />
 
       {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
       </div>
 

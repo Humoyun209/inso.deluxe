@@ -234,7 +234,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
       aria-labelledby="news-title"
       className="scroll-mt-20 pt-10 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 text-slate-900"
     >
-      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
         {/* =================================================================
             1. SECTION HEADER (Consistent Swiss Editorial Typography)
            ================================================================= */}
@@ -245,14 +245,14 @@ export default function InsoNews({ lang }: { lang: Language }) {
 
           <h2
             id="news-title"
-            className="text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]"
+            className="text-2xl sm:text-3xl lg:text-[2.375rem] font-normal tracking-tight leading-[1.12] text-balance font-serif italic text-[var(--inso-accent-italic)]"
           >
             <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">
               {t.titleMain} {t.titleAccent}
             </em>
           </h2>
 
-          <p className="text-base sm:text-[17px] text-slate-600 font-normal leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-[1.0625rem] text-slate-600 font-normal leading-relaxed max-w-2xl">
             {t.subtitle}
           </p>
         </div>
@@ -284,7 +284,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
 
                 {/* Meta: Category & Date */}
                 <div className="flex items-center justify-between text-xs gap-3">
-                  <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[11px] truncate">
+                  <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[0.6875rem] truncate">
                     {item.category[lang]}
                   </span>
                   <div className="flex items-center gap-1.5 text-slate-400 font-normal shrink-0">
@@ -293,7 +293,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
                 </div>
 
                 {/* Article Title */}
-                <h3 className="text-lg sm:text-[19px] font-bold text-slate-900 tracking-tight leading-snug group-hover:text-[var(--inso-primary)] transition-colors mt-2.5 line-clamp-2">
+                <h3 className="text-lg sm:text-[1.1875rem] font-bold text-slate-900 tracking-tight leading-snug group-hover:text-[var(--inso-primary)] transition-colors mt-2.5 line-clamp-2">
                   {item.title[lang]}
                 </h3>
 
@@ -345,7 +345,7 @@ export default function InsoNews({ lang }: { lang: Language }) {
 
             {/* Modal Category & Date */}
             <div className="flex items-center gap-3 text-xs mb-3">
-              <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[11px]">
+              <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[0.6875rem]">
                 {activeArticle.category[lang]}
               </span>
               <span className="text-slate-300">·</span>

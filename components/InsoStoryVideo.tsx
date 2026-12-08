@@ -68,7 +68,7 @@ export default function InsoStoryVideo({
   return (
     <div
       ref={containerRef}
-      className="relative w-full aspect-[16/9] md:aspect-[2.15/1] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-[0_18px_48px_-24px_rgba(17,36,77,0.28)] group"
+      className="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-[#132342]/12 shadow-[0_18px_48px_-24px_rgba(17,36,77,0.28)] group"
     >
       <video
         ref={videoRef}
@@ -81,7 +81,7 @@ export default function InsoStoryVideo({
         onClick={togglePlayback}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="w-full h-full object-cover object-[50%_28%] cursor-pointer"
+        className="w-full h-full object-cover object-center cursor-pointer"
       />
 
       {/* Subtle bottom scrim for caption legibility */}
@@ -91,7 +91,7 @@ export default function InsoStoryVideo({
       />
 
       {caption && (
-        <p className="pointer-events-none absolute bottom-4 left-5 sm:bottom-6 sm:left-7 right-20 z-10 text-xs sm:text-sm lg:text-[15px] text-white/95 font-normal leading-snug max-w-md drop-shadow-xs">
+        <p className="pointer-events-none absolute bottom-4 left-5 sm:bottom-6 sm:left-7 right-20 z-10 text-xs sm:text-sm lg:text-[0.9375rem] text-white/95 font-normal leading-snug max-w-md drop-shadow-xs">
           {caption}
         </p>
       )}

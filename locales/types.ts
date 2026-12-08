@@ -52,6 +52,9 @@ export interface DistributionLocale {
   title: string;
   subtitle: string;
   photoCaption: string;
+  fleetCaption: string;
+  aisleCaption: string;
+  insetCaption: string;
   photoLink: string;
   metric1Val: string;
   metric1Label: string;

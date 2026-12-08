@@ -117,7 +117,7 @@ function BrandTilesRow({
           <div className="w-full py-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white/85">
             <BrandTileIcon icon={tile.icon} />
           </div>
-          <span className="text-[11px] sm:text-xs text-white/75 leading-tight font-normal">
+          <span className="text-[0.6875rem] sm:text-xs text-white/75 leading-tight font-normal">
             {tile.label[lang]}
           </span>
         </div>
@@ -208,7 +208,7 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
     >
       <div id="brands" className="absolute -top-20" />
 
-      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8">
         {/* Outer card uses overflow-x-clip (NOT overflow-hidden) so lg:sticky works */}
         <div className="relative rounded-2xl bg-[#0D1B34] border border-white/10 text-white p-6 sm:p-10 lg:p-12 xl:p-14 shadow-xs">
           {/* Clipped decorative background layer */}
@@ -256,7 +256,7 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
 
               <h2
                 id="subbrands-heading"
-                className="text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight leading-[1.08] text-balance font-serif italic text-[#F8F6F0]"
+                className="text-3xl sm:text-4xl lg:text-[2.625rem] font-normal tracking-tight leading-[1.08] text-balance font-serif italic text-[#F8F6F0]"
               >
                 {t.titleMain} {t.titleAccent}
               </h2>
@@ -293,7 +293,7 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                           onClick={() => scrollToStep(idx)}
                           aria-label={`${brand.index} ${brand.name}`}
                           aria-current={active ? 'step' : undefined}
-                          className={`text-[11px] font-semibold tabular-nums [writing-mode:vertical-rl] rotate-180 py-1.5 transition-colors cursor-pointer ${
+                          className={`text-[0.6875rem] font-semibold tabular-nums [writing-mode:vertical-rl] rotate-180 py-1.5 transition-colors cursor-pointer ${
                             active
                               ? 'text-[#F8F6F0]'
                               : 'text-white/30 hover:text-white/70'
@@ -323,14 +323,14 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                 </div>
               </div>
 
-              {/* 6 Scrollable Brand Chapters with soft top/bottom mask fade */}
+              {/* 6 Scrollable Brand Chapters with shallow edge fade (2rem so 01 and 06 stay 100% bright) */}
               <div
-                className="flex-1 min-w-0"
+                className="flex-1 min-w-0 py-8"
                 style={{
                   WebkitMaskImage:
-                    'linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)',
+                    'linear-gradient(to bottom, transparent 0, black 2rem, black calc(100% - 2rem), transparent 100%)',
                   maskImage:
-                    'linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)',
+                    'linear-gradient(to bottom, transparent 0, black 2rem, black calc(100% - 2rem), transparent 100%)',
                 }}
               >
                 {BRANDS_SHOWCASE.map((brand, idx) => {
@@ -360,12 +360,12 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                         </div>
 
                         {/* 2. Large Serif Italic Headline (flush-left, no duplicate number) */}
-                        <h3 className="font-serif italic font-normal text-[34px] xl:text-[42px] leading-[1.08] tracking-tight text-[#F8F6F0]">
+                        <h3 className="font-serif italic font-normal text-[2.125rem] xl:text-[2.625rem] leading-[1.08] tracking-tight text-[#F8F6F0]">
                           {brand.name}
                         </h3>
 
                         {/* 3. Description */}
-                        <p className="text-[15px] text-white/80 font-normal leading-relaxed max-w-md">
+                        <p className="text-[0.9375rem] text-white/80 font-normal leading-relaxed max-w-md">
                           {brand.description[lang]}
                         </p>
 
@@ -413,7 +413,7 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                     {brand.name}
                   </h3>
 
-                  <p className="text-sm sm:text-[15px] text-white/80 font-normal leading-relaxed">
+                  <p className="text-sm sm:text-[0.9375rem] text-white/80 font-normal leading-relaxed">
                     {brand.description[lang]}
                   </p>
 

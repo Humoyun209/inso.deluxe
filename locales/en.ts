@@ -52,8 +52,11 @@ export const en: Dictionary = {
     badge: '02 · INFRASTRUCTURE & LOGISTICS',
     title: 'How Distribution Works at INSO Group',
     subtitle:
-      'Proprietary Class-A pharmaceutical logistics complex, validated cold chain continuity, and 13 regional hubs for express supply to clinics and pharmacies.',
+      'Class-A warehouse complex, validated cold chain, and 13 branches for direct nationwide supply.',
     photoCaption: 'Central Logistics Complex in Tashkent, Class A Facility',
+    fleetCaption: 'Cold-Chain Fleet +2…+8 °C',
+    aisleCaption: 'Class-A Racking Storage',
+    insetCaption: 'GDP & Asl Belgisi Check',
     photoLink: 'Facility specifications',
     metric1Val: '10,000 m²',
     metric1Label: 'Class-A warehouse complex in Tashkent',
@@ -63,14 +66,14 @@ export const en: Dictionary = {
     metric3Label: 'Proprietary branches and fulfillment hubs',
     metric4Val: '12–24 h',
     metric4Label: 'Dispatch SLA to pharmacies and clinics',
-    licenseTitle: 'Licensed Wholesale Distribution under GDP Standards',
+    licenseTitle: 'Licensed Wholesale under GDP Standards',
     licenseDesc:
-      'Direct manufacturer supply agreements. Full compliance with international Good Distribution Practice standards and Ministry of Health of Uzbekistan regulatory register (Licence № 18563).',
+      'Direct manufacturer contracts. MoH Uzbekistan Licence № 18563 with full international Good Distribution Practice compliance.',
     pdfAction: 'GDP Certificate (PDF)',
     licenseAction: 'Request licence package',
-    deliveryTitle: 'Nationwide Delivery Coverage',
+    deliveryTitle: 'Nationwide Medical Logistics',
     deliveryDesc:
-      '13 regional branches and fulfillment centers supply hospitals, clinics, and pharmacy networks with 12 to 24 hour dispatch protocols.',
+      '13 regional distribution hubs delivering daily to clinics and pharmacies within 12–24 hours.',
     deliveryCities:
       'Tashkent, Samarkand, Fergana, Bukhara, Andijan, Namangan, and all provinces.',
     deliveryAction: 'Regional supply terms',
