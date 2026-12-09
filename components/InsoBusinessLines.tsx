@@ -106,22 +106,112 @@ function BrandCtaButton({
 function BrandTilesRow({
   brand,
   lang,
+  activeCategoryKey,
+  onSelectCategory,
 }: {
   brand: BrandShowcaseItem;
   lang: Language;
+  activeCategoryKey?: string;
+  onSelectCategory?: (categoryKey: string) => void;
 }) {
+  const isFilterable = Boolean(brand.featuredDrugs?.length && onSelectCategory);
+  const gridCols = brand.tiles.length >= 4 ? 'grid-cols-2 sm:grid-cols-4 max-w-lg' : 'grid-cols-3 max-w-md';
+
   return (
-    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-md items-start">
-      {brand.tiles.map((tile) => (
-        <div key={tile.icon} className="flex flex-col items-center text-center gap-2">
-          <div className="w-full py-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white/85">
-            <BrandTileIcon icon={tile.icon} />
+    <div className={`grid ${gridCols} gap-2.5 sm:gap-3 items-start`}>
+      {brand.tiles.map((tile, idx) => {
+        const key = tile.id ?? `${tile.icon}-${idx}`;
+        const active = isFilterable && tile.id === activeCategoryKey;
+
+        if (isFilterable && tile.id) {
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectCategory?.(tile.id as string);
+              }}
+              aria-pressed={active}
+              className="flex flex-col items-center text-center gap-2 cursor-pointer group"
+            >
+              <div
+                className={`w-full py-3.5 rounded-xl border flex items-center justify-center transition-all ${
+                  active
+                    ? 'bg-white/[0.14] border-[#93C5FD]/65 text-white shadow-[0_0_20px_rgba(147,197,253,0.2)]'
+                    : 'bg-white/[0.04] border-white/10 text-white/75 group-hover:bg-white/[0.09] group-hover:text-white'
+                }`}
+              >
+                <BrandTileIcon icon={tile.icon} />
+              </div>
+              <span
+                className={`text-[0.6875rem] sm:text-xs leading-tight transition-colors ${
+                  active ? 'text-white font-semibold' : 'text-white/70 font-normal group-hover:text-white/90'
+                }`}
+              >
+                {tile.label[lang]}
+              </span>
+            </button>
+          );
+        }
+
+        return (
+          <div key={key} className="flex flex-col items-center text-center gap-2">
+            <div className="w-full py-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white/85">
+              <BrandTileIcon icon={tile.icon} />
+            </div>
+            <span className="text-[0.6875rem] sm:text-xs text-white/75 leading-tight font-normal">
+              {tile.label[lang]}
+            </span>
           </div>
-          <span className="text-[0.6875rem] sm:text-xs text-white/75 leading-tight font-normal">
-            {tile.label[lang]}
-          </span>
-        </div>
-      ))}
+        );
+      })}
+    </div>
+  );
+}
+
+function BrandFeaturedDrugsRow({
+  brand,
+  lang,
+  activeCategoryKey,
+  selectedDrugId,
+  onSelect,
+}: {
+  brand: BrandShowcaseItem;
+  lang: Language;
+  activeCategoryKey: string;
+  selectedDrugId: string;
+  onSelect: (id: string) => void;
+}) {
+  if (!brand.featuredDrugs?.length) return null;
+  const filtered = brand.featuredDrugs.filter((d) => d.categoryKey === activeCategoryKey);
+  if (!filtered.length) return null;
+
+  return (
+    <div className="flex flex-wrap gap-2 max-w-lg pt-1">
+      {filtered.map((drug) => {
+        const selected = drug.id === selectedDrugId;
+        return (
+          <button
+            key={drug.id}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(drug.id);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+              selected
+                ? 'bg-[#F3EFE6] text-[#0D1B34] border-[#F3EFE6] font-semibold shadow-2xs'
+                : 'bg-white/[0.05] text-white/85 border-white/15 hover:bg-white/12 hover:text-white'
+            }`}
+          >
+            <span>{drug.name[lang]}</span>
+            <span className={selected ? 'text-[#0D1B34]/65' : 'text-white/50'}>
+              · {drug.organLabel[lang]}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -130,6 +220,15 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
   const t = getDictionary(lang).businessLines;
   const reducedMotion = Boolean(useReducedMotion());
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedLpsCategory, setSelectedLpsCategory] = useState('neuro');
+  const [selectedLpsDrugId, setSelectedLpsDrugId] = useState('zinsinat-lps');
+
+  const handleSelectLpsCategory = (categoryKey: string) => {
+    setSelectedLpsCategory(categoryKey);
+    const lpsBrand = BRANDS_SHOWCASE.find((b) => b.id === 'lps');
+    const firstDrug = lpsBrand?.featuredDrugs?.find((d) => d.categoryKey === categoryKey);
+    if (firstDrug) setSelectedLpsDrugId(firstDrug.id);
+  };
   const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -368,8 +467,21 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                           {brand.description[lang]}
                         </p>
 
-                        {/* 4. 3 Glass Micro-Tiles */}
-                        <BrandTilesRow brand={brand} lang={lang} />
+                        {/* 4. Interactive Category Tiles & Filtered Drugs */}
+                        <BrandTilesRow
+                          brand={brand}
+                          lang={lang}
+                          activeCategoryKey={brand.featuredDrugs ? selectedLpsCategory : undefined}
+                          onSelectCategory={brand.featuredDrugs ? handleSelectLpsCategory : undefined}
+                        />
+
+                        <BrandFeaturedDrugsRow
+                          brand={brand}
+                          lang={lang}
+                          activeCategoryKey={selectedLpsCategory}
+                          selectedDrugId={selectedLpsDrugId}
+                          onSelect={setSelectedLpsDrugId}
+                        />
 
                         {/* 5. Cream CTA Pill */}
                         <div className="pt-2">
@@ -384,7 +496,11 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
 
             {/* Right Side: Sticky Holographic Visual Stage (vertically centered in viewport) */}
             <div className="lg:col-span-6 lg:sticky lg:top-[clamp(6rem,calc(50vh-225px),14rem)] self-start">
-              <InsoBrandStage brand={activeBrand} lang={lang} />
+              <InsoBrandStage
+                brand={activeBrand}
+                lang={lang}
+                selectedDrugId={activeBrand.id === 'lps' ? selectedLpsDrugId : undefined}
+              />
             </div>
           </div>
 
@@ -397,7 +513,12 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                 key={brand.id}
                 className="space-y-6 pt-8 border-t border-white/10 first:pt-0 first:border-t-0"
               >
-                <InsoBrandStage brand={brand} lang={lang} compact />
+                <InsoBrandStage
+                  brand={brand}
+                  lang={lang}
+                  selectedDrugId={brand.id === 'lps' ? selectedLpsDrugId : undefined}
+                  compact
+                />
 
                 <div className="space-y-4">
                   <div
@@ -416,7 +537,20 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
                     {brand.description[lang]}
                   </p>
 
-                  <BrandTilesRow brand={brand} lang={lang} />
+                  <BrandTilesRow
+                    brand={brand}
+                    lang={lang}
+                    activeCategoryKey={brand.featuredDrugs ? selectedLpsCategory : undefined}
+                    onSelectCategory={brand.featuredDrugs ? handleSelectLpsCategory : undefined}
+                  />
+
+                  <BrandFeaturedDrugsRow
+                    brand={brand}
+                    lang={lang}
+                    activeCategoryKey={selectedLpsCategory}
+                    selectedDrugId={selectedLpsDrugId}
+                    onSelect={setSelectedLpsDrugId}
+                  />
 
                   <div className="pt-1">
                     <BrandCtaButton brand={brand} lang={lang} />

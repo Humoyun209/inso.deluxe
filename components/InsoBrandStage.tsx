@@ -1,12 +1,29 @@
 'use client';
 
+import { useCallback, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import type { ProjectedAnchor } from '@/components/HumanAnatomy3D';
 import { BRANDS_SHOWCASE, type BrandShowcaseItem, type OrganTarget } from '@/lib/brandsData';
 import type { Language } from '@/lib/insopharm-data';
 
+const HumanAnatomy3D = dynamic(() => import('@/components/HumanAnatomy3D'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-8 h-8 rounded-full border-2 border-cyan-300/30 border-t-cyan-300 animate-spin" />
+    </div>
+  ),
+});
+
 const UNIQUE_MINI_IMAGES = Array.from(
-  new Set(BRANDS_SHOWCASE.map((item) => item.miniCardImage))
+  new Set(
+    BRANDS_SHOWCASE.flatMap((item) => [
+      item.miniCardImage,
+      ...(item.featuredDrugs?.map((d) => d.image) ?? []),
+    ])
+  )
 );
 
 // Real Natural Earth / GeoJSON-derived Central Asia borders (projected onto 460x320 SVG)
@@ -98,380 +115,17 @@ const UZ_NODES = [
   { x: 247, y: 210 },
 ];
 
-const BUST_CX = 176;
-
-const CALLOUT_ANCHORS: Record<OrganTarget | 'logistics-map', { x1: number; y1: number }> = {
-  // lungs-gi: translate(0, 0) scale(1) -> raw bronchial/lung focal core (200, 204)
-  'lungs-gi': { x1: 200, y1: 204 },
-  // heart-vessels: translate(0, 4) scale(1.06) around (176, 115) -> raw heart center (185, 206)
-  'heart-vessels': { x1: 185.5, y1: 215.5 },
-  // brain-cns: translate(0, 32) scale(1.24) around (176, 115) -> raw cortical core (191, 74)
-  'brain-cns': { x1: 194.6, y1: 96.2 },
-  // vitality: translate(0, 0) scale(0.98) around (176, 115) -> raw vitality core (176, 208)
-  vitality: { x1: 176, y1: 206.1 },
-  // systemic-gmp: translate(0, 0) scale(1) -> raw GMP core (176, 208)
-  'systemic-gmp': { x1: 176, y1: 208 },
-  // logistics-map: Tashkent regional hub
+const CALLOUT_ANCHORS: Record<OrganTarget | 'logistics-map', { x1: number; y1: number; dotColor?: string }> = {
+  'lungs-gi': { x1: 186, y1: 146, dotColor: '#FDA4AF' },
+  'stomach-gi': { x1: 142, y1: 176, dotColor: '#FB923C' },
+  'heart-vessels': { x1: 144, y1: 152, dotColor: '#FB7185' },
+  'brain-cns': { x1: 168, y1: 108, dotColor: '#F9A8D4' },
+  'blood-hematology': { x1: 156, y1: 150, dotColor: '#EF4444' },
+  'muscles-motor': { x1: 196, y1: 136, dotColor: '#FB7185' },
+  vitality: { x1: 156, y1: 154, dotColor: '#FBBF24' },
+  'systemic-gmp': { x1: 156, y1: 150, dotColor: '#93C5FD' },
   'logistics-map': { x1: 222.9, y1: 206.6 },
 };
-
-/**
- * Serene, detailed anatomical wireframe bust silhouette shifted left of center (cx=176)
- * so bottom-right product cards never overlap the chest or target organs.
- */
-function SculpturalHologramSvg({
-  target,
-  vitality,
-  reducedMotion,
-}: {
-  target: OrganTarget;
-  vitality: boolean;
-  reducedMotion: boolean;
-}) {
-  const frameTransform: Record<OrganTarget, string> = {
-    'brain-cns': 'translate(0px, 32px) scale(1.24)',
-    'lungs-gi': 'translate(0px, 0px) scale(1)',
-    'heart-vessels': 'translate(0px, 4px) scale(1.06)',
-    vitality: 'translate(0px, 0px) scale(0.98)',
-    'systemic-gmp': 'translate(0px, 0px) scale(1)',
-  };
-
-  const meshStroke = vitality ? '#5FCBA8' : target === 'systemic-gmp' ? '#A5B4FC' : '#67E8F9';
-  const secondaryStroke = vitality ? '#FBBF24' : '#7DD3FC';
-
-  const bustPath = `M ${BUST_CX} 36 C ${BUST_CX + 26} 36 ${BUST_CX + 44} 56 ${BUST_CX + 43} 86 C ${BUST_CX + 42} 107 ${BUST_CX + 31} 123 ${BUST_CX + 19} 135 L ${BUST_CX + 18} 152 C ${BUST_CX + 56} 162 ${BUST_CX + 98} 175 ${BUST_CX + 122} 202 C ${BUST_CX + 138} 222 ${BUST_CX + 146} 270 ${BUST_CX + 150} 336 L ${BUST_CX - 150} 336 C ${BUST_CX - 146} 270 ${BUST_CX - 138} 222 ${BUST_CX - 122} 202 C ${BUST_CX - 98} 175 ${BUST_CX - 56} 162 ${BUST_CX - 18} 152 L ${BUST_CX - 19} 135 C ${BUST_CX - 31} 123 ${BUST_CX - 42} 107 ${BUST_CX - 43} 86 C ${BUST_CX - 44} 56 ${BUST_CX - 26} 36 ${BUST_CX} 36 Z`;
-  const innerRimPath = `M ${BUST_CX} 39 C ${BUST_CX + 24} 39 ${BUST_CX + 40} 58 ${BUST_CX + 39} 86 C ${BUST_CX + 38} 106 ${BUST_CX + 28} 121 ${BUST_CX + 16} 133 L ${BUST_CX + 15} 153 C ${BUST_CX + 52} 163 ${BUST_CX + 93} 176 ${BUST_CX + 116} 203 C ${BUST_CX + 131} 223 ${BUST_CX + 139} 271 ${BUST_CX + 143} 336 L ${BUST_CX - 143} 336 C ${BUST_CX - 139} 271 ${BUST_CX - 131} 223 ${BUST_CX - 116} 203 C ${BUST_CX - 93} 176 ${BUST_CX - 52} 163 ${BUST_CX - 15} 153 L ${BUST_CX - 16} 133 C ${BUST_CX - 28} 121 ${BUST_CX - 38} 106 ${BUST_CX - 39} 86 C ${BUST_CX - 40} 58 ${BUST_CX - 24} 39 ${BUST_CX} 39 Z`;
-
-  return (
-    <svg
-      viewBox="0 0 460 320"
-      className="w-full h-full select-none"
-      aria-hidden="true"
-    >
-      <defs>
-        <clipPath id="sculp-bust-clip">
-          <path d={bustPath} />
-        </clipPath>
-
-        <linearGradient id="sculp-glass-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor={meshStroke} stopOpacity="0.13" />
-          <stop offset="55%" stopColor={vitality ? '#34D399' : '#38BDF8'} stopOpacity="0.075" />
-          <stop offset="100%" stopColor={vitality ? '#FBBF24' : '#1E3A8A'} stopOpacity="0.035" />
-        </linearGradient>
-
-        <linearGradient id="sculp-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.78" />
-          <stop offset="50%" stopColor={meshStroke} stopOpacity="0.58" />
-          <stop offset="100%" stopColor={secondaryStroke} stopOpacity="0.46" />
-        </linearGradient>
-
-        <radialGradient id="sculp-organ-aura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={vitality ? '#FDE047' : '#67E8F9'} stopOpacity="0.52" />
-          <stop offset="50%" stopColor={meshStroke} stopOpacity="0.2" />
-          <stop offset="100%" stopColor={meshStroke} stopOpacity="0" />
-        </radialGradient>
-
-        <filter id="sculp-bloom" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      <g
-        style={{
-          transform: frameTransform[target],
-          transformOrigin: `${BUST_CX}px 115px`,
-          transition: reducedMotion ? 'none' : 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-      >
-        {/* Soft aura centered on active target zone */}
-        <ellipse
-          cx={target === 'heart-vessels' ? BUST_CX + 8 : BUST_CX}
-          cy={target === 'brain-cns' ? 80 : 208}
-          rx={target === 'brain-cns' ? 56 : 86}
-          ry={target === 'brain-cns' ? 48 : 68}
-          fill="url(#sculp-organ-aura)"
-        />
-
-        {/* Smooth frosted-glass anatomical silhouette */}
-        <path
-          d={bustPath}
-          fill="url(#sculp-glass-fill)"
-          stroke="url(#sculp-rim)"
-          strokeWidth="1.35"
-        />
-        <path
-          d={innerRimPath}
-          fill="none"
-          stroke={meshStroke}
-          strokeWidth="0.55"
-          opacity="0.26"
-        />
-
-        {/* Refined anatomical topological wireframe mesh & costal lattice */}
-        <g clipPath="url(#sculp-bust-clip)" stroke={meshStroke} fill="none">
-          {/* Fine latitude contours */}
-          <g strokeWidth="0.45" opacity="0.24">
-            {[48, 60, 72, 84, 96, 108, 120, 134, 148, 162, 176, 190, 204, 218, 232, 246, 260, 276, 292, 308].map(
-              (y, idx) => (
-                <path
-                  key={`lat-${idx}`}
-                  d={`M ${BUST_CX - 160} ${y} Q ${BUST_CX} ${y + (idx < 9 ? 7 : -12)} ${BUST_CX + 160} ${y}`}
-                />
-              )
-            )}
-          </g>
-
-          {/* Sculpted meridian contours */}
-          <g strokeWidth="0.45" opacity="0.22">
-            {[-124, -102, -80, -58, -38, -20, 0, 20, 38, 58, 80, 102, 124].map((dx, idx) => (
-              <path
-                key={`mer-${idx}`}
-                d={`M ${BUST_CX + dx * 0.34} 28 Q ${BUST_CX + dx * 0.92} 172 ${BUST_CX + dx * 1.12} 340`}
-              />
-            ))}
-          </g>
-
-          {/* Anatomical clavicle, sternal axis & ribcage arcs */}
-          <g strokeWidth="0.72" opacity="0.34">
-            <path d={`M ${BUST_CX - 66} 166 Q ${BUST_CX - 34} 160 ${BUST_CX - 5} 170 M ${BUST_CX + 66} 166 Q ${BUST_CX + 34} 160 ${BUST_CX + 5} 170`} />
-            <line x1={BUST_CX} y1="168" x2={BUST_CX} y2="246" strokeDasharray="2 3" opacity="0.7" />
-            {[0, 1, 2, 3, 4].map((rib) => {
-              const ry = 186 + rib * 13;
-              const rx = 62 - rib * 3;
-              return (
-                <path
-                  key={`rib-${rib}`}
-                  d={`M ${BUST_CX - 6} ${ry} Q ${BUST_CX - rx * 0.65} ${ry - 4} ${BUST_CX - rx} ${ry + 11} M ${BUST_CX + 6} ${ry} Q ${BUST_CX + rx * 0.65} ${ry - 4} ${BUST_CX + rx} ${ry + 11}`}
-                />
-              );
-            })}
-          </g>
-
-          {/* Subtle calm facial brow/chin wireframe geometry (non-scary, zero eye sockets) */}
-          <g strokeWidth="0.5" opacity="0.25">
-            <path d={`M ${BUST_CX - 28} 76 Q ${BUST_CX} 80 ${BUST_CX + 28} 76`} />
-            <path d={`M ${BUST_CX} 76 L ${BUST_CX} 102`} opacity="0.65" />
-            <path d={`M ${BUST_CX - 14} 118 Q ${BUST_CX} 123 ${BUST_CX + 14} 118`} />
-          </g>
-        </g>
-
-        {/* Subtle systemic micro-vascular network visible under chest modes */}
-        {target !== 'brain-cns' && (
-          <g clipPath="url(#sculp-bust-clip)" stroke={secondaryStroke} fill="none" strokeLinecap="round">
-            <g strokeWidth="0.65" opacity={target === 'heart-vessels' ? 0.55 : 0.24}>
-              {/* Cervical carotids & subclavian -> brachial vessels */}
-              <path d={`M ${BUST_CX - 6} 164 C ${BUST_CX - 10} 138 ${BUST_CX - 12} 102 ${BUST_CX - 18} 68`} />
-              <path d={`M ${BUST_CX + 6} 164 C ${BUST_CX + 10} 138 ${BUST_CX + 12} 102 ${BUST_CX + 18} 68`} />
-              <path d={`M ${BUST_CX - 8} 170 C ${BUST_CX - 46} 170 ${BUST_CX - 94} 184 ${BUST_CX - 122} 226 L ${BUST_CX - 134} 296`} />
-              <path d={`M ${BUST_CX + 8} 170 C ${BUST_CX + 46} 170 ${BUST_CX + 94} 184 ${BUST_CX + 122} 226 L ${BUST_CX + 134} 296`} />
-              {/* Fine secondary capillary forks */}
-              <path d={`M ${BUST_CX - 76} 180 L ${BUST_CX - 92} 204 M ${BUST_CX - 110} 210 L ${BUST_CX - 104} 248`} strokeWidth="0.45" />
-              <path d={`M ${BUST_CX + 76} 180 L ${BUST_CX + 92} 204 M ${BUST_CX + 110} 210 L ${BUST_CX + 104} 248`} strokeWidth="0.45" />
-              <path d={`M ${BUST_CX} 224 L ${BUST_CX} 320 M ${BUST_CX} 262 L ${BUST_CX - 34} 298 M ${BUST_CX} 262 L ${BUST_CX + 34} 298`} strokeWidth="0.55" />
-            </g>
-          </g>
-        )}
-
-        {/* 01 · INSO Inom: Trachea rings, Bronchial Tree, Lungs & GI Tract */}
-        {target === 'lungs-gi' && (
-          <g filter="url(#sculp-bloom)">
-            {/* Trachea & primary/secondary bronchi */}
-            <path
-              d={`M ${BUST_CX} 134 L ${BUST_CX} 184 M ${BUST_CX} 182 L ${BUST_CX - 22} 202 L ${BUST_CX - 36} 218 M ${BUST_CX - 22} 202 L ${BUST_CX - 18} 226 M ${BUST_CX} 182 L ${BUST_CX + 22} 202 L ${BUST_CX + 36} 218 M ${BUST_CX + 22} 202 L ${BUST_CX + 18} 226`}
-              stroke="#BAE6FD"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              fill="none"
-            />
-            {[142, 149, 156, 163, 170, 177].map((ry) => (
-              <line
-                key={ry}
-                x1={BUST_CX - 4}
-                y1={ry}
-                x2={BUST_CX + 4}
-                y2={ry}
-                stroke="#E0F2FE"
-                strokeWidth="0.8"
-                opacity="0.75"
-              />
-            ))}
-            {/* Right lobe (viewer left) */}
-            <path
-              d={`M ${BUST_CX - 8} 170 C ${BUST_CX - 34} 168 ${BUST_CX - 54} 192 ${BUST_CX - 56} 224 C ${BUST_CX - 58} 241 ${BUST_CX - 42} 247 ${BUST_CX - 22} 243 C ${BUST_CX - 10} 240 ${BUST_CX - 6} 218 ${BUST_CX - 8} 170 Z`}
-              fill="rgba(103, 232, 249, 0.16)"
-              stroke="#67E8F9"
-              strokeWidth="1.25"
-            />
-            <path
-              d={`M ${BUST_CX - 50} 206 Q ${BUST_CX - 28} 202 ${BUST_CX - 12} 212`}
-              stroke="#67E8F9"
-              strokeWidth="0.65"
-              fill="none"
-              opacity="0.6"
-            />
-            {/* Left lobe (viewer right, cardiac notch) */}
-            <path
-              d={`M ${BUST_CX + 8} 170 C ${BUST_CX + 34} 168 ${BUST_CX + 54} 192 ${BUST_CX + 56} 224 C ${BUST_CX + 58} 241 ${BUST_CX + 42} 247 ${BUST_CX + 24} 242 C ${BUST_CX + 14} 238 ${BUST_CX + 10} 222 ${BUST_CX + 8} 170 Z`}
-              fill="rgba(103, 232, 249, 0.18)"
-              stroke="#67E8F9"
-              strokeWidth="1.25"
-            />
-            <path
-              d={`M ${BUST_CX + 50} 206 Q ${BUST_CX + 28} 204 ${BUST_CX + 12} 214`}
-              stroke="#67E8F9"
-              strokeWidth="0.65"
-              fill="none"
-              opacity="0.6"
-            />
-            {/* Target bronchial core marker (matches CALLOUT_ANCHORS['lungs-gi'] at 200, 204) */}
-            <circle cx={200} cy={204} r="3.4" fill="#E0F2FE" />
-            {/* Diaphragm & Hepatic / Gastric zone */}
-            <path
-              d={`M ${BUST_CX - 46} 252 Q ${BUST_CX} 242 ${BUST_CX + 46} 252`}
-              stroke="#7DD3FC"
-              strokeWidth="0.9"
-              fill="none"
-              opacity="0.7"
-            />
-            <path
-              d={`M ${BUST_CX - 34} 260 C ${BUST_CX - 14} 252 ${BUST_CX + 20} 254 ${BUST_CX + 36} 266 C ${BUST_CX + 40} 280 ${BUST_CX + 18} 292 ${BUST_CX - 4} 290 C ${BUST_CX - 28} 288 ${BUST_CX - 40} 274 ${BUST_CX - 34} 260 Z`}
-              fill="rgba(56, 189, 248, 0.14)"
-              stroke="#7DD3FC"
-              strokeWidth="1.15"
-            />
-          </g>
-        )}
-
-        {/* 02 · INSO Health Care Business: Detailed Heart, Aortic Arch & Coronary Vessels */}
-        {target === 'heart-vessels' && (
-          <g filter="url(#sculp-bloom)">
-            {/* Ascending aorta, aortic arch & superior trunks */}
-            <path
-              d={`M ${BUST_CX + 6} 184 C ${BUST_CX + 8} 162 ${BUST_CX - 6} 156 ${BUST_CX - 10} 168 L ${BUST_CX - 10} 248`}
-              stroke="#BAE6FD"
-              strokeWidth="2"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.9"
-            />
-            <path
-              d={`M ${BUST_CX - 6} 160 L ${BUST_CX - 14} 130 M ${BUST_CX + 2} 158 L ${BUST_CX + 6} 128 M ${BUST_CX + 10} 162 L ${BUST_CX + 26} 168`}
-              stroke="#7DD3FC"
-              strokeWidth="1.15"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.9"
-            />
-            {/* Anatomical cardiac silhouette */}
-            <path
-              d={`M ${BUST_CX + 10} 182 C ${BUST_CX + 24} 174 ${BUST_CX + 36} 186 ${BUST_CX + 31} 206 C ${BUST_CX + 26} 224 ${BUST_CX + 12} 235 ${BUST_CX + 2} 240 C ${BUST_CX - 10} 230 ${BUST_CX - 18} 212 ${BUST_CX - 14} 194 C ${BUST_CX - 10} 180 ${BUST_CX + 2} 178 ${BUST_CX + 10} 186 Z`}
-              fill="rgba(125, 211, 252, 0.28)"
-              stroke="#BAE6FD"
-              strokeWidth="1.45"
-            />
-            {/* Interventricular & coronary branches */}
-            <path
-              d={`M ${BUST_CX + 6} 188 Q ${BUST_CX + 10} 210 ${BUST_CX + 3} 234 M ${BUST_CX + 12} 198 L ${BUST_CX + 24} 210 M ${BUST_CX + 8} 212 L ${BUST_CX - 5} 218`}
-              stroke="#E0F2FE"
-              strokeWidth="0.9"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.88"
-            />
-            {/* Heart center node (raw 185, 206 -> transformed 185.5, 215.5) */}
-            <circle cx={BUST_CX + 9} cy={206} r="4" fill="#F0F9FF" />
-            {!reducedMotion && (
-              <circle cx={BUST_CX + 9} cy={206} r="14" stroke="#7DD3FC" strokeWidth="1" fill="none" opacity="0.6">
-                <animate attributeName="r" values="8;24;8" dur="2.8s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.7;0.05;0.7" dur="2.8s" repeatCount="indefinite" />
-              </circle>
-            )}
-          </g>
-        )}
-
-        {/* 03 · Life Pharm Systems: Cerebral Cortex, Synaptic Nodes & Spinal/Thoracic Plexus */}
-        {target === 'brain-cns' && (
-          <g filter="url(#sculp-bloom)">
-            {/* Left & Right cerebral hemispheres */}
-            <path
-              d={`M ${BUST_CX - 2} 45 C ${BUST_CX - 28} 45 ${BUST_CX - 38} 64 ${BUST_CX - 36} 84 C ${BUST_CX - 34} 96 ${BUST_CX - 20} 102 ${BUST_CX - 2} 100 Z`}
-              fill="rgba(147, 197, 253, 0.26)"
-              stroke="#BAE6FD"
-              strokeWidth="1.25"
-            />
-            <path
-              d={`M ${BUST_CX + 2} 45 C ${BUST_CX + 28} 45 ${BUST_CX + 38} 64 ${BUST_CX + 36} 84 C ${BUST_CX + 34} 96 ${BUST_CX + 20} 102 ${BUST_CX + 2} 100 Z`}
-              fill="rgba(147, 197, 253, 0.26)"
-              stroke="#BAE6FD"
-              strokeWidth="1.25"
-            />
-            {/* Cortical gyri & synaptic network */}
-            <path
-              d={`M ${BUST_CX - 28} 62 Q ${BUST_CX - 16} 54 ${BUST_CX - 7} 66 M ${BUST_CX - 30} 76 Q ${BUST_CX - 17} 69 ${BUST_CX - 6} 80 M ${BUST_CX - 24} 90 Q ${BUST_CX - 14} 84 ${BUST_CX - 6} 93 M ${BUST_CX + 28} 62 Q ${BUST_CX + 16} 54 ${BUST_CX + 7} 66 M ${BUST_CX + 30} 76 Q ${BUST_CX + 17} 69 ${BUST_CX + 6} 80 M ${BUST_CX + 24} 90 Q ${BUST_CX + 14} 84 ${BUST_CX + 6} 93`}
-              stroke="#E0F2FE"
-              strokeWidth="0.9"
-              strokeLinecap="round"
-              fill="none"
-            />
-            {/* Spinal tract & peripheral nerve plexuses */}
-            <path
-              d={`M ${BUST_CX} 100 L ${BUST_CX} 254 M ${BUST_CX} 152 C ${BUST_CX - 24} 166 ${BUST_CX - 46} 180 ${BUST_CX - 66} 198 M ${BUST_CX} 152 C ${BUST_CX + 24} 166 ${BUST_CX + 46} 180 ${BUST_CX + 66} 198 M ${BUST_CX} 178 C ${BUST_CX - 22} 190 ${BUST_CX - 42} 202 ${BUST_CX - 56} 218 M ${BUST_CX} 178 C ${BUST_CX + 22} 190 ${BUST_CX + 42} 202 ${BUST_CX + 56} 218`}
-              stroke="#7DD3FC"
-              strokeWidth="1.05"
-              strokeDasharray="3 3.5"
-              fill="none"
-              opacity="0.78"
-            />
-            {/* Cortical synapse nodes; right focal hub at raw (191, 74) -> transformed (194.6, 96.2) */}
-            {[
-              [BUST_CX - 18, 64],
-              [BUST_CX - 24, 82],
-              [BUST_CX, 72],
-              [BUST_CX + 15, 74],
-              [BUST_CX + 23, 86],
-              [BUST_CX, 152],
-            ].map(([cx, cy], i) => (
-              <circle key={i} cx={cx} cy={cy} r={i === 3 ? 3.2 : 2.1} fill="#F0F9FF" />
-            ))}
-          </g>
-        )}
-
-        {/* 04 · Greenwell: Soothing Emerald-Gold Vitality Core & Vitaprotein Rings */}
-        {target === 'vitality' && (
-          <g filter="url(#sculp-bloom)">
-            <circle cx={BUST_CX} cy={208} r="8.5" fill="#FEF08A" />
-            <circle cx={BUST_CX} cy={208} r="22" stroke="#5FCBA8" strokeWidth="1.25" fill="none" opacity="0.85" />
-            <circle cx={BUST_CX} cy={208} r="40" stroke="#FBBF24" strokeWidth="0.95" strokeDasharray="4 4" fill="none" opacity="0.65" />
-            <circle cx={BUST_CX} cy={208} r="58" stroke="#34D399" strokeWidth="0.75" fill="none" opacity="0.4" />
-          </g>
-        )}
-
-        {/* 05 · Neues Leben: Precision Hexagonal GMP Quality Core */}
-        {target === 'systemic-gmp' && (
-          <g filter="url(#sculp-bloom)">
-            <polygon
-              points={`${BUST_CX},168 ${BUST_CX + 34},188 ${BUST_CX + 34},228 ${BUST_CX},248 ${BUST_CX - 34},228 ${BUST_CX - 34},188`}
-              fill="rgba(129, 140, 248, 0.18)"
-              stroke="#A5B4FC"
-              strokeWidth="1.3"
-            />
-            <polygon
-              points={`${BUST_CX},180 ${BUST_CX + 24},194 ${BUST_CX + 24},222 ${BUST_CX},236 ${BUST_CX - 24},222 ${BUST_CX - 24},194`}
-              fill="rgba(103, 232, 249, 0.12)"
-              stroke="#67E8F9"
-              strokeWidth="0.95"
-            />
-            <circle cx={BUST_CX} cy={208} r="4.5" fill="#E0E7FF" />
-          </g>
-        )}
-      </g>
-    </svg>
-  );
-}
 
 function CentralAsiaMapSvg({
   lang,
@@ -635,19 +289,52 @@ function CentralAsiaMapSvg({
 export default function InsoBrandStage({
   brand,
   lang,
+  selectedDrugId,
   compact = false,
 }: {
   brand: BrandShowcaseItem;
   lang: Language;
+  selectedDrugId?: string | null;
   compact?: boolean;
 }) {
   const reducedMotion = Boolean(useReducedMotion());
   const isMap = brand.sceneMode === 'logistics-map';
-  const anchorKey = isMap ? 'logistics-map' : brand.targetOrgan ?? 'lungs-gi';
+  const activeDrug =
+    brand.featuredDrugs?.find((d) => d.id === selectedDrugId) ?? brand.featuredDrugs?.[0];
+  const effectiveTarget = activeDrug?.targetOrgan ?? brand.targetOrgan ?? 'lungs-gi';
+  const effectiveCallout = activeDrug ? activeDrug.callout[lang] : brand.callout[lang];
+  const effectiveMiniImage = activeDrug ? activeDrug.image : brand.miniCardImage;
+  const effectiveMiniTitle = activeDrug
+    ? `${activeDrug.name[lang]} · ${activeDrug.priceWithVat}`
+    : brand.miniCardTitle[lang];
+
+  const anchorKey = isMap ? 'logistics-map' : effectiveTarget;
   const anchor = CALLOUT_ANCHORS[anchorKey];
+  const dotColor = anchor.dotColor ?? brand.accentColor;
 
   const lineEndY = 54;
   const elbowX = Math.min(anchor.x1 + Math.round(Math.abs(anchor.y1 - lineEndY) * 0.36), 340);
+
+  const lineRef = useRef<SVGPolylineElement | null>(null);
+  const dotRef = useRef<SVGCircleElement | null>(null);
+  const pulseRef = useRef<SVGCircleElement | null>(null);
+
+  const handleProjectAnchor = useCallback((pt: ProjectedAnchor) => {
+    const x = pt.x.toFixed(1);
+    const y = pt.y.toFixed(1);
+    const ex = Math.min(pt.x + Math.abs(pt.y - lineEndY) * 0.36, 340).toFixed(1);
+    if (lineRef.current) {
+      lineRef.current.setAttribute('points', `${x},${y} ${ex},${lineEndY} 436,${lineEndY}`);
+    }
+    if (dotRef.current) {
+      dotRef.current.setAttribute('cx', x);
+      dotRef.current.setAttribute('cy', y);
+    }
+    if (pulseRef.current) {
+      pulseRef.current.setAttribute('cx', x);
+      pulseRef.current.setAttribute('cy', y);
+    }
+  }, []);
 
   return (
     <div
@@ -671,7 +358,7 @@ export default function InsoBrandStage({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-all duration-500"
         style={{
-          background: `radial-gradient(circle at ${isMap ? '50% 48%' : '38% 52%'}, ${brand.glowColor}, transparent 68%)`,
+          background: `radial-gradient(circle at ${isMap ? '50% 48%' : '34% 52%'}, ${brand.glowColor}, transparent 68%)`,
         }}
       />
 
@@ -691,11 +378,11 @@ export default function InsoBrandStage({
         </span>
       ))}
 
-      {/* Central Visual Scene: Serene Sculptural Glass Hologram or Real-Border Central Asia Map */}
+      {/* Central Visual Scene: Interactive 3D Upper-Body Anatomy or Central Asia Logistics Map */}
       <div className="relative z-10 w-full h-full">
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${brand.id}-${brand.sceneMode}`}
+            key={isMap ? 'logistics-map' : 'anatomy-3d'}
             initial={reducedMotion ? false : { opacity: 0, scale: 0.985 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0, scale: 1.01 }}
@@ -705,10 +392,12 @@ export default function InsoBrandStage({
             {isMap ? (
               <CentralAsiaMapSvg lang={lang} reducedMotion={reducedMotion} />
             ) : (
-              <SculpturalHologramSvg
-                target={brand.targetOrgan ?? 'lungs-gi'}
-                vitality={brand.sceneMode === 'full-body-vitality'}
+              <HumanAnatomy3D
+                target={effectiveTarget}
+                vitality={brand.sceneMode === 'full-body-vitality' || activeDrug?.targetOrgan === 'vitality'}
                 reducedMotion={reducedMotion}
+                lang={lang}
+                onProjectAnchor={handleProjectAnchor}
               />
             )}
           </motion.div>
@@ -716,23 +405,26 @@ export default function InsoBrandStage({
 
         {/* Technical Callout Leader Line + Pulsing Target Dot (shares 460x320 aspect 1:1) */}
         <svg
+          key={isMap ? 'map-callout' : 'anatomy-callout'}
           viewBox="0 0 460 320"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 w-full h-full z-20 hidden sm:block"
         >
           <polyline
+            ref={lineRef}
             points={`${anchor.x1},${anchor.y1} ${elbowX},${lineEndY} 436,${lineEndY}`}
             fill="none"
             stroke="rgba(255,255,255,0.48)"
             strokeWidth="0.95"
           />
-          <circle cx={anchor.x1} cy={anchor.y1} r="3" fill={brand.accentColor} />
+          <circle ref={dotRef} cx={anchor.x1} cy={anchor.y1} r="3" fill={dotColor} />
           {!reducedMotion && (
             <circle
+              ref={pulseRef}
               cx={anchor.x1}
               cy={anchor.y1}
               r="7"
-              stroke={brand.accentColor}
+              stroke={dotColor}
               strokeWidth="1"
               fill="none"
               opacity="0.7"
@@ -749,24 +441,36 @@ export default function InsoBrandStage({
           className="pointer-events-none absolute right-5 sm:right-6 z-20 text-right"
         >
           <span className="inline-block whitespace-nowrap text-[0.625rem] sm:text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/90 leading-tight drop-shadow-xs">
-            {brand.callout[lang]}
+            {effectiveCallout}
           </span>
         </div>
       </div>
 
-      {/* Bottom-Right Mini Product / Complex Photo Card */}
-      <div className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-20 w-32 sm:w-44 rounded-xl overflow-hidden bg-[#0A162B]/90 border border-white/15 shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md">
-        <div className="relative aspect-[16/10] w-full bg-[#071022]">
+      {/* Bottom-Right Spotlight Product / Complex Photo Showcase */}
+      <div
+        className={`absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 rounded-2xl overflow-hidden bg-[#0A162B]/92 border border-white/20 shadow-[0_22px_48px_rgba(0,0,0,0.72)] backdrop-blur-md transition-all ${
+          isMap
+            ? 'w-36 sm:w-48'
+            : activeDrug
+            ? 'w-44 sm:w-60 lg:w-[16rem]'
+            : 'w-40 sm:w-52 lg:w-56'
+        }`}
+      >
+        <div
+          className={`relative w-full bg-[#071022] ${
+            isMap ? 'aspect-[16/10]' : 'aspect-[4/3]'
+          }`}
+        >
           {UNIQUE_MINI_IMAGES.map((src) => {
-            const visible = src === brand.miniCardImage;
+            const visible = src === effectiveMiniImage;
             return (
               <Image
                 key={src}
                 src={src}
-                alt={visible ? brand.miniCardTitle[lang] : ''}
+                alt={visible ? effectiveMiniTitle : ''}
                 fill
                 loading="eager"
-                sizes="176px"
+                sizes="(min-width: 1024px) 260px, 200px"
                 aria-hidden={!visible}
                 className={`object-cover object-center transition-opacity duration-300 ${
                   visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -775,10 +479,26 @@ export default function InsoBrandStage({
             );
           })}
         </div>
-        <div className="px-2.5 py-2 border-t border-white/10">
-          <p className="text-[0.625rem] sm:text-[0.6875rem] font-medium text-white/90 truncate text-center">
-            {brand.miniCardTitle[lang]}
-          </p>
+        <div className="px-3 py-2.5 border-t border-white/10">
+          {activeDrug ? (
+            <div className="space-y-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs sm:text-[0.8125rem] font-semibold text-white truncate">
+                  {activeDrug.name[lang]}
+                </p>
+                <span className="text-[0.625rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[#93C5FD] shrink-0">
+                  {activeDrug.organLabel[lang]}
+                </span>
+              </div>
+              <p className="text-[0.6875rem] font-medium text-white/75">
+                {activeDrug.priceWithVat}
+              </p>
+            </div>
+          ) : (
+            <p className="text-[0.6875rem] sm:text-xs font-medium text-white/90 truncate text-center">
+              {effectiveMiniTitle}
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -555,6 +555,50 @@ export function ProductPackageVisual({
     }
   };
 
+  if (product.image) {
+    return (
+      <div className="relative w-full h-48 rounded-xl bg-[#0D1B34] border border-slate-200/80 overflow-hidden group-hover:border-[#0B3B60]/40 transition-colors">
+        <Image
+          src={product.image}
+          alt={product.name[lang] || product.name.en || product.name.ru}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-slate-950/65 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"
+        />
+
+        <div className="absolute top-2.5 left-3 z-10 font-[family-name:var(--font-mono)] text-[10px] font-medium text-white/95 tracking-tight">
+          {product.regNumber}
+        </div>
+
+        <div className="absolute top-2.5 right-3 z-10 inline-flex items-center gap-1 text-[11px] font-semibold text-white">
+          <Award className="w-3.5 h-3.5 text-teal-300" />
+          <span>{product.standard}</span>
+        </div>
+
+        <div className="absolute bottom-2.5 inset-x-3 z-10 flex items-center justify-between gap-2">
+          {product.organTag ? (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#0B3B60]/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white truncate">
+              {product.organTag.label[lang] || product.organTag.label.ru}
+            </span>
+          ) : (
+            <span />
+          )}
+          <span className="font-[family-name:var(--font-mono)] text-[11px] font-bold text-white/95 shrink-0">
+            {product.dosageStrength}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative w-full h-48 rounded-xl bg-slate-900 border border-slate-200/80 overflow-hidden flex items-end justify-center p-3.5 group-hover:border-[#0B3B60]/40 transition-colors">
       <Image
@@ -573,8 +617,16 @@ export function ProductPackageVisual({
       </div>
 
       <div className="absolute top-2.5 right-3 z-10 inline-flex items-center gap-1 text-[11px] font-semibold text-white">
-        <Award className="w-3.5 h-3.5 text-teal-300" />
-        <span>{product.standard}</span>
+        {product.comingSoon ? (
+          <span className="px-2 py-0.5 rounded-md bg-amber-400/25 border border-amber-300/40 text-amber-200 text-[10px] font-bold uppercase tracking-wider">
+            {lang === 'ru' ? 'Скоро в портфеле' : lang === 'uz' ? 'Tez kunda' : 'Coming Soon'}
+          </span>
+        ) : (
+          <>
+            <Award className="w-3.5 h-3.5 text-teal-300" />
+            <span>{product.standard}</span>
+          </>
+        )}
       </div>
 
       <div className="relative z-10 w-full bg-white/95 backdrop-blur-md rounded-lg border border-white/80 shadow-[0_10px_25px_-6px_rgba(15,23,42,0.28)] p-3 transition-transform duration-300 ease-out group-hover:-translate-y-1">

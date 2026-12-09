@@ -4,8 +4,11 @@ export type BrandSceneMode = 'organ-focus' | 'full-body-vitality' | 'logistics-m
 
 export type OrganTarget =
   | 'lungs-gi'
+  | 'stomach-gi'
   | 'heart-vessels'
   | 'brain-cns'
+  | 'blood-hematology'
+  | 'muscles-motor'
   | 'vitality'
   | 'systemic-gmp';
 
@@ -30,8 +33,20 @@ export type BrandTileIconKey =
   | 'ctd';
 
 export interface BrandMicroTile {
+  id?: string;
   icon: BrandTileIconKey;
   label: Record<Language, string>;
+}
+
+export interface BrandFeaturedDrug {
+  id: string;
+  categoryKey: string;
+  name: Record<Language, string>;
+  organLabel: Record<Language, string>;
+  priceWithVat: string;
+  image: string;
+  targetOrgan: OrganTarget;
+  callout: Record<Language, string>;
 }
 
 export interface BrandShowcaseItem {
@@ -42,7 +57,9 @@ export interface BrandShowcaseItem {
   description: Record<Language, string>;
   /** Optional editable metadata for manufacturing / therapeutic focus (e.g. Neues Leben) */
   nosologies?: Record<Language, string>;
-  tiles: [BrandMicroTile, BrandMicroTile, BrandMicroTile];
+  /** Optional interactive drugs displayed on stage (e.g. Life Pharm Systems) */
+  featuredDrugs?: BrandFeaturedDrug[];
+  tiles: BrandMicroTile[];
   ctaLabel: Record<Language, string>;
   href: string;
   /** Visual Stage configuration */
@@ -190,16 +207,24 @@ export const BRANDS_SHOWCASE: BrandShowcaseItem[] = [
     },
     tiles: [
       {
+        id: 'neuro',
         icon: 'brain',
-        label: { ru: 'Нейропротекция', uz: 'Neyroproteksiya', en: 'Neuroprotection', zh: '神经保护' },
+        label: { ru: 'Мозг и нервы', uz: 'Miya va nervlar', en: 'Brain & Nerves', zh: '脑部与神经' },
       },
       {
-        icon: 'icu',
-        label: { ru: 'Реанимация', uz: 'Reanimatsiya', en: 'Intensive Care', zh: '重症监护' },
+        id: 'cardio',
+        icon: 'cardio',
+        label: { ru: 'Сердце и сосуды', uz: 'Yurak va tomirlar', en: 'Heart & Vessels', zh: '心脏与血管' },
       },
       {
+        id: 'gi-blood',
         icon: 'infusion',
-        label: { ru: 'Инфузии', uz: 'Infuziyalar', en: 'Infusions', zh: '静脉输液' },
+        label: { ru: 'ЖКТ и кровь', uz: 'Oshqozon va qon', en: 'GI & Blood', zh: '胃肠与造血' },
+      },
+      {
+        id: 'antibio',
+        icon: 'icu',
+        label: { ru: 'Антибиотики', uz: 'Antibiotiklar', en: 'Antibiotics', zh: '抗感染' },
       },
     ],
     ctaLabel: {
@@ -220,12 +245,164 @@ export const BRANDS_SHOWCASE: BrandShowcaseItem[] = [
       zh: '中枢神经保护 · CNS',
     },
     miniCardTitle: {
-      ru: 'Life Pharm · Zinsinat',
-      uz: 'Life Pharm · Zinsinat',
-      en: 'Life Pharm · Zinsinat',
-      zh: 'Life Pharm · Zinsinat',
+      ru: 'Зинцинат · 88 704 сум',
+      uz: 'Zinsinat · 88 704 soʻm',
+      en: 'Zinsinat · 88,704 UZS',
+      zh: 'Zinsinat · 88,704 UZS',
     },
-    miniCardImage: '/assets/pharma/brands/photo_6_2026-12-04_14-43-42.jpg',
+    miniCardImage: '/photos/lps/zinsinat.webp',
+    featuredDrugs: [
+      {
+        id: 'zinsinat-lps',
+        categoryKey: 'neuro',
+        name: { ru: 'Зинцинат', uz: 'Zinsinat', en: 'Zinsinat', zh: 'Zinsinat' },
+        organLabel: { ru: 'Мозг · ЦНС', uz: 'Bosh miya', en: 'Brain', zh: '脑部' },
+        priceWithVat: '88 704 сум',
+        image: '/photos/lps/zinsinat.webp',
+        targetOrgan: 'brain-cns',
+        callout: {
+          ru: 'НЕЙРОПРОТЕКЦИЯ · ЦНС',
+          uz: 'NEYROPROTEKSIYA · MNS',
+          en: 'NEUROPROTECTION · CNS',
+          zh: '中枢神经保护 · CNS',
+        },
+      },
+      {
+        id: 'a-lizin-lps',
+        categoryKey: 'neuro',
+        name: { ru: 'А-Лизин', uz: 'A-Lizin', en: 'A-Lysine', zh: 'A-Lizin' },
+        organLabel: { ru: 'Мозг · Сосуды', uz: 'Bosh miya', en: 'Brain · Vessels', zh: '脑血管' },
+        priceWithVat: '134 400 сум',
+        image: '/photos/lps/a-lizin.webp',
+        targetOrgan: 'brain-cns',
+        callout: {
+          ru: 'МОЗГ · ПРОТИВООТЁЧНАЯ',
+          uz: 'MIYA · SHISHGA QARSHI',
+          en: 'CEREBRAL ANTI-EDEMA',
+          zh: '脑水肿与脑血管保护',
+        },
+      },
+      {
+        id: 'midokazon-lps',
+        categoryKey: 'neuro',
+        name: { ru: 'Мидоказон', uz: 'Midokazon', en: 'Midocazon', zh: 'Midokazon' },
+        organLabel: { ru: 'Мышцы', uz: 'Muskullar', en: 'Muscles', zh: '肌肉' },
+        priceWithVat: '77 501 сум',
+        image: '/photos/lps/midokazon.webp',
+        targetOrgan: 'muscles-motor',
+        callout: {
+          ru: 'МЫШЕЧНЫЙ ТОНУС · НЕРВЫ',
+          uz: 'MUSKULLAR · NERV TIZIMI',
+          en: 'MUSCLE RELAXATION · CNS',
+          zh: '中枢性肌肉松弛与神经镇痛',
+        },
+      },
+      {
+        id: 'kreaton-bio-lps',
+        categoryKey: 'cardio',
+        name: { ru: 'Креатон-Био', uz: 'Kreaton-Bio', en: 'Kreaton-Bio', zh: 'Kreaton-Bio' },
+        organLabel: { ru: 'Сердце', uz: 'Yurak', en: 'Heart', zh: '心脏' },
+        priceWithVat: '145 868 сум',
+        image: '/photos/lps/kreaton.webp',
+        targetOrgan: 'heart-vessels',
+        callout: {
+          ru: 'КАРДИОПРОТЕКЦИЯ · СЕРДЦЕ',
+          uz: 'KARDIOPROTEKSIYA · YURAK',
+          en: 'CARDIOPROTECTION · HEART',
+          zh: '心肌能量代谢保护',
+        },
+      },
+      {
+        id: 'largivit-lps',
+        categoryKey: 'cardio',
+        name: { ru: 'Ларгивит', uz: 'Largivit', en: 'Largivit', zh: 'Largivit' },
+        organLabel: { ru: 'Сосуды', uz: 'Qon-tomir', en: 'Vessels', zh: '血管' },
+        priceWithVat: '64 798 сум',
+        image: '/photos/lps/largivit.webp',
+        targetOrgan: 'heart-vessels',
+        callout: {
+          ru: 'СОСУДЫ · КРОВООБРАЩЕНИЕ',
+          uz: 'QON-TOMIR · AYLANISH',
+          en: 'VASCULAR PERFUSION',
+          zh: '血管舒张与循环保护',
+        },
+      },
+      {
+        id: 'vivanarin-lps',
+        categoryKey: 'cardio',
+        name: { ru: 'Виванарин', uz: 'Vivanarin', en: 'Vivanarin', zh: 'Vivanarin' },
+        organLabel: { ru: 'Сосуды · Сердце', uz: 'Tomirlar', en: 'Vascular', zh: '心脑血管' },
+        priceWithVat: '69 440 сум',
+        image: '/photos/lps/vivanarin.webp',
+        targetOrgan: 'heart-vessels',
+        callout: {
+          ru: 'СОСУДЫ · ЭНЕРГИЯ МИОКАРДА',
+          uz: 'TOMIRLAR · MIOKARD ENERGIYASI',
+          en: 'VASCULAR & MYOCARDIAL CARE',
+          zh: '血管微循环与心肌供能',
+        },
+      },
+      {
+        id: 'kontrisel-lps',
+        categoryKey: 'gi-blood',
+        name: { ru: 'Контрисел', uz: 'Kontrisel', en: 'Kontrisel', zh: 'Kontrisel' },
+        organLabel: { ru: 'Желудок · ЖКТ', uz: 'Oshqozon', en: 'Stomach · GI', zh: '胃肠道' },
+        priceWithVat: '341 466 сум',
+        image: '/photos/lps/kontrisel.webp',
+        targetOrgan: 'stomach-gi',
+        callout: {
+          ru: 'ГАСТРО · ПАНКРЕАТОПРОТЕКЦИЯ',
+          uz: 'GASTRO · OSHQOZON',
+          en: 'GI & PANCREATIC CARE',
+          zh: '消化与胰腺保护',
+        },
+      },
+      {
+        id: 'sidera-lps',
+        categoryKey: 'gi-blood',
+        name: { ru: 'Сидера', uz: 'Sidera', en: 'Sidera', zh: 'Sidera' },
+        organLabel: { ru: 'Кровь', uz: 'Qon', en: 'Blood', zh: '造血' },
+        priceWithVat: '193 200 сум',
+        image: '/photos/lps/sidera.jpg',
+        targetOrgan: 'blood-hematology',
+        callout: {
+          ru: 'КРОВЕТВОРЕНИЕ · ЖЕЛЕЗО (III)',
+          uz: 'QON KOʻPAYTIRISH · TEMIR',
+          en: 'HEMATOLOGY · IRON (III)',
+          zh: '血红蛋白合成 · 补铁',
+        },
+      },
+      {
+        id: 'reovelin-lps',
+        categoryKey: 'gi-blood',
+        name: { ru: 'Реовелин', uz: 'Reovelin', en: 'Reovelin', zh: 'Reovelin' },
+        organLabel: { ru: 'Метаболизм', uz: 'Modda almashinuvi', en: 'Metabolism', zh: '代谢' },
+        priceWithVat: '49 500 сум',
+        image: '/photos/lps/reovelin.webp',
+        targetOrgan: 'lungs-gi',
+        callout: {
+          ru: 'ОБМЕН ВЕЩЕСТВ · ИНФУЗИИ',
+          uz: 'MODDA ALMASHINUVI',
+          en: 'METABOLIC & RHEOLOGIC INFUSION',
+          zh: '机体代谢与微循环支持',
+        },
+      },
+      {
+        id: 'ceftribaktam-lps',
+        categoryKey: 'antibio',
+        name: { ru: 'Цефтрибактам', uz: 'Seftribaktam', en: 'Ceftribactam', zh: 'Ceftribactam' },
+        organLabel: { ru: 'Антибиотик', uz: 'Antibiotik', en: 'Antibiotic', zh: '抗感染' },
+        priceWithVat: '24 809 сум',
+        image: '/photos/lps/seftrobaktam.webp',
+        targetOrgan: 'systemic-gmp',
+        callout: {
+          ru: 'ГОСПИТАЛЬНЫЙ АНТИБИОТИК',
+          uz: 'GOSPITAL ANTIBIOTIK',
+          en: 'HOSPITAL ANTIBACTERIAL',
+          zh: '院内广谱抗感染方案',
+        },
+      },
+    ],
   },
   {
     id: 'greenwell',
