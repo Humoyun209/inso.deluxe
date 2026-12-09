@@ -169,12 +169,8 @@ export interface CareerLocale {
   tracksTitle: string;
   tracksSubtitle: string;
   applyAction: string;
-  photoTrustCaption: string;
-  photoOfficeCaption: string;
-  photoTrainingCaption: string;
-  photoConsultationCaption: string;
   photoMentoringCaption: string;
-  photoLogisticsCaption: string;
+  valueCaptions: [string, string, string, string, string];
   tracks: CareerTrackLocale[];
 }
 

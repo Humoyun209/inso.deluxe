@@ -97,7 +97,7 @@ export const zh: Dictionary = {
     valuesMain: '我们的',
     valuesAccent: '核心价值',
     valuesDesc:
-      '指引INSO集团各部门日常运营决策、质量把控与长久商业伙伴关系的六大基本准则。',
+      '指引INSO集团各部门日常运营决策、质量把控与长久商业伙伴关系的五大基本准则。',
     photoAlt: 'INSO集团医药专家与现代仓储货架',
   },
   leadership: {
@@ -186,12 +186,14 @@ export const zh: Dictionary = {
     tracksTitle: '集团旗下开放职业方向',
     tracksSubtitle: '选择意向方向，系统将自动跳转至沟通表单并为您预设招聘主题。',
     applyAction: '申请岗位',
-    photoTrustCaption: '严守药品质量关，守护每一份交付的信任',
-    photoOfficeCaption: '塔什干总部规范高效协同，对最终成果负责',
-    photoTrainingCaption: 'INSO Group 总部内部专业培训与业务流程研讨',
-    photoConsultationCaption: '深度务实沟通，确保项目切实落地推进',
     photoMentoringCaption: '坦诚交流、入职引导与专业导师带教',
-    photoLogisticsCaption: '塔什干中央 GDP 医药仓储与物流运营团队',
+    valueCaptions: [
+      '坦诚协作与内部培训，赋予每位伙伴成长与参与关键决策的空间',
+      '立足多年行业经验制定长期战略规划，坚定锚定长远发展目标',
+      '恪守承诺与质量合规底线，守护每一款药品的安全与品质交付',
+      '立足经核验的数据报告与专业研判，推动科学审慎的业务决策',
+      '高效协同与落地执行，确保每个项目与交付切实造福合作伙伴与患者',
+    ],
     tracks: [
       {
         id: 'promo',

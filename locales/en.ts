@@ -97,7 +97,7 @@ export const en: Dictionary = {
     valuesMain: 'Our',
     valuesAccent: 'Values',
     valuesDesc:
-      'Six foundational principles that govern daily decisions, quality benchmarks, and long-term partnerships across INSO Group.',
+      'Five foundational principles that govern daily decisions, quality benchmarks, and long-term partnerships across INSO Group.',
     photoAlt: 'INSO Group specialists beside pharmaceutical warehouse storage racks',
   },
   leadership: {
@@ -187,12 +187,14 @@ export const en: Dictionary = {
     tracksTitle: 'Open Career Tracks Across the Holding',
     tracksSubtitle: 'Select a track to jump directly to the inquiry form with the HR topic pre-selected.',
     applyAction: 'Apply now',
-    photoTrustCaption: 'Quality assurance and safeguarding trust in every shipment',
-    photoOfficeCaption: 'Ownership and operations coordination at Tashkent HQ',
-    photoTrainingCaption: 'Internal workshops and business-process training at INSO Group HQ',
-    photoConsultationCaption: 'Focused consultations and seeing initiatives through',
     photoMentoringCaption: 'Open dialogue, growth, and specialist mentorship',
-    photoLogisticsCaption: 'Operations & GDP warehouse logistics team in Tashkent',
+    valueCaptions: [
+      'Open collaboration, trusting colleagues, and empowering specialists to shape decisions',
+      'Strategic alignment backed by years of institutional experience and long-term vision',
+      'Accountability to partners and patients for medicine quality and cold-chain safety',
+      'Evidence-based decision-making grounded in verified data and professional expertise',
+      'Focused execution across warehouse and field operations to achieve real impact',
+    ],
     tracks: [
       {
         id: 'promo',

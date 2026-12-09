@@ -97,7 +97,7 @@ export const uz: Dictionary = {
     valuesMain: 'Bizning',
     valuesAccent: 'qadriyatlarimiz',
     valuesDesc:
-      'Qarorlarimiz, hamkorlik munosabatlarimiz va INSO Group sifat standartlarining mustahkam poydevori boʻlgan oltita asosiy qoida.',
+      'Qarorlarimiz, hamkorlik munosabatlarimiz va INSO Group sifat standartlarining mustahkam poydevori boʻlgan beshta asosiy qoida.',
     photoAlt: 'INSO Group xodimalari ombor javonlari yonida',
   },
   leadership: {
@@ -187,12 +187,14 @@ export const uz: Dictionary = {
     tracksTitle: 'Xoldingdagi ochiq yoʻnalishlar',
     tracksSubtitle: 'Yoʻnalishni tanlang — murojaat shakli kerakli mavzu bilan ochiladi.',
     applyAction: 'Ariza topshirish',
-    photoTrustCaption: 'Sifat nazorati va har bir buyurtmaga masʼuliyatli munosabat',
-    photoOfficeCaption: 'Bosh ofisda hujjat aylanishi va natija uchun masʼuliyat',
-    photoTrainingCaption: 'INSO Group ofisida ichki oʻquv mashgʻulotlari va jarayonlar tahlili',
-    photoConsultationCaption: 'Ishchi uchrashuvlar va loyihalarni oxirigacha yetkazish',
     photoMentoringCaption: 'Ochiq muloqot, adaptatsiya va mutaxassislarga ustozlik',
-    photoLogisticsCaption: 'Markaziy GDP-majmuaning operatsion logistika jamoasi',
+    valueCaptions: [
+      'Ochiq muloqot, hamkasblarga ishonch va jamoa qarorlarida faol ishtirok',
+      'Koʻp yillik tajribaga tayangan strategik rejalashtirish va uzoq muddatli maqsadlar',
+      'Har bir preparat sifati va xavfsizligi uchun hamkorlar hamda bemorlar oldida masʼuliyat',
+      'Qarorlar qabul qilishda tekshirilgan maʼlumotlar va kasbiy tahlilga tayanish',
+      'Aniq maqsad va muvofiqlashgan ijro: har bir loyihani amaliy natijagacha yetkazamiz',
+    ],
     tracks: [
       {
         id: 'promo',

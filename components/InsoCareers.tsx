@@ -8,26 +8,27 @@ import { getDictionary } from '@/locales';
 
 const CULTURE_MEDIA = [
   {
-    src: '/assets/photos/team-specialists-women.jpg',
-    objectPosition: 'object-[50%_20%]',
-  },
-  {
-    src: '/assets/photos/office-executive-docs.jpg',
-    objectPosition: 'object-[60%_85%]',
-  },
-  {
-    src: '/assets/photos/team-training-lps.jpg',
-    objectPosition: 'object-[55%_35%]',
-  },
-  {
-    src: '/assets/photos/team-consultation.jpg',
-    objectPosition: 'object-center',
-  },
-  {
+    // 01 · Ценим людей
     src: '/assets/photos/team-training-session.jpg',
     objectPosition: 'object-center',
   },
   {
+    // 02 · Держим курс
+    src: '/assets/photos/partner-negotiation-1.jpg',
+    objectPosition: 'object-[center_22%]',
+  },
+  {
+    // 03 · Оправдываем доверие
+    src: '/assets/photos/team-specialists-women.jpg',
+    objectPosition: 'object-[50%_20%]',
+  },
+  {
+    // 04 · Опираемся на факты
+    src: '/assets/photos/team-consultation.jpg',
+    objectPosition: 'object-[center_20%]',
+  },
+  {
+    // 05 · Доводим до результата
     src: '/assets/photos/team-specialists-men.jpg',
     objectPosition: 'object-[50%_20%]',
   },
@@ -43,14 +44,7 @@ export default function InsoCareers({
   const [activeIndex, setActiveIndex] = useState(0);
   const t = getDictionary(lang).career;
 
-  const captions = [
-    t.photoTrustCaption,
-    t.photoOfficeCaption,
-    t.photoTrainingCaption,
-    t.photoConsultationCaption,
-    t.photoMentoringCaption,
-    t.photoLogisticsCaption,
-  ];
+  const captions = t.valueCaptions;
 
   const handleApply = (trackTitle?: string) => {
     if (onApply) {
@@ -151,13 +145,13 @@ export default function InsoCareers({
         </div>
 
         {/* =================================================================
-            2. ALL 6 CORPORATE VALUES & TEAM CULTURE DIPTYCH (#values)
+            2. ALL 5 CORPORATE VALUES & TEAM CULTURE DIPTYCH (#values)
            ================================================================= */}
         <div
           id="values"
           className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
         >
-          {/* Left: Clean Photo Frame + Caption + 6 Thumbnails */}
+          {/* Left: Clean Photo Frame + Caption + 5 Thumbnails */}
           <div className="lg:col-span-6 space-y-4">
             <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-slate-900 border border-slate-200/80 shadow-[0_18px_45px_-24px_rgba(17,36,77,0.22)]">
               {CULTURE_MEDIA.map((item, idx) => {
@@ -166,7 +160,7 @@ export default function InsoCareers({
                   <Image
                     key={item.src}
                     src={item.src}
-                    alt={captions[idx] ?? t.photoTrustCaption}
+                    alt={captions[idx] ?? t.photoMentoringCaption}
                     fill
                     loading="eager"
                     sizes="(min-width: 1024px) 50vw, 100vw"
@@ -189,7 +183,7 @@ export default function InsoCareers({
                 <span>{captions[activeIndex]}</span>
               </p>
 
-              {/* Compact Interactive Thumbnails for all 6 values */}
+              {/* Compact Interactive Thumbnails for all 5 values */}
               <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                 {CULTURE_MEDIA.map((item, idx) => {
                   const active = idx === activeIndex;
@@ -220,8 +214,8 @@ export default function InsoCareers({
             </div>
           </div>
 
-          {/* Right: All 6 Corporate Values (Fixed min-height prevents ResizeObserver thrashing) */}
-          <div className="lg:col-span-6 lg:min-h-[450px] flex flex-col justify-center">
+          {/* Right: All 5 Corporate Values (Fixed min-height prevents ResizeObserver thrashing) */}
+          <div className="lg:col-span-6 lg:min-h-[400px] flex flex-col justify-center">
             <div className="divide-y divide-[var(--inso-border-subtle)]">
               {CORE_VALUES.map((val, idx) => {
                 const active = idx === activeIndex;
