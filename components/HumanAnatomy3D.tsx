@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { getUpperBodyAnatomyMesh } from '@/lib/anatomySdfMesh';
 import type { OrganTarget } from '@/lib/brandsData';
-import type { Language } from '@/lib/insopharm-data';
 
 export interface ProjectedAnchor {
   x: number; // 0..460 SVG viewport coordinates
@@ -39,13 +38,6 @@ const ORGAN_WORLD_ANCHORS: Record<OrganTarget, [number, number, number]> = {
   'muscles-motor': [0.34, 0.22, 0.06],
   vitality: [0.0, 0.06, 0.08],
   'systemic-gmp': [0.0, 0.08, 0.12],
-};
-
-const DRAG_HINT: Record<Language, string> = {
-  ru: '3D · Можно вращать',
-  uz: '3D · Aylantirish mumkin',
-  en: '3D · Drag to rotate',
-  zh: '3D · 可拖拽旋转',
 };
 
 function createVariableTube(
@@ -259,13 +251,11 @@ export default function HumanAnatomy3D({
   target,
   vitality,
   reducedMotion,
-  lang,
   onProjectAnchor,
 }: {
   target: OrganTarget;
   vitality: boolean;
   reducedMotion: boolean;
-  lang: Language;
   onProjectAnchor?: (pt: ProjectedAnchor) => void;
 }) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -1014,56 +1004,13 @@ export default function HumanAnatomy3D({
       gmpGroup.add(gmpShield);
 
       // =========================================================================
-      // 4. INTERACTIVE DRAG ROTATION & RESPONSIVE RESIZE
+      // 4. RESPONSIVE RESIZE
       // =========================================================================
-      let isDragging = false;
-      let lastPointerX = 0;
-      let lastPointerY = 0;
-      let userYaw = -0.14;
-      let userPitch = 0.02;
-      let targetYaw = -0.14;
-      let targetPitch = 0.02;
-      let lastInteractionTime = 0;
+      let currentYaw = -0.14;
+      let currentPitch = 0.02;
 
       const canvas = renderer.domElement;
-      canvas.style.cursor = 'grab';
-
-      const onPointerDown = (e: PointerEvent) => {
-        isDragging = true;
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        canvas.style.cursor = 'grabbing';
-        canvas.setPointerCapture(e.pointerId);
-        lastInteractionTime = performance.now();
-      };
-
-      const onPointerMove = (e: PointerEvent) => {
-        if (!isDragging) return;
-        const dx = e.clientX - lastPointerX;
-        const dy = e.clientY - lastPointerY;
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        targetYaw = THREE.MathUtils.clamp(targetYaw + dx * 0.0085, -1.25, 1.25);
-        targetPitch = THREE.MathUtils.clamp(targetPitch + dy * 0.0045, -0.32, 0.32);
-        lastInteractionTime = performance.now();
-      };
-
-      const onPointerUp = (e: PointerEvent) => {
-        if (!isDragging) return;
-        isDragging = false;
-        canvas.style.cursor = 'grab';
-        try {
-          canvas.releasePointerCapture(e.pointerId);
-        } catch {
-          // ignore
-        }
-        lastInteractionTime = performance.now();
-      };
-
-      canvas.addEventListener('pointerdown', onPointerDown);
-      canvas.addEventListener('pointermove', onPointerMove);
-      canvas.addEventListener('pointerup', onPointerUp);
-      canvas.addEventListener('pointercancel', onPointerUp);
+      canvas.style.pointerEvents = 'none';
 
       const onInnerResize = () => {
         const w = Math.max(1, container.clientWidth);
@@ -1223,22 +1170,19 @@ export default function HumanAnatomy3D({
         camera.position.copy(currentCamPos);
         camera.lookAt(currentLookAt);
 
-        const idleElapsed = (now - lastInteractionTime) * 0.001;
-        if (!isDragging && !isReduced && idleElapsed > 2.8) {
-          const baseYaw =
-            activeTarget === 'muscles-motor'
-              ? -0.28
-              : activeTarget === 'heart-vessels'
-              ? -0.1
-              : -0.14;
-          targetYaw = baseYaw + Math.sin(t * 0.42) * 0.16;
-          targetPitch = 0.02 + Math.cos(t * 0.35) * 0.03;
-        }
+        const baseYaw =
+          activeTarget === 'muscles-motor'
+            ? -0.28
+            : activeTarget === 'heart-vessels'
+            ? -0.1
+            : -0.14;
+        const goalYaw = isReduced ? baseYaw : baseYaw + Math.sin(t * 0.42) * 0.14;
+        const goalPitch = isReduced ? 0.02 : 0.02 + Math.cos(t * 0.35) * 0.025;
 
-        userYaw += (targetYaw - userYaw) * (isReduced ? 1 : 0.09);
-        userPitch += (targetPitch - userPitch) * (isReduced ? 1 : 0.09);
-        bodyRig.rotation.y = userYaw;
-        bodyRig.rotation.x = userPitch;
+        currentYaw += (goalYaw - currentYaw) * (isReduced ? 1 : 0.08);
+        currentPitch += (goalPitch - currentPitch) * (isReduced ? 1 : 0.08);
+        bodyRig.rotation.y = currentYaw;
+        bodyRig.rotation.x = currentPitch;
 
         applyVisualFocus(t, activeTarget, isVitality, isReduced);
 
@@ -1261,10 +1205,6 @@ export default function HumanAnatomy3D({
       cleanupScene = () => {
         cancelAnimationFrame(rafId);
         innerRO.disconnect();
-        canvas.removeEventListener('pointerdown', onPointerDown);
-        canvas.removeEventListener('pointermove', onPointerMove);
-        canvas.removeEventListener('pointerup', onPointerUp);
-        canvas.removeEventListener('pointercancel', onPointerUp);
         disposables.forEach((d) => d.dispose());
         renderer.dispose();
         if (canvas.parentNode === container) {
@@ -1312,21 +1252,17 @@ export default function HumanAnatomy3D({
   }, []);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full pointer-events-none">
       <div
         ref={mountRef}
-        className="w-full h-full touch-pan-y select-none"
-        aria-label="Interactive 3D anatomical upper-body model"
+        className="w-full h-full select-none"
+        aria-label="3D anatomical upper-body model"
       />
       <div
         ref={fallbackRef}
         className="hidden absolute inset-0 items-center justify-center flex text-white/40 text-xs"
       >
         WebGL 3D View Unavailable
-      </div>
-      <div className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#0A162B]/70 border border-white/15 px-2.5 py-1 text-[0.625rem] font-medium tracking-wider uppercase text-white/70 backdrop-blur-xs">
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-300/80" />
-        <span>{DRAG_HINT[lang]}</span>
       </div>
     </div>
   );

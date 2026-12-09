@@ -396,7 +396,6 @@ export default function InsoBrandStage({
                 target={effectiveTarget}
                 vitality={brand.sceneMode === 'full-body-vitality' || activeDrug?.targetOrgan === 'vitality'}
                 reducedMotion={reducedMotion}
-                lang={lang}
                 onProjectAnchor={handleProjectAnchor}
               />
             )}
