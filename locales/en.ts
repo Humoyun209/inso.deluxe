@@ -36,7 +36,7 @@ export const en: Dictionary = {
     heroPartnerBtn: 'Discuss a partnership',
     navCatalog: 'Product Portfolio',
     docs: 'Company licences',
-    next: 'How INSO distributes medicines',
+    next: 'Our corporate values',
     play: 'Play video',
     pause: 'Pause video',
     routeStops: ['From product registration', 'to pharmacy delivery'],
@@ -49,7 +49,7 @@ export const en: Dictionary = {
     videoCaption: 'INSO Group Tashkent team: daily operations, analytics, and partner meetings',
   },
   distribution: {
-    badge: '02 · INFRASTRUCTURE & LOGISTICS',
+    badge: '04 · INFRASTRUCTURE & LOGISTICS',
     title: 'How Distribution Works at INSO Group',
     subtitle:
       'Class-A warehouse complex, validated cold chain, and 13 branches for direct nationwide supply.',
@@ -79,7 +79,7 @@ export const en: Dictionary = {
     deliveryAction: 'Regional supply terms',
   },
   businessLines: {
-    badge: '04 · BUSINESS LINES & SUB-BRANDS',
+    badge: '05 · BUSINESS LINES & SUB-BRANDS',
     titleMain: 'Six Dedicated',
     titleAccent: 'Business Lines',
     subtitle:
@@ -93,15 +93,15 @@ export const en: Dictionary = {
     lead: 'To become the primary partner of choice for pharmaceutical manufacturers across',
     region: 'Central Asia',
     end: '.',
-    valuesBadge: '05 · CORPORATE VALUES',
-    valuesMain: 'Our',
+    valuesBadge: '02 · OUR VALUES',
+    valuesMain: 'INSO Group',
     valuesAccent: 'Values',
     valuesDesc:
-      'Five foundational principles that govern daily decisions, quality benchmarks, and long-term partnerships across INSO Group.',
+      'Six foundational principles that govern daily decisions, quality benchmarks, and long-term partnerships across INSO Group.',
     photoAlt: 'INSO Group specialists beside pharmaceutical warehouse storage racks',
   },
   leadership: {
-    sectionBadge: '05 · EXECUTIVE LEADERSHIP',
+    sectionBadge: '06 · EXECUTIVE LEADERSHIP',
     sectionTitle: 'The Team Driving INSO Forward',
     sectionLead:
       'Combining strategic vision, technology leadership, and institutional discipline.',
@@ -126,7 +126,7 @@ export const en: Dictionary = {
     },
   },
   news: {
-    badge: '06 · NEWS & MEDIA CENTER',
+    badge: '07 · NEWS & MEDIA CENTER',
     titleMain: 'Corporate News &',
     titleAccent: 'Milestones',
     subtitle:
@@ -135,7 +135,7 @@ export const en: Dictionary = {
     closeModal: 'Close',
   },
   faq: {
-    badge: '08 · FREQUENTLY ASKED QUESTIONS (FAQ)',
+    badge: '09 · FREQUENTLY ASKED QUESTIONS (FAQ)',
     titleMain: 'Frequently Asked',
     titleAccent: 'Questions',
     subtitle:
@@ -153,7 +153,7 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · CONTACT & PARTNERSHIP',
+    badge: '10 · CONTACT & PARTNERSHIP',
     title: 'Discuss a partnership',
     name: 'Name and organisation',
     contact: 'Email or phone for a reply',
@@ -172,7 +172,7 @@ export const en: Dictionary = {
     invalid: 'Enter your name, contact details and message.',
   },
   career: {
-    badge: '07 · CAREERS & VALUES AT INSO',
+    badge: '08 · CAREERS AT INSO',
     titleMain: 'A Team Built on',
     titleAccent: 'Merit, Facts, and Growth',
     subtitle:
@@ -189,11 +189,12 @@ export const en: Dictionary = {
     applyAction: 'Apply now',
     photoMentoringCaption: 'Open dialogue, growth, and specialist mentorship',
     valueCaptions: [
-      'Open collaboration, trusting colleagues, and empowering specialists to shape decisions',
-      'Strategic alignment backed by years of institutional experience and long-term vision',
-      'Accountability to partners and patients for medicine quality and cold-chain safety',
-      'Evidence-based decision-making grounded in verified data and professional expertise',
-      'Focused execution across warehouse and field operations to achieve real impact',
+      'Putting medicine quality, cold-chain safety, and compliance above everything else',
+      'Fair collaboration and treating every specialist and colleague as an equal partner',
+      'Full accountability of our logistics team for reliable nationwide delivery',
+      'Candid discussions grounded in verified metrics, figures, and clinical facts',
+      'Decisive teamwork that drives every initiative swiftly through to completion',
+      'Spotting digital and market innovations early during internal capability workshops',
     ],
     tracks: [
       {

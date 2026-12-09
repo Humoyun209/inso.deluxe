@@ -170,7 +170,7 @@ export interface CareerLocale {
   tracksSubtitle: string;
   applyAction: string;
   photoMentoringCaption: string;
-  valueCaptions: [string, string, string, string, string];
+  valueCaptions: [string, string, string, string, string, string];
   tracks: CareerTrackLocale[];
 }
 

@@ -36,7 +36,7 @@ export const zh: Dictionary = {
     heroPartnerBtn: '洽谈商务合作',
     navCatalog: '药品产品目录',
     docs: '公司资质证书',
-    next: 'INSO药品分销网络',
+    next: '企业核心价值观',
     play: '播放视频',
     pause: '暂停视频',
     routeStops: ['从药品注册申报', '到终端药房配送'],
@@ -49,7 +49,7 @@ export const zh: Dictionary = {
     videoCaption: 'INSO Group 塔什干团队：日常运营、专业研判与伙伴协作现场',
   },
   distribution: {
-    badge: '02 · 基础设施与仓储物流',
+    badge: '04 · 基础设施与仓储物流',
     title: 'INSO Group 全程医药分销与物流体系',
     subtitle:
       '自建甲级医药仓储、全程冷链温控与覆盖全国的13个区域枢纽直供网络。',
@@ -79,7 +79,7 @@ export const zh: Dictionary = {
     deliveryAction: '区域供货合作细则',
   },
   businessLines: {
-    badge: '04 · 业务架构与子品牌',
+    badge: '05 · 业务架构与子品牌',
     titleMain: '六大专业化',
     titleAccent: '核心业务板块',
     subtitle:
@@ -93,15 +93,15 @@ export const zh: Dictionary = {
     lead: '成为国际制药企业开拓中亚市场的',
     region: '首选核心战略伙伴',
     end: '。',
-    valuesBadge: '05 · 企业核心价值观',
-    valuesMain: '我们的',
-    valuesAccent: '核心价值',
+    valuesBadge: '02 · 我们的价值观',
+    valuesMain: 'INSO Group',
+    valuesAccent: '核心价值观',
     valuesDesc:
-      '指引INSO集团各部门日常运营决策、质量把控与长久商业伙伴关系的五大基本准则。',
+      '指引INSO集团各部门日常运营决策、质量把控与长久商业伙伴关系的六大基本准则。',
     photoAlt: 'INSO集团医药专家与现代仓储货架',
   },
   leadership: {
-    sectionBadge: '05 · 集团管理团队',
+    sectionBadge: '06 · 集团管理团队',
     sectionTitle: '引领INSO前行的领导集体',
     sectionLead:
       '融合战略前瞻力、医药专业深耕与现代化企业管理体系。',
@@ -126,7 +126,7 @@ export const zh: Dictionary = {
     },
   },
   news: {
-    badge: '06 · 新闻与动态',
+    badge: '07 · 新闻与动态',
     titleMain: '集团新闻与',
     titleAccent: '里程碑事件',
     subtitle:
@@ -135,7 +135,7 @@ export const zh: Dictionary = {
     closeModal: '关闭',
   },
   faq: {
-    badge: '08 · 常见问题解答 (FAQ)',
+    badge: '09 · 常见问题解答 (FAQ)',
     titleMain: '合作伙伴',
     titleAccent: '常见问题',
     subtitle:
@@ -153,7 +153,7 @@ export const zh: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · 商务合作与联络',
+    badge: '10 · 商务合作与联络',
     title: '洽谈商务合作',
     name: '姓名与机构名称',
     contact: '回复邮箱或联系电话',
@@ -172,7 +172,7 @@ export const zh: Dictionary = {
     invalid: '请完整填写您的姓名、联系方式及需求内容。',
   },
   career: {
-    badge: '07 · 加入 INSO 与企业价值观',
+    badge: '08 · 加入 INSO 团队',
     titleMain: '以实干与事实为准则的',
     titleAccent: '成长型医药团队',
     subtitle:
@@ -188,11 +188,12 @@ export const zh: Dictionary = {
     applyAction: '申请岗位',
     photoMentoringCaption: '坦诚交流、入职引导与专业导师带教',
     valueCaptions: [
-      '坦诚协作与内部培训，赋予每位伙伴成长与参与关键决策的空间',
-      '立足多年行业经验制定长期战略规划，坚定锚定长远发展目标',
-      '恪守承诺与质量合规底线，守护每一款药品的安全与品质交付',
-      '立足经核验的数据报告与专业研判，推动科学审慎的业务决策',
-      '高效协同与落地执行，确保每个项目与交付切实造福合作伙伴与患者',
+      '在药品存储与交付的每一个环节恪守质量、安全与职业操守底线',
+      '团队内部平等相待、坦诚协作，视每一位成员为并肩同行的事业伙伴',
+      '仓储与运营团队一诺千金，对每一次安全准点交付承担全面责任',
+      '在研讨与决策中敢于直抒己见，并以经核验的事实与数据充分佐证',
+      '高效敏锐推进业务协作，确保每一项既定工作彻底落实到位',
+      '通过内部数字化与业务研习会率先洞察行业机遇并将创意化为实践',
     ],
     tracks: [
       {

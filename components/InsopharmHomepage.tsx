@@ -36,6 +36,7 @@ import InsoPartnerContact, { type InsoPartnerContactHandle } from '@/components/
 import InsoBusinessLines from '@/components/InsoBusinessLines';
 import InsoCareers from '@/components/InsoCareers';
 import InsoStoryVideo from '@/components/InsoStoryVideo';
+import InsoValues from '@/components/InsoValues';
 
 // Minimalist, branded language badge aligned with pharma corporate aesthetic (no flags)
 function LanguageBadge({ code, active = false }: { code: Language; active?: boolean }) {
@@ -507,7 +508,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
   return (
     <div id="inso-home" className="inso-home min-h-screen flex flex-col bg-[var(--inso-bg-surface,#F7F4EE)] text-[var(--inso-body-text,#2B3440)] font-sans">
       {/* =====================================================================
-          1. STICKY HEADER (Main Menu: About Us · Subbrands · News · Career)
+          1. STICKY HEADER (Main Menu: About Us · Subbrands · Catalog · News · Career)
          ===================================================================== */}
       <header className="inso-masthead sticky top-0 z-40 h-18 sm:h-20 backdrop-blur-md">
         <div className="max-w-[85rem] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
@@ -530,7 +531,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             />
           </motion.a>
 
-          {/* Zone 2: Main Menu on Header: О нас, Бренды, Новости, Карьера */}
+          {/* Zone 2: Main Menu on Header: О нас, Бренды, Каталог, Новости, Карьера */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-7 xl:gap-8 text-[1rem] font-semibold text-slate-800"
@@ -547,6 +548,12 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             >
               {t.navBrands}
             </a>
+            <Link
+              href={`/portfolio?lang=${lang}`}
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+            >
+              {t.navCatalogShort}
+            </Link>
             <a
               href="#news"
               className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
@@ -1250,9 +1257,9 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       </AnimatePresence>
 
       <InsoScrollPalette animatedHero={animatedHero}>
-      {/* 02. INFRASTRUCTURE & LOGISTICS (#credentials) — Curtain 1 */}
-      <InsoSectionCurtain zIndex={11} tone="a" anchorId="credentials" isFirst>
-        <InsoCredentials lang={lang} />
+      {/* 02. CORPORATE VALUES (#values) — Curtain 1 */}
+      <InsoSectionCurtain zIndex={11} tone="a" anchorId="values" isFirst>
+        <InsoValues lang={lang} />
       </InsoSectionCurtain>
 
       {/* =====================================================================
@@ -1359,6 +1366,11 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       </section>
       </InsoSectionCurtain>
 
+      {/* 04. INFRASTRUCTURE & LOGISTICS (#credentials) — Curtain 3 */}
+      <InsoSectionCurtain zIndex={13} tone="a" anchorId="credentials">
+        <InsoCredentials lang={lang} />
+      </InsoSectionCurtain>
+
       {/* 04. SUBBRANDS & BUSINESS LINES (#subbrands, #brands) — Full-bleed Dark Curtain */}
       <InsoSectionCurtain zIndex={14} tone="dark" anchorId="subbrands" allowTransform={false}>
         <InsoBusinessLines lang={lang} />
@@ -1374,7 +1386,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <InsoNews lang={lang} />
       </InsoSectionCurtain>
 
-      {/* 07. CAREERS & ALL 6 VALUES (#career, #values) */}
+      {/* 08. CAREERS (#career) */}
       <InsoSectionCurtain zIndex={17} tone="a" anchorId="career">
         <InsoCareers
           lang={lang}

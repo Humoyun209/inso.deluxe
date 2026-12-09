@@ -36,7 +36,7 @@ export const uz: Dictionary = {
     heroPartnerBtn: 'Hamkorlikni muhokama qilish',
     navCatalog: 'Dori vositalari katalogi',
     docs: 'Kompaniya litsenziyalari',
-    next: 'INSO distribyutsiyasi qanday ishlaydi',
+    next: 'Korporativ qadriyatlarimiz',
     play: 'Videoni ijro etish',
     pause: 'Videoni toʻxtatish',
     routeStops: ['Dorini roʻyxatdan oʻtkazishdan', 'dorixonaga yetkazib berishgacha'],
@@ -49,7 +49,7 @@ export const uz: Dictionary = {
     videoCaption: 'INSO Group Toshkent jamoasi: kundalik ish jarayoni, tahlil va hamkorlik uchrashuvlari',
   },
   distribution: {
-    badge: '02 · INFRATUZILMA VA LOGISTIKA',
+    badge: '04 · INFRATUZILMA VA LOGISTIKA',
     title: 'INSO Group distribyutsiyasi qanday ishlaydi',
     subtitle:
       '«A» toifali shaxsiy ombor, sovuqlik zanjiri va mamlakat bo‘ylab 13 ta hududiy filial.',
@@ -79,7 +79,7 @@ export const uz: Dictionary = {
     deliveryAction: 'Yetkazib berish shartlari',
   },
   businessLines: {
-    badge: '04 · YOʻNALISHLAR VA SUB-BRENDLAR',
+    badge: '05 · YOʻNALISHLAR VA SUB-BRENDLAR',
     titleMain: 'Oltita ixtisoslashgan',
     titleAccent: 'yoʻnalish',
     subtitle:
@@ -93,15 +93,15 @@ export const uz: Dictionary = {
     lead: 'Dori vositalarini olib chiqayotgan farmishlab chiqaruvchilar uchun asosiy hamkor boʻlish —',
     region: 'Markaziy Osiyoda',
     end: '.',
-    valuesBadge: '05 · KORPORATIV QADRIYATLAR',
-    valuesMain: 'Bizning',
-    valuesAccent: 'qadriyatlarimiz',
+    valuesBadge: '02 · QADRIYATLARIMIZ',
+    valuesMain: 'INSO Group',
+    valuesAccent: 'qadriyatlari',
     valuesDesc:
-      'Qarorlarimiz, hamkorlik munosabatlarimiz va INSO Group sifat standartlarining mustahkam poydevori boʻlgan beshta asosiy qoida.',
+      'Qarorlarimiz, hamkorlik munosabatlarimiz va INSO Group sifat standartlarining mustahkam poydevori boʻlgan oltita asosiy tamoyil.',
     photoAlt: 'INSO Group xodimalari ombor javonlari yonida',
   },
   leadership: {
-    sectionBadge: '05 · XOLDING RAHBARIYATI',
+    sectionBadge: '06 · XOLDING RAHBARIYATI',
     sectionTitle: 'INSO guruhini olg‘a yetaklayotgan jamoa',
     sectionLead:
       'Strategik qarash, texnologik tajriba va tizimli boshqaruv uyg‘unligi.',
@@ -126,7 +126,7 @@ export const uz: Dictionary = {
     },
   },
   news: {
-    badge: '06 · YANGILIKLAR VA MATBUOT MARKAZI',
+    badge: '07 · YANGILIKLAR VA MATBUOT MARKAZI',
     titleMain: 'Xoldingning muhim voqealari va',
     titleAccent: 'rivojlanishi',
     subtitle:
@@ -135,7 +135,7 @@ export const uz: Dictionary = {
     closeModal: 'Yopish',
   },
   faq: {
-    badge: '08 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
+    badge: '09 · KOʻP SOʻRALADIGAN SAVOLLAR (FAQ)',
     titleMain: 'Hamkorlar uchun muhim',
     titleAccent: 'savollar',
     subtitle:
@@ -153,7 +153,7 @@ export const uz: Dictionary = {
     },
   },
   contact: {
-    badge: '09 · ALOQA VA HAMKORLIK',
+    badge: '10 · ALOQA VA HAMKORLIK',
     title: 'Hamkorlikni muhokama qilaylik',
     name: 'Ism va tashkilot',
     contact: 'Javob uchun email yoki telefon',
@@ -172,7 +172,7 @@ export const uz: Dictionary = {
     invalid: 'Ism, aloqa maʼlumoti va xabarni kiriting.',
   },
   career: {
-    badge: '07 · INSO KARYERA VA QADRIYATLARI',
+    badge: '08 · INSO KARYERA',
     titleMain: 'Natija va dalillar asosida',
     titleAccent: 'oʻsadigan jamoa',
     subtitle:
@@ -189,11 +189,12 @@ export const uz: Dictionary = {
     applyAction: 'Ariza topshirish',
     photoMentoringCaption: 'Ochiq muloqot, adaptatsiya va mutaxassislarga ustozlik',
     valueCaptions: [
-      'Ochiq muloqot, hamkasblarga ishonch va jamoa qarorlarida faol ishtirok',
-      'Koʻp yillik tajribaga tayangan strategik rejalashtirish va uzoq muddatli maqsadlar',
-      'Har bir preparat sifati va xavfsizligi uchun hamkorlar hamda bemorlar oldida masʼuliyat',
-      'Qarorlar qabul qilishda tekshirilgan maʼlumotlar va kasbiy tahlilga tayanish',
-      'Aniq maqsad va muvofiqlashgan ijro: har bir loyihani amaliy natijagacha yetkazamiz',
+      'Saqlash va yetkazib berishning har bir bosqichida qatʼiy sifat va xavfsizlik nazorati',
+      'Jamoa ichida adolatli munosabat, oʻzaro hurmat va hamkorlik muhiti',
+      'Har bir buyurtma natijasi uchun ombor va logistika jamoasining toʻliq javobgarligi',
+      'Fikrlarni ochiq bildirish va ularni aniq dalillar bilan himoya qilish',
+      'Tezkor muvofiqlashtirish va boshlangan har bir loyihani oxiriga yetkazish',
+      'Ichki treninglarda raqamli yechimlar va yangi gʻoyalarni amaliyotga tatbiq etish',
     ],
     tracks: [
       {

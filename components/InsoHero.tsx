@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, ClipboardCheck, Cross, FileText, Pause, Play } from 'lucide-react';
 import type { Language } from '@/lib/insopharm-data';
 import { getDictionary } from '@/locales';
@@ -10,7 +9,6 @@ type HeroCopy = {
   heroHeadlineAccent: string;
   heroDescription: string;
   heroPartnerBtn: string;
-  navCatalog: string;
 };
 
 
@@ -146,7 +144,6 @@ export default function InsoHero({ animated, copy, lang, onDocuments, onBrandsHi
             </p>
             <div className="hero-actions" ref={actionsRef}>
               <a href="#contacts" className="inso-action">{copy.heroPartnerBtn}<ArrowUpRight /></a>
-              <Link href={`/portfolio?lang=${lang}`} className="hero-secondary">{copy.navCatalog}<ArrowUpRight /></Link>
               <button type="button" className="hero-docs" onClick={onDocuments}><FileText />{t.docs}</button>
             </div>
           </div>
@@ -154,7 +151,7 @@ export default function InsoHero({ animated, copy, lang, onDocuments, onBrandsHi
         <div className="hero-film">
           <video ref={videoRef} src="/assets/video/inso-background-v4.mp4" poster="/assets/video/inso-warehouse-poster.jpg"
             muted loop playsInline preload="metadata" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
-          <a className="hero-forward" href="#credentials" aria-label={t.next}><ArrowDown aria-hidden="true" /></a>
+          <a className="hero-forward" href="#values" aria-label={t.next}><ArrowDown aria-hidden="true" /></a>
           <p className="hero-caption font-serif italic text-white/95">{copy.heroDescription}</p>
           <button type="button" className="hero-playback" data-playing={playing} aria-label={playing ? t.pause : t.play} title={playing ? t.pause : t.play}
             onClick={() => { const video = videoRef.current; if (video?.paused) void video.play().catch(() => {}); else video?.pause(); }}>
