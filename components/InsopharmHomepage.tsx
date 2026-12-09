@@ -14,13 +14,11 @@ import {
   X,
   Check,
   Menu,
-  Pill,
   FileText,
   ChevronUp,
   Globe,
 } from 'lucide-react';
 import {
-  PRODUCTS,
   SUBBRANDS,
   Language,
 } from '@/lib/insopharm-data';
@@ -54,14 +52,18 @@ function LanguageBadge({ code, active = false }: { code: Language; active?: bool
 }
 
 // 6 Key Holding Sub-brands showcased in Hero Brand Strip
-const HERO_BRAND_ITEMS = [
+const HERO_BRAND_ITEMS: {
+  id: 'inom' | 'hb' | 'lps' | 'greenwell' | 'nl' | 'service';
+  displayName: string;
+  externalUrl?: string;
+}[] = [
   { id: 'inom', displayName: 'INSO Inom' },
   { id: 'hb', displayName: 'INSO Health Business' },
   { id: 'lps', displayName: 'Life Pharm Systems' },
-  { id: 'greenwell', displayName: 'Greenwell' },
-  { id: 'nl', displayName: 'Neues Leben' },
+  { id: 'greenwell', displayName: 'Greenwell', externalUrl: 'https://greenwell.uz/' },
+  { id: 'nl', displayName: 'Neues Leben', externalUrl: 'https://www.neuesleben.uz/' },
   { id: 'service', displayName: 'INSO Service' },
-] as const;
+];
 
 // Verified Company Licenses & Regulatory Documents
 interface CompanyLicenseDoc {
@@ -252,9 +254,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
   const [lang, setLang] = useState<Language>(initialLang);
   const [langDropdownOpen, setLangDropdownOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [activeBrandPopover, setActiveBrandPopover] = useState<string | null>(null);
   const [mobileBrandsDrawerOpen, setMobileBrandsDrawerOpen] = useState<boolean>(false);
-  const [mobileAccordionBrand, setMobileAccordionBrand] = useState<string | null>('inom');
   const [licensesModalOpen, setLicensesModalOpen] = useState<boolean>(false);
   const [palette, setPalette] = useState<'indigo' | 'emerald'>('indigo');
   const contactRef = useRef<InsoPartnerContactHandle>(null);
@@ -366,7 +366,6 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
   const closeBrands = useCallback(() => {
-    setActiveBrandPopover(null);
     setMobileBrandsDrawerOpen(false);
   }, []);
 
@@ -411,19 +410,10 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
     document.addEventListener('click', handleAnchorClick);
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
-  useEffect(() => {
-    if (!activeBrandPopover) return;
-    const closeOutside = (event: PointerEvent) => {
-      if (event.target instanceof Element && !event.target.closest('.inso-brand-strip')) setActiveBrandPopover(null);
-    };
-    document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
-  }, [activeBrandPopover]);
-  // Keyboard accessibility: Escape key closes active popovers, drawers and modal
+  // Keyboard accessibility: Escape key closes active drawers and modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveBrandPopover(null);
         setMobileBrandsDrawerOpen(false);
         setLicensesModalOpen(false);
       }
@@ -508,7 +498,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
   return (
     <div id="inso-home" className="inso-home min-h-screen flex flex-col bg-[var(--inso-bg-surface,#F7F4EE)] text-[var(--inso-body-text,#2B3440)] font-sans">
       {/* =====================================================================
-          1. STICKY HEADER (Main Menu: About Us · Subbrands · Catalog · News · Career)
+          1. STICKY HEADER (Main Menu: About Us · Subbrands · News · Career)
          ===================================================================== */}
       <header className="inso-masthead sticky top-0 z-40 h-18 sm:h-20 backdrop-blur-md">
         <div className="max-w-[85rem] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
@@ -531,7 +521,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             />
           </motion.a>
 
-          {/* Zone 2: Main Menu on Header: О нас, Бренды, Каталог, Новости, Карьера */}
+          {/* Zone 2: Main Menu on Header: О нас, Бренды, Новости, Карьера */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-7 xl:gap-8 text-[1rem] font-semibold text-slate-800"
@@ -548,12 +538,6 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             >
               {t.navBrands}
             </a>
-            <Link
-              href={`/portfolio?lang=${lang}`}
-              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
-            >
-              {t.navCatalogShort}
-            </Link>
             <a
               href="#news"
               className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
@@ -751,21 +735,6 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                         </a>
                       ))}
                     </div>
-
-                    <Link
-                      href={`/portfolio?lang=${lang}`}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-bold text-[var(--inso-primary)] transition-colors"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <Pill className="w-4 h-4 text-[var(--inso-primary)]" />
-                        <span>{t.navCatalog}</span>
-                        <span className="text-xs text-slate-400">
-                          ({PRODUCTS.length})
-                        </span>
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-[var(--inso-primary)]" />
-                    </Link>
                   </nav>
 
                   {/* Mobile Drawer Footer */}
@@ -820,113 +789,37 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                   </span>
                 </div>
 
-                {/* 6 Clickable Brand Names */}
+                {/* 6 Clickable Brand Links (External site for Greenwell / Neues Leben, Dedicated page for INOM / HB / LPS / Service) */}
                 <div className="flex items-center gap-1 xl:gap-2 flex-1 justify-between min-w-0">
-                  {HERO_BRAND_ITEMS.map((item, index) => {
-                    const isSelected = activeBrandPopover === item.id;
-                    const sb = SUBBRANDS.find((s) => s.id === item.id);
-                    if (!sb) return null;
+                  {HERO_BRAND_ITEMS.map((item) => {
+                    const linkClass =
+                      'group relative inline-flex items-center gap-1 py-1.5 px-2 xl:px-3 text-xs xl:text-sm font-semibold text-[var(--brand-ink)] hover:bg-[var(--brand-hover)] transition-all duration-200 rounded-lg whitespace-nowrap';
 
-                    // Clamping popover to stay within viewport bounds:
-                    // First brand (inom) aligned left-0
-                    // Last brand (service) aligned right-0
-                    // Middle brands centered
-                    const alignmentClasses =
-                      index === 0
-                        ? 'left-0 origin-bottom-left'
-                        : index === HERO_BRAND_ITEMS.length - 1
-                        ? 'right-0 origin-bottom-right'
-                        : 'left-1/2 -translate-x-1/2 origin-bottom';
-
-                    return (
-                      <div key={item.id} className="relative">
-                        <button
-                          type="button"
-                          aria-expanded={isSelected}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveBrandPopover(isSelected ? null : item.id);
-                          }}
-                          className={`group relative py-1.5 px-2 xl:px-3 text-xs xl:text-sm font-semibold transition-all duration-200 cursor-pointer rounded-lg whitespace-nowrap ${
-                            isSelected
-                              ? 'text-[var(--brand-ink)] bg-[var(--brand-hover)]'
-                              : 'text-[var(--brand-ink)] hover:bg-[var(--brand-hover)]'
-                          }`}
+                    if (item.externalUrl) {
+                      return (
+                        <a
+                          key={item.id}
+                          href={item.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={linkClass}
                         >
                           <span>{item.displayName}</span>
-                          {/* Subtle teal underline for selected brand */}
-                          <span
-                            className={`absolute bottom-0 left-2 right-2 h-[2px] bg-[var(--brand-accent)] rounded-full transition-all duration-300 ${
-                              isSelected
-                                ? 'opacity-100 scale-x-100'
-                                : 'opacity-0 scale-x-0 group-hover:opacity-40 group-hover:scale-x-75'
-                            }`}
-                          />
-                        </button>
+                          <ArrowUpRight className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                          <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[var(--brand-accent)] rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-80 group-hover:scale-x-100" />
+                        </a>
+                      );
+                    }
 
-                        {/* Compact Popover Card above the bar */}
-                        <AnimatePresence>
-                          {isSelected && (
-                            <motion.div
-                              initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                              onClick={(e) => e.stopPropagation()}
-                              className={`absolute bottom-full mb-3 z-40 w-[320px] sm:w-[360px] max-w-[calc(100vw-2rem)] p-4 rounded-2xl bg-[#07182C]/95 backdrop-blur-xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.65)] text-left ${alignmentClasses}`}
-                            >
-                              <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-white/10">
-                                <div>
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-[family-name:var(--font-mono)] text-[0.625rem] font-bold text-teal-300 uppercase tracking-wider">
-                                      {sb.shortCode}
-                                    </span>
-                                    <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-teal-400/10 text-teal-200 border border-teal-400/20 font-medium">
-                                      {sb.badge[lang] || sb.badge.ru}
-                                    </span>
-                                  </div>
-                                  <h4 className="mt-1 text-sm font-bold text-white tracking-normal">
-                                    {item.displayName}
-                                  </h4>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={() => setActiveBrandPopover(null)}
-                                  className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                                  aria-label={lang === 'ru' ? 'Закрыть' : lang === 'zh' ? '关闭' : 'Close'}
-                                >
-                                  <X className="w-4 h-4" />
-                                </button>
-                              </div>
-
-                              <p className="mt-2.5 text-xs text-slate-300 leading-relaxed line-clamp-3">
-                                {sb.description[lang] || sb.description.ru}
-                              </p>
-
-                              <div className="mt-3.5 pt-2.5 border-t border-white/10 flex items-center justify-between">
-                                <span className="text-[0.625rem] text-slate-400 font-[family-name:var(--font-mono)]">
-                                  {sb.skuCountLabel[lang] || sb.skuCountLabel.ru}
-                                </span>
-                                <Link
-                                  href={sb.id === 'service' ? 'mailto:registration@inso.uz' : `/portfolio?subbrand=${sb.id}&lang=${lang}`}
-                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200 transition-colors group/link"
-                                >
-                                  <span>
-                                    {sb.id === 'service' ? t.serviceContact : lang === 'ru'
-                                      ? 'В портфель бренда'
-                                      : lang === 'uz'
-                                      ? 'Brend portfeli'
-                                      : lang === 'zh'
-                                      ? '进入品牌目录'
-                                      : 'Brand Portfolio'}
-                                  </span>
-                                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                                </Link>
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
+                    return (
+                      <Link
+                        key={item.id}
+                        href={`/brands/${item.id}?lang=${lang}`}
+                        className={linkClass}
+                      >
+                        <span>{item.displayName}</span>
+                        <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[var(--brand-accent)] rounded-full transition-all duration-300 opacity-0 scale-x-0 group-hover:opacity-80 group-hover:scale-x-100" />
+                      </Link>
                     );
                   })}
                 </div>
@@ -1006,76 +899,55 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
                 </button>
               </div>
 
-              {/* Drawer Accordion Body */}
+              {/* Drawer Direct Brand Links */}
               <div className="p-4 sm:p-5 overflow-y-auto divide-y divide-white/10">
                 {HERO_BRAND_ITEMS.map((item) => {
-                  const isExpanded = mobileAccordionBrand === item.id;
                   const sb = SUBBRANDS.find((s) => s.id === item.id);
                   if (!sb) return null;
 
-                  return (
-                    <div key={item.id} className="py-3 first:pt-0 last:pb-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setMobileAccordionBrand(isExpanded ? null : item.id)
-                        }
-                        className="w-full flex items-center justify-between py-1 text-left cursor-pointer"
-                      >
+                  const content = (
+                    <div className="w-full flex items-center justify-between gap-3 py-1.5 text-left">
+                      <div className="min-w-0">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold text-teal-300 w-14 shrink-0">
+                          <span className="font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold text-teal-300 w-16 shrink-0">
                             {sb.shortCode}
                           </span>
-                          <span
-                            className={`text-sm font-semibold transition-colors ${
-                              isExpanded ? 'text-teal-200' : 'text-white'
-                            }`}
-                          >
+                          <span className="text-sm font-semibold text-white group-hover:text-teal-200 transition-colors truncate">
                             {item.displayName}
                           </span>
                         </div>
-                        <ChevronDown
-                          className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${
-                            isExpanded ? 'rotate-180 text-teal-300' : ''
-                          }`}
-                        />
-                      </button>
-
-                      <AnimatePresence>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden pt-2 pb-1 pl-3.5 border-l-2 border-teal-400/40 ml-2"
-                          >
-                            <div className="text-[0.6875rem] font-medium text-teal-300 mb-1">
-                              {sb.badge[lang] || sb.badge.ru}
-                            </div>
-                            <p className="text-xs text-slate-300/90 leading-relaxed">
-                              {sb.description[lang] || sb.description.ru}
-                            </p>
-                            <div className="mt-3">
-                              <Link
-                                href={sb.id === 'service' ? 'mailto:registration@inso.uz' : `/portfolio?subbrand=${sb.id}&lang=${lang}`}
-                                onClick={() => setMobileBrandsDrawerOpen(false)}
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200 transition-colors"
-                              >
-                                <span>
-                                  {sb.id === 'service' ? t.serviceContact : lang === 'ru'
-                                    ? 'Смотреть продукцию бренда'
-                                    : lang === 'uz'
-                                    ? 'Brend mahsulotlarini koʻrish'
-                                    : 'View Brand Products'}
-                                </span>
-                                <ArrowUpRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                        <p className="text-[0.75rem] text-slate-400 pl-[4.625rem] truncate">
+                          {sb.badge[lang] || sb.badge.ru}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-teal-300/80 group-hover:text-teal-200 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
+                  );
+
+                  if (item.externalUrl) {
+                    return (
+                      <a
+                        key={item.id}
+                        href={item.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileBrandsDrawerOpen(false)}
+                        className="block py-2.5 first:pt-0 last:pb-0 group"
+                      >
+                        {content}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.id}
+                      href={`/brands/${item.id}?lang=${lang}`}
+                      onClick={() => setMobileBrandsDrawerOpen(false)}
+                      className="block py-2.5 first:pt-0 last:pb-0 group"
+                    >
+                      {content}
+                    </Link>
                   );
                 })}
               </div>

@@ -24,11 +24,11 @@ import {
   Droplets,
   Sparkles,
   LayoutGrid,
-  Table2,
   ChevronLeft,
   ChevronRight,
   Globe,
 } from 'lucide-react';
+import InsoFooter from '@/components/InsoFooter';
 import {
   PRODUCTS,
   SUBBRANDS,
@@ -216,7 +216,6 @@ export default function InsopharmPortfolioPage({
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [mobileCatalogExpanded, setMobileCatalogExpanded] = useState<boolean>(false);
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
-  const [viewMode, setViewMode] = useState<'cards' | 'price'>('cards');
 
   const handleSetLang = (nextLang: Language) => {
     setLang(nextLang);
@@ -400,7 +399,7 @@ export default function InsopharmPortfolioPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
+    <div id="top" className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans">
       {/* =====================================================================
           1. STICKY HEADER (Consistent 4-Item Navigation + Language Switcher)
          ===================================================================== */}
@@ -1254,49 +1253,6 @@ export default function InsopharmPortfolioPage({
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <div className="inline-flex items-center p-0.5 rounded-lg bg-white/10 border border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => setViewMode('cards')}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                          viewMode === 'cards'
-                            ? 'bg-white text-[#0B2545]'
-                            : 'text-slate-300 hover:text-white'
-                        }`}
-                      >
-                        <LayoutGrid className="w-3.5 h-3.5" />
-                        <span>
-                          {lang === 'ru'
-                            ? 'Карточки'
-                            : lang === 'uz'
-                            ? 'Kartochkalar'
-                            : lang === 'zh'
-                            ? '卡片'
-                            : 'Cards'}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setViewMode('price')}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                          viewMode === 'price'
-                            ? 'bg-white text-[#0B2545]'
-                            : 'text-slate-300 hover:text-white'
-                        }`}
-                      >
-                        <Table2 className="w-3.5 h-3.5" />
-                        <span>
-                          {lang === 'ru'
-                            ? 'Прайс-лист'
-                            : lang === 'uz'
-                            ? 'Prays-list'
-                            : lang === 'zh'
-                            ? '价目表'
-                            : 'Price List'}
-                        </span>
-                      </button>
-                    </div>
-
                     <div className="text-xs text-slate-300">
                       {lang === 'ru'
                         ? 'Показано:'
@@ -1304,7 +1260,7 @@ export default function InsopharmPortfolioPage({
                         ? 'Koʻrsatilmoqda:'
                         : 'Showing:'}{' '}
                       <span className="font-[family-name:var(--font-mono)] font-bold text-teal-300">
-                        {viewMode === 'price' ? filteredProducts.length : paginatedProducts.length}
+                        {paginatedProducts.length}
                       </span>{' '}
                       / {filteredProducts.length}
                     </div>
@@ -1419,135 +1375,6 @@ export default function InsopharmPortfolioPage({
             </motion.div>
           ) : (
             <>
-              {viewMode === 'price' ? (
-                <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
-                  <div className="px-4 sm:px-6 py-3.5 bg-[#0B2545] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold">
-                      {lang === 'ru'
-                        ? 'INSO FARM DELUXE · Оптовый прайс-лист (сум)'
-                        : lang === 'uz'
-                        ? 'INSO FARM DELUXE · Ulgurji prays-list (soʻm)'
-                        : 'INSO FARM DELUXE · Wholesale Price List (UZS)'}
-                    </span>
-                    <span className="text-teal-300 font-medium">
-                      {lang === 'ru'
-                        ? 'Отгрузка от 1 млн сум · 100% предоплата при первой закупке'
-                        : lang === 'uz'
-                        ? 'Minimal buyurtma 1 mln soʻm · Birinchi xarid 100% oldindan toʻlov'
-                        : 'Min order 1M UZS · 100% prepayment on first order'}
-                    </span>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider text-[0.6875rem]">
-                          <th className="py-3 px-4">#</th>
-                          <th className="py-3 px-4">
-                            {lang === 'ru' ? 'Препарат и МНН' : lang === 'uz' ? 'Preparat va MNN' : 'Product & INN'}
-                          </th>
-                          <th className="py-3 px-4">
-                            {lang === 'ru' ? 'Назначение / Орган' : lang === 'uz' ? 'Yoʻnalish / Aʼzo' : 'Target Organ'}
-                          </th>
-                          <th className="py-3 px-4">
-                            {lang === 'ru' ? 'Срок годности' : lang === 'uz' ? 'Yaroqlilik' : 'Expiry'}
-                          </th>
-                          <th className="py-3 px-4">
-                            {lang === 'ru' ? 'Производитель' : lang === 'uz' ? 'Ishlab chiqaruvchi' : 'Manufacturer'}
-                          </th>
-                          <th className="py-3 px-4 text-right">
-                            {lang === 'ru' ? 'Без НДС' : lang === 'uz' ? 'QQSsiz' : 'Excl. VAT'}
-                          </th>
-                          <th className="py-3 px-4 text-right">
-                            {lang === 'ru' ? 'С НДС (сум)' : lang === 'uz' ? 'QQS bilan (soʻm)' : 'Incl. VAT (UZS)'}
-                          </th>
-                          <th className="py-3 px-4 text-right" />
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {filteredProducts.map((product, idx) => (
-                          <tr
-                            key={product.id}
-                            onClick={() => setActiveProduct(product)}
-                            className="hover:bg-slate-50/90 transition-colors cursor-pointer"
-                          >
-                            <td className="py-3 px-4 font-[family-name:var(--font-mono)] text-slate-400">
-                              {String(idx + 1).padStart(2, '0')}
-                            </td>
-                            <td className="py-3 px-4">
-                              <div className="flex items-center gap-3">
-                                {product.image && (
-                                  <div className="relative w-12 h-9 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200/70">
-                                    <Image
-                                      src={product.image}
-                                      alt={product.name[lang] || product.name.ru}
-                                      fill
-                                      sizes="48px"
-                                      className="object-cover"
-                                    />
-                                  </div>
-                                )}
-                                <div className="min-w-0">
-                                  <div className="font-bold text-slate-900">
-                                    {product.name[lang] || product.name.ru}
-                                  </div>
-                                  <div className="text-[0.6875rem] text-slate-500">
-                                    {product.inn[lang] || product.inn.ru} · {product.dosageStrength}
-                                  </div>
-                                </div>
-                              </div>
-                            </td>
-                            <td className="py-3 px-4">
-                              {product.organTag ? (
-                                <span className="inline-flex px-2 py-0.5 rounded-md bg-sky-50 text-[#0B3B60] font-semibold">
-                                  {product.organTag.label[lang] || product.organTag.label.ru}
-                                </span>
-                              ) : (
-                                <span className="text-slate-600">
-                                  {product.categoryLabel[lang] || product.categoryLabel.ru}
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-3 px-4 font-[family-name:var(--font-mono)] text-slate-700 whitespace-nowrap">
-                              {product.expiryDate || '—'}
-                            </td>
-                            <td className="py-3 px-4 text-slate-600 max-w-[16rem] truncate">
-                              {product.manufacturer?.[lang] || product.manufacturer?.ru || product.country[lang] || product.country.ru}
-                            </td>
-                            <td className="py-3 px-4 text-right font-[family-name:var(--font-mono)] text-slate-600 whitespace-nowrap">
-                              {product.priceNet || '—'}
-                            </td>
-                            <td className="py-3 px-4 text-right whitespace-nowrap">
-                              {product.comingSoon ? (
-                                <span className="inline-flex px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-[0.6875rem]">
-                                  {lang === 'ru' ? 'Скоро в портфеле' : lang === 'uz' ? 'Tez kunda' : 'Coming Soon'}
-                                </span>
-                              ) : product.priceWithVat ? (
-                                <span className="font-[family-name:var(--font-mono)] font-bold text-[#0B3B60]">
-                                  {product.priceWithVat}
-                                </span>
-                              ) : (
-                                <span className="text-slate-400">
-                                  {lang === 'ru' ? 'По запросу' : lang === 'uz' ? 'Soʻrov boʻyicha' : 'On request'}
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-3 px-4 text-right">
-                              <Link
-                                href="/#contacts"
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold whitespace-nowrap"
-                              >
-                                {lang === 'ru' ? 'КП' : lang === 'uz' ? 'KP' : 'Quote'}
-                              </Link>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              ) : (
-                <>
               <motion.div
                 layout
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
@@ -1623,29 +1450,14 @@ export default function InsopharmPortfolioPage({
                               {product.country[lang] || product.country.ru}
                             </span>
                           </div>
-                          {(product.priceWithVat || product.comingSoon) && (
+                          {product.comingSoon && (
                             <div className="flex items-center justify-between gap-2 pt-1.5 mt-1 border-t border-slate-100">
                               <span className="text-slate-400">
-                                {lang === 'ru'
-                                  ? 'Цена с НДС:'
-                                  : lang === 'uz'
-                                  ? 'QQS bilan:'
-                                  : lang === 'zh'
-                                  ? '含税批发价:'
-                                  : 'Incl. VAT:'}
+                                {lang === 'ru' ? 'Статус:' : lang === 'uz' ? 'Holat:' : 'Status:'}
                               </span>
-                              {product.comingSoon ? (
-                                <span className="font-semibold text-amber-700">
-                                  {lang === 'ru' ? 'Скоро в портфеле' : lang === 'uz' ? 'Tez kunda' : 'Coming Soon'}
-                                </span>
-                              ) : (
-                                <span className="font-[family-name:var(--font-mono)] font-bold text-[#0B3B60]">
-                                  {product.priceWithVat}{' '}
-                                  <span className="font-sans font-normal text-slate-500">
-                                    {lang === 'uz' ? 'soʻm' : lang === 'ru' ? 'сум' : 'UZS'}
-                                  </span>
-                                </span>
-                              )}
+                              <span className="font-semibold text-amber-700">
+                                {lang === 'ru' ? 'Скоро в портфеле' : lang === 'uz' ? 'Tez kunda' : 'Coming Soon'}
+                              </span>
                             </div>
                           )}
                         </div>
@@ -1796,8 +1608,6 @@ export default function InsopharmPortfolioPage({
                   </div>
                 </motion.div>
               )}
-                </>
-              )}
             </>
           )}
         </div>
@@ -1908,40 +1718,14 @@ export default function InsopharmPortfolioPage({
                     </span>
                   </div>
                 )}
-                {activeProduct.priceWithVat && (
-                  <div className="sm:col-span-2 pt-2 border-t border-slate-200/70 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                      <span className="text-slate-400 block">
-                        {lang === 'ru' ? 'Базовая цена:' : 'Base:'}
-                      </span>
-                      <span className="font-[family-name:var(--font-mono)] font-semibold text-slate-700">
-                        {activeProduct.basePrice}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400 block">
-                        {lang === 'ru' ? 'Без НДС:' : 'Excl. VAT:'}
-                      </span>
-                      <span className="font-[family-name:var(--font-mono)] font-semibold text-slate-800">
-                        {activeProduct.priceNet}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400 block">
-                        {lang === 'ru' ? 'С НДС (сум):' : 'Incl. VAT:'}
-                      </span>
-                      <span className="font-[family-name:var(--font-mono)] font-bold text-[#0B3B60]">
-                        {activeProduct.priceWithVat}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-slate-400 block">
-                        {lang === 'ru' ? 'Срок годности:' : 'Expiry:'}
-                      </span>
-                      <span className="font-[family-name:var(--font-mono)] font-semibold text-slate-800">
-                        {activeProduct.expiryDate}
-                      </span>
-                    </div>
+                {activeProduct.expiryDate && (
+                  <div className="sm:col-span-2 pt-2 border-t border-slate-200/70">
+                    <span className="text-slate-400 block">
+                      {lang === 'ru' ? 'Срок годности:' : lang === 'uz' ? 'Yaroqlilik muddati:' : 'Expiry:'}
+                    </span>
+                    <span className="font-[family-name:var(--font-mono)] font-semibold text-slate-800">
+                      {activeProduct.expiryDate}
+                    </span>
                   </div>
                 )}
               </div>
@@ -1982,30 +1766,9 @@ export default function InsopharmPortfolioPage({
       </AnimatePresence>
 
       {/* =====================================================================
-          4. CORPORATE FOOTER
+          4. SHARED CORPORATE FOOTER
          ===================================================================== */}
-      <footer className="bg-[#071526] text-slate-400 border-t border-slate-800/80 py-8">
-        <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-teal-400" />
-            <span className="text-white font-bold">© 2017–2026 INSO Group</span>
-            <span>
-              ·{' '}
-              {lang === 'ru'
-                ? 'Портфель стандарта EU GMP и GDP'
-                : lang === 'uz'
-                ? 'EU GMP va GDP standartidagi portfel'
-                : 'EU GMP & GDP Certified Portfolio'}
-            </span>
-          </div>
-          <Link
-            href="/"
-            className="text-teal-300 hover:text-white font-semibold transition-colors"
-          >
-            {t.backHome}
-          </Link>
-        </div>
-      </footer>
+      <InsoFooter lang={lang} isSubpage />
     </div>
   );
 }

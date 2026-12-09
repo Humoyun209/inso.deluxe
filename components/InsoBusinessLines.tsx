@@ -82,13 +82,20 @@ function BrandCtaButton({
   lang: Language;
 }) {
   const isMail = brand.href.startsWith('mailto:');
-  const href = isMail ? brand.href : `${brand.href}&lang=${lang}`;
+  const isExternal = brand.href.startsWith('http://') || brand.href.startsWith('https://');
+  const separator = brand.href.includes('?') ? '&' : '?';
+  const href = isMail || isExternal ? brand.href : `${brand.href}${separator}lang=${lang}`;
   const className =
     'inline-flex items-center gap-2 rounded-full bg-[#F3EFE6] hover:bg-white text-[#0D1B34] px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-xs group';
 
-  if (isMail) {
+  if (isMail || isExternal) {
     return (
-      <a href={href} className={className}>
+      <a
+        href={href}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+        className={className}
+      >
         <span>{brand.ctaLabel[lang]}</span>
         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>

@@ -10,15 +10,18 @@ export default function InsoFooter({
   lang,
   onDocuments,
   onContactClick,
+  isSubpage = false,
 }: {
   lang: Language;
-  onDocuments: () => void;
+  onDocuments?: () => void;
   onContactClick?: () => void;
+  isSubpage?: boolean;
 }) {
   const t = getDictionary(lang).footer;
+  const anchorHref = (hash: string) => (isSubpage ? `/?lang=${lang}${hash}` : hash);
 
   return (
-    <footer id="footer" className="relative">
+    <footer id="footer" className="relative inso-footer overflow-hidden isolate">
       {/* Subtle brand emblem watermark */}
       <div
         aria-hidden="true"
@@ -45,7 +48,7 @@ export default function InsoFooter({
             </em>
           </h2>
           <a
-            href="#contacts"
+            href={anchorHref('#contacts')}
             onClick={onContactClick}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[var(--inso-primary)] px-6 py-3 text-sm font-semibold hover:bg-[var(--inso-bg-surface)] transition-all shadow-sm shrink-0 w-fit group"
           >
@@ -64,19 +67,35 @@ export default function InsoFooter({
           {/* Колонка 1 (Логотип и статус) */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-4 pr-0 lg:pr-6">
             <div className="space-y-4">
-              <a
-                href="#top"
-                aria-label={`INSO Group — ${t.top}`}
-                className="group inline-flex w-fit items-center self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
-              >
-                <Image
-                  src="/logos/INSO-Group_A_GROUP_horizontal_white.png"
-                  alt="INSO Group"
-                  width={150}
-                  height={52}
-                  className="h-10 sm:h-11 w-auto object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
-                />
-              </a>
+              {isSubpage ? (
+                <Link
+                  href={`/?lang=${lang}`}
+                  aria-label={`INSO Group — ${t.top}`}
+                  className="group inline-flex w-fit items-center self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
+                >
+                  <Image
+                    src="/logos/INSO-Group_A_GROUP_horizontal_white.png"
+                    alt="INSO Group"
+                    width={150}
+                    height={52}
+                    className="h-10 sm:h-11 w-auto object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                  />
+                </Link>
+              ) : (
+                <a
+                  href="#top"
+                  aria-label={`INSO Group — ${t.top}`}
+                  className="group inline-flex w-fit items-center self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
+                >
+                  <Image
+                    src="/logos/INSO-Group_A_GROUP_horizontal_white.png"
+                    alt="INSO Group"
+                    width={150}
+                    height={52}
+                    className="h-10 sm:h-11 w-auto object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                  />
+                </a>
+              )}
               <p className="text-sm text-white/70 leading-relaxed max-w-sm">
                 {t.descriptor}
               </p>
@@ -93,25 +112,25 @@ export default function InsoFooter({
             </h3>
             <nav aria-label={t.company} className="flex flex-col space-y-2.5 text-sm">
               <a
-                href="#about"
+                href={anchorHref('#about')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.history}
               </a>
               <a
-                href="#values"
+                href={anchorHref('#values')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.values}
               </a>
               <a
-                href="#subbrands"
+                href={anchorHref('#subbrands')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.brands}
               </a>
               <a
-                href="#career"
+                href={anchorHref('#career')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.careers}
@@ -125,27 +144,32 @@ export default function InsoFooter({
               {t.partners}
             </h3>
             <nav aria-label={t.partners} className="flex flex-col space-y-2.5 text-sm">
-              <Link
-                href={`/portfolio?lang=${lang}`}
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                {t.catalog}
-              </Link>
               <a
-                href="#credentials"
+                href={anchorHref('#credentials')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.logistics}
               </a>
-              <button
-                type="button"
-                onClick={onDocuments}
-                className="text-left text-white/80 hover:text-white transition-colors cursor-pointer"
-              >
-                {t.docs}
-              </button>
+              {onDocuments ? (
+                <button
+                  type="button"
+                  onClick={onDocuments}
+                  className="text-left text-white/80 hover:text-white transition-colors cursor-pointer"
+                >
+                  {t.docs}
+                </button>
+              ) : (
+                <a
+                  href="/license/inso_gdp.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-white/80 hover:text-white transition-colors"
+                >
+                  {t.docs}
+                </a>
+              )}
               <a
-                href="#faq"
+                href={anchorHref('#faq')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.faq}
@@ -209,7 +233,7 @@ export default function InsoFooter({
         <div className="border-t border-white/10 pt-6 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>{t.copyright}</span>
-            <a href="#contacts" className="hover:text-white transition-colors">
+            <a href={anchorHref('#contacts')} className="hover:text-white transition-colors">
               {t.privacy}
             </a>
           </div>

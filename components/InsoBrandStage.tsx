@@ -305,7 +305,7 @@ export default function InsoBrandStage({
   const effectiveCallout = activeDrug ? activeDrug.callout[lang] : brand.callout[lang];
   const effectiveMiniImage = activeDrug ? activeDrug.image : brand.miniCardImage;
   const effectiveMiniTitle = activeDrug
-    ? `${activeDrug.name[lang]} · ${activeDrug.priceWithVat}`
+    ? `${activeDrug.name[lang]} · ${activeDrug.organLabel[lang]}`
     : brand.miniCardTitle[lang];
 
   const anchorKey = isMap ? 'logistics-map' : effectiveTarget;
@@ -489,8 +489,8 @@ export default function InsoBrandStage({
                   {activeDrug.organLabel[lang]}
                 </span>
               </div>
-              <p className="text-[0.6875rem] font-medium text-white/75">
-                {activeDrug.priceWithVat}
+              <p className="text-[0.6875rem] font-medium text-white/65 truncate">
+                {activeDrug.callout[lang]}
               </p>
             </div>
           ) : (

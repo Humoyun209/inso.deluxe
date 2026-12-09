@@ -50,7 +50,7 @@ export const en: Dictionary = {
   },
   distribution: {
     badge: '04 · INFRASTRUCTURE & LOGISTICS',
-    title: 'How Distribution Works at INSO Group',
+    title: 'Full-Cycle Operations at INSO Group',
     subtitle:
       'Class-A warehouse complex, validated cold chain, and 13 branches for direct nationwide supply.',
     photoCaption: 'Central Logistics Complex in Tashkent, Class A Facility',
@@ -66,14 +66,14 @@ export const en: Dictionary = {
     metric3Label: 'Proprietary branches and fulfillment hubs',
     metric4Val: '12–24 h',
     metric4Label: 'Dispatch SLA to pharmacies and clinics',
-    licenseTitle: 'Licensed Wholesale under GDP Standards',
+    licenseTitle: 'CTD Registration & GDP Wholesale Distribution',
     licenseDesc:
-      'Direct manufacturer contracts. MoH Uzbekistan Licence № 18563 with full international Good Distribution Practice compliance.',
+      'CTD dossier registration and Asl Belgisi serialization. Direct manufacturer contracts and licensed nationwide distribution under MoH Uzbekistan Licence № 18563.',
     pdfAction: 'GDP Certificate (PDF)',
     licenseAction: 'Request licence package',
-    deliveryTitle: 'Nationwide Medical Logistics',
+    deliveryTitle: 'Medical Promotion & Logistics Across Uzbekistan',
     deliveryDesc:
-      '13 regional distribution hubs delivering daily to clinics and pharmacies within 12–24 hours.',
+      'Dedicated medical representatives across 13 regions working with physicians and clinics, backed by a Class-A warehouse, +2…+8 °C cold chain, and 12–24 h dispatch.',
     deliveryCities:
       'Tashkent, Samarkand, Fergana, Bukhara, Andijan, Namangan, and all provinces.',
     deliveryAction: 'Regional supply terms',

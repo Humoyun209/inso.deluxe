@@ -50,7 +50,7 @@ export const uz: Dictionary = {
   },
   distribution: {
     badge: '04 · INFRATUZILMA VA LOGISTIKA',
-    title: 'INSO Group distribyutsiyasi qanday ishlaydi',
+    title: 'INSO Groupning toʻliq ish sikli',
     subtitle:
       '«A» toifali shaxsiy ombor, sovuqlik zanjiri va mamlakat bo‘ylab 13 ta hududiy filial.',
     photoCaption: 'Toshkentdagi markaziy logistika majmuasi, «A» toifasi',
@@ -66,14 +66,14 @@ export const uz: Dictionary = {
     metric3Label: 'Shaxsiy filiallar va taqsimlash markazlari',
     metric4Val: '12–24 soat',
     metric4Label: 'Dorixona va klinikalarga yetkazib berish',
-    licenseTitle: 'GDP standarti boʻyicha ulgurji distribyutsiya',
+    licenseTitle: 'CTD roʻyxatdan oʻtkazish va GDP distribyutsiya',
     licenseDesc:
-      'Ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar. OʻzR SSV № 18563 litsenziyasi va xalqaro GDP talablariga toʻliq muvofiqlik.',
+      'CTD formatida davlat roʻyxatidan oʻtkazish va Asl Belgisi markirovkasi. Ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar va OʻzR SSV № 18563 litsenziyasi asosida ulgurji taʼminot.',
     pdfAction: 'GDP sertifikati (PDF)',
     licenseAction: 'Litsenziya toʻplamini soʻrash',
-    deliveryTitle: 'Butun Oʻzbekiston boʻylab logistika',
+    deliveryTitle: 'Butun Oʻzbekiston boʻylab promotsiya va logistika',
     deliveryDesc:
-      '13 ta hududiy taqsimlash markazi — klinika va dorixonalarga 12–24 soat ichida muntazam yetkazib berish.',
+      '13 ta hududda tibbiy vakillar orqali shifokorlar va klinikalar bilan tizimli hamkorlik, «A» toifali ombor, +2…+8 °C sovuqlik zanjiri va 12–24 soatda yetkazib berish.',
     deliveryCities:
       'Toshkent, Samarqand, Fargʻona, Buxoro, Andijon, Namangan va barcha viloyatlar.',
     deliveryAction: 'Yetkazib berish shartlari',
