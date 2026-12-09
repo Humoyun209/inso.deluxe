@@ -54,7 +54,10 @@ export default function InsoScrollPalette({ children, animatedHero }: { children
       const y = window.scrollY;
       const vh = window.innerHeight;
       if (stage && (!animatedHero || hero?.hasAttribute('data-reveal'))) {
-        const progress = clamp((stage.clientHeight + heroInset - surface.getBoundingClientRect().top) / stage.clientHeight);
+        const progress = clamp(
+          (stage.clientHeight + heroInset - surface.getBoundingClientRect().top) /
+            (stage.clientHeight * 0.55)
+        );
         const fade = progress * progress * (3 - 2 * progress);
         const exit = fade.toFixed(4);
         if (stage.style.getPropertyValue('--hero-exit') !== exit) stage.style.setProperty('--hero-exit', exit);

@@ -26,6 +26,9 @@
   --inso-body-text: #2B3440;
   --inso-heading-text: #11244D;
   --inso-muted-text: #5B6573;
+  --inso-sheet-a: #F7F4EE;
+  --inso-sheet-b: #EFECE4;
+  --sheet-overlap: clamp(2rem, 4.5svh, 3.25rem);
   --inso-border-subtle: #E8E2D9;
   --inso-badge-color: #5B6573;
   --inso-accent-italic: #11244D;
@@ -70,6 +73,8 @@
   --inso-body-text: #183f48;
   --inso-heading-text: #183f48;
   --inso-muted-text: #456b63;
+  --inso-sheet-a: #fafaf6;
+  --inso-sheet-b: #ebf3f0;
   --inso-border-subtle: #b9d0c7;
   --inso-badge-color: #30665e;
   --inso-accent-italic: #26736f;
@@ -199,6 +204,42 @@ nextjs-portal,
     border-top-right-radius: 2.75rem;
   }
 }
+/* True closing stacked-card depth & recession driven by --sheet-enter / --sheet-exit */
+@media (prefers-reduced-motion: no-preference) {
+  .inso-curtain-panel {
+    --sheet-enter: 1;
+    --sheet-exit: 0;
+  }
+
+  .inso-curtain-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    background: rgba(10, 25, 48, 0.24);
+    opacity: var(--sheet-exit, 0);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .inso-curtain-inner {
+    transform-origin: center top;
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.45);
+    transform: translate3d(0, calc(var(--sheet-exit, 0) * -1.25rem), 0)
+      scale(calc(1 - var(--sheet-exit, 0) * 0.045));
+    will-change: transform, opacity;
+  }
+
+  .inso-curtain-panel[data-settled='true'] .inso-curtain-inner {
+    will-change: auto;
+  }
+
+  .inso-curtain-inner-static {
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.4);
+  }
+}
+
 .inso-scroll-wash {
   position: sticky;
   top: 0;
@@ -210,6 +251,42 @@ nextjs-portal,
   overflow: hidden;
   pointer-events: none;
 }
+/* True closing stacked-card depth & recession driven by --sheet-enter / --sheet-exit */
+@media (prefers-reduced-motion: no-preference) {
+  .inso-curtain-panel {
+    --sheet-enter: 1;
+    --sheet-exit: 0;
+  }
+
+  .inso-curtain-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    background: rgba(10, 25, 48, 0.24);
+    opacity: var(--sheet-exit, 0);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .inso-curtain-inner {
+    transform-origin: center top;
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.45);
+    transform: translate3d(0, calc(var(--sheet-exit, 0) * -1.25rem), 0)
+      scale(calc(1 - var(--sheet-exit, 0) * 0.045));
+    will-change: transform, opacity;
+  }
+
+  .inso-curtain-panel[data-settled='true'] .inso-curtain-inner {
+    will-change: auto;
+  }
+
+  .inso-curtain-inner-static {
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.4);
+  }
+}
+
 .inso-scroll-wash {
   background-color: var(--inso-scroll-wash-base, #F7F4EE);
   background-color: color-mix(in srgb, var(--from, var(--inso-scroll-wash-base, #F7F4EE)), var(--to, var(--inso-scroll-wash-base, #F7F4EE)) var(--blend, 0%));
@@ -274,7 +351,43 @@ nextjs-portal,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .inso-scroll-wash { background: #e1ece6; }
+  /* True closing stacked-card depth & recession driven by --sheet-enter / --sheet-exit */
+@media (prefers-reduced-motion: no-preference) {
+  .inso-curtain-panel {
+    --sheet-enter: 1;
+    --sheet-exit: 0;
+  }
+
+  .inso-curtain-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    background: rgba(10, 25, 48, 0.24);
+    opacity: var(--sheet-exit, 0);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .inso-curtain-inner {
+    transform-origin: center top;
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.45);
+    transform: translate3d(0, calc(var(--sheet-exit, 0) * -1.25rem), 0)
+      scale(calc(1 - var(--sheet-exit, 0) * 0.045));
+    will-change: transform, opacity;
+  }
+
+  .inso-curtain-panel[data-settled='true'] .inso-curtain-inner {
+    will-change: auto;
+  }
+
+  .inso-curtain-inner-static {
+    opacity: calc(1 - var(--sheet-exit, 0) * 0.4);
+  }
+}
+
+.inso-scroll-wash { background: #e1ece6; }
   .inso-scroll-light { transform: none; }
   .inso-nav-link::after, .inso-nav-menu, .inso-action svg, .inso-soft-link svg { transition: none; }
 }

@@ -204,45 +204,44 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
       ref={sectionRef}
       id="subbrands"
       aria-labelledby="subbrands-heading"
-      className="scroll-mt-20 pt-10 sm:pt-14 lg:pt-18 pb-12 sm:pb-16 lg:pb-20 text-slate-900 relative"
+      className="scroll-mt-20 pt-12 sm:pt-16 lg:pt-20 pb-24 sm:pb-32 text-white relative overflow-x-clip isolate"
     >
       <div id="brands" className="absolute -top-20" />
 
+      {/* Full-bleed clipped decorative glow & emblem backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-t-[2rem] sm:rounded-t-[2.75rem] overflow-hidden -z-10"
+      >
+        <div
+          className="absolute inset-0 transition-all duration-500"
+          style={{
+            background: `radial-gradient(ellipse 60% 55% at 75% 45%, ${activeBrand.glowColor}, transparent 72%), radial-gradient(ellipse 55% 50% at 15% 25%, rgba(37, 78, 150, 0.24), transparent 70%)`,
+          }}
+        />
+        <div className="select-none absolute -bottom-28 -right-24 sm:-bottom-36 sm:-right-20 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] lg:w-[660px] lg:h-[660px] opacity-[0.04] mix-blend-screen">
+          <Image
+            src="/photos/bg-element.svg"
+            alt=""
+            width={660}
+            height={660}
+            className="w-full h-full object-contain"
+            priority={false}
+          />
+        </div>
+        <div className="select-none absolute -top-28 -left-24 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] opacity-[0.025] -rotate-12 mix-blend-screen">
+          <Image
+            src="/photos/bg-element.svg"
+            alt=""
+            width={400}
+            height={400}
+            className="w-full h-full object-contain"
+            priority={false}
+          />
+        </div>
+      </div>
+
       <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Outer card uses overflow-x-clip (NOT overflow-hidden) so lg:sticky works */}
-        <div className="relative rounded-2xl bg-[#0D1B34] border border-white/10 text-white p-6 sm:p-10 lg:p-12 xl:p-14 shadow-xs">
-          {/* Clipped decorative background layer */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden -z-10"
-          >
-            <div
-              className="absolute inset-0 transition-all duration-500"
-              style={{
-                background: `radial-gradient(ellipse 60% 55% at 75% 45%, ${activeBrand.glowColor}, transparent 72%), radial-gradient(ellipse 55% 50% at 15% 25%, rgba(37, 78, 150, 0.24), transparent 70%)`,
-              }}
-            />
-            <div className="select-none absolute -bottom-28 -right-24 sm:-bottom-36 sm:-right-20 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] lg:w-[660px] lg:h-[660px] opacity-[0.04] mix-blend-screen">
-              <Image
-                src="/photos/bg-element.svg"
-                alt=""
-                width={660}
-                height={660}
-                className="w-full h-full object-contain"
-                priority={false}
-              />
-            </div>
-            <div className="select-none absolute -top-28 -left-24 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] opacity-[0.025] -rotate-12 mix-blend-screen">
-              <Image
-                src="/photos/bg-element.svg"
-                alt=""
-                width={400}
-                height={400}
-                className="w-full h-full object-contain"
-                priority={false}
-              />
-            </div>
-          </div>
 
           {/* =================================================================
               1. SPLIT EDITORIAL HEADER
@@ -426,7 +425,6 @@ export default function InsoBusinessLines({ lang }: { lang: Language }) {
               </div>
             ))}
           </div>
-        </div>
       </div>
     </section>
   );

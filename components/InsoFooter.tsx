@@ -18,7 +18,7 @@ export default function InsoFooter({
   const t = getDictionary(lang).footer;
 
   return (
-    <footer id="footer" className="inso-footer relative overflow-hidden isolate">
+    <footer id="footer" className="relative">
       {/* Subtle brand emblem watermark */}
       <div
         aria-hidden="true"

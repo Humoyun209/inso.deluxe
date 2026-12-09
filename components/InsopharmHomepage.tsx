@@ -30,6 +30,7 @@ import InsoNews from '@/components/InsoNews';
 import InsoLeadership from '@/components/InsoLeadership';
 import InsoCredentials from '@/components/InsoCredentials';
 import InsoScrollPalette from '@/components/InsoScrollPalette';
+import InsoSectionCurtain from '@/components/InsoSectionCurtain';
 import InsoFooter from '@/components/InsoFooter';
 import InsoPartnerContact, { type InsoPartnerContactHandle } from '@/components/InsoPartnerContact';
 import InsoBusinessLines from '@/components/InsoBusinessLines';
@@ -269,6 +270,48 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
     } catch {}
   }, []);
 
+  // Stack-aware anchor scrolling: jumps cleanly to the non-sticky deck sentinel of each card
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href || href.length < 2 || href === '#top') return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      const panel = targetEl.closest<HTMLElement>('[data-curtain-root]');
+      const rootId = panel?.getAttribute('data-curtain-root');
+      const sentinel = rootId
+        ? document.querySelector<HTMLElement>(`[data-stack-anchor="${rootId}"]`)
+        : null;
+      if (!sentinel) return;
+
+      e.preventDefault();
+      const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const mastheadPx = rootFont * 5;
+
+      let innerOffset = 0;
+      let node: HTMLElement | null = targetEl;
+      while (node && node !== panel) {
+        innerOffset += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+
+      const sentinelDocTop = sentinel.getBoundingClientRect().top + window.scrollY;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, sentinelDocTop + innerOffset - mastheadPx),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+      window.history.replaceState(null, '', href);
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   const togglePalette = useCallback(() => {
     setPalette((prev) => {
       const next = prev === 'indigo' ? 'emerald' : 'indigo';
@@ -279,9 +322,93 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       return next;
     });
   }, []);
+
+  // Stack-aware anchor scrolling: jumps cleanly to the non-sticky deck sentinel of each card
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href || href.length < 2 || href === '#top') return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      const panel = targetEl.closest<HTMLElement>('[data-curtain-root]');
+      const rootId = panel?.getAttribute('data-curtain-root');
+      const sentinel = rootId
+        ? document.querySelector<HTMLElement>(`[data-stack-anchor="${rootId}"]`)
+        : null;
+      if (!sentinel) return;
+
+      e.preventDefault();
+      const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const mastheadPx = rootFont * 5;
+
+      let innerOffset = 0;
+      let node: HTMLElement | null = targetEl;
+      while (node && node !== panel) {
+        innerOffset += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+
+      const sentinelDocTop = sentinel.getBoundingClientRect().top + window.scrollY;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, sentinelDocTop + innerOffset - mastheadPx),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+      window.history.replaceState(null, '', href);
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
   const closeBrands = useCallback(() => {
     setActiveBrandPopover(null);
     setMobileBrandsDrawerOpen(false);
+  }, []);
+
+  // Stack-aware anchor scrolling: jumps cleanly to the non-sticky deck sentinel of each card
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href || href.length < 2 || href === '#top') return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      const panel = targetEl.closest<HTMLElement>('[data-curtain-root]');
+      const rootId = panel?.getAttribute('data-curtain-root');
+      const sentinel = rootId
+        ? document.querySelector<HTMLElement>(`[data-stack-anchor="${rootId}"]`)
+        : null;
+      if (!sentinel) return;
+
+      e.preventDefault();
+      const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const mastheadPx = rootFont * 5;
+
+      let innerOffset = 0;
+      let node: HTMLElement | null = targetEl;
+      while (node && node !== panel) {
+        innerOffset += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+
+      const sentinelDocTop = sentinel.getBoundingClientRect().top + window.scrollY;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, sentinelDocTop + innerOffset - mastheadPx),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+      window.history.replaceState(null, '', href);
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
   useEffect(() => {
     if (!activeBrandPopover) return;
@@ -302,6 +429,48 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Stack-aware anchor scrolling: jumps cleanly to the non-sticky deck sentinel of each card
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href || href.length < 2 || href === '#top') return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      const panel = targetEl.closest<HTMLElement>('[data-curtain-root]');
+      const rootId = panel?.getAttribute('data-curtain-root');
+      const sentinel = rootId
+        ? document.querySelector<HTMLElement>(`[data-stack-anchor="${rootId}"]`)
+        : null;
+      if (!sentinel) return;
+
+      e.preventDefault();
+      const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const mastheadPx = rootFont * 5;
+
+      let innerOffset = 0;
+      let node: HTMLElement | null = targetEl;
+      while (node && node !== panel) {
+        innerOffset += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+
+      const sentinelDocTop = sentinel.getBoundingClientRect().top + window.scrollY;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: Math.max(0, sentinelDocTop + innerOffset - mastheadPx),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+      window.history.replaceState(null, '', href);
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
 
   const handleSetLang = (nextLang: Language) => {
@@ -1081,17 +1250,15 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
       </AnimatePresence>
 
       <InsoScrollPalette animatedHero={animatedHero}>
-      {/* 02. INFRASTRUCTURE & LOGISTICS (#credentials) — Placed right after Hero */}
-      <InsoCredentials lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
+      {/* 02. INFRASTRUCTURE & LOGISTICS (#credentials) — Curtain 1 */}
+      <InsoSectionCurtain zIndex={11} tone="a" anchorId="credentials" isFirst>
+        <InsoCredentials lang={lang} />
+      </InsoSectionCurtain>
 
       {/* =====================================================================
-          03. ABOUT US (#about): SWISS EDITORIAL HERITAGE + TIMELINE
+          03. ABOUT US (#about): SWISS EDITORIAL HERITAGE + TIMELINE — Curtain 2
          ===================================================================== */}
+      <InsoSectionCurtain zIndex={12} tone="b" anchorId="about">
       <section
         id="about"
         className="scroll-mt-20 py-10 sm:py-12 lg:py-[clamp(1.75rem,3.5svh,3rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-slate-900"
@@ -1190,61 +1357,49 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
           </div>
         </div>
       </section>
+      </InsoSectionCurtain>
 
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
-
-      {/* 04. SUBBRANDS & BUSINESS LINES (#subbrands, #brands) */}
-      <InsoBusinessLines lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
+      {/* 04. SUBBRANDS & BUSINESS LINES (#subbrands, #brands) — Full-bleed Dark Curtain */}
+      <InsoSectionCurtain zIndex={14} tone="dark" anchorId="subbrands" allowTransform={false}>
+        <InsoBusinessLines lang={lang} />
+      </InsoSectionCurtain>
 
       {/* 05. LEADERSHIP (#leadership) */}
-      <InsoLeadership lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
+      <InsoSectionCurtain zIndex={15} tone="a" anchorId="leadership">
+        <InsoLeadership lang={lang} />
+      </InsoSectionCurtain>
 
       {/* 06. NEWS & PRESS CENTER (#news) — Business momentum after leadership */}
-      <InsoNews lang={lang} />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
+      <InsoSectionCurtain zIndex={16} tone="b" anchorId="news">
+        <InsoNews lang={lang} />
+      </InsoSectionCurtain>
 
       {/* 07. CAREERS & ALL 6 VALUES (#career, #values) */}
-      <InsoCareers
-        lang={lang}
-        onApply={(trackTitle) => {
-          contactRef.current?.applyPreset(
-            'career',
-            trackTitle ? `${dict.career.tracksTitle}: ${trackTitle}` : undefined
-          );
-        }}
-      />
-
-      {/* Elegant Hairline Transition Rule */}
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px w-full border-t border-[var(--inso-border-subtle)]" />
-      </div>
+      <InsoSectionCurtain zIndex={17} tone="a" anchorId="career">
+        <InsoCareers
+          lang={lang}
+          onApply={(trackTitle) => {
+            contactRef.current?.applyPreset(
+              'career',
+              trackTitle ? `${dict.career.tracksTitle}: ${trackTitle}` : undefined
+            );
+          }}
+        />
+      </InsoSectionCurtain>
 
       {/* 08. PARTNER FAQ & 09. CONTACT FORM (#faq, #contacts) */}
-      <InsoPartnerContact ref={contactRef} lang={lang} directMail={directMail} />
+      <InsoSectionCurtain zIndex={18} tone="b" anchorId="faq">
+        <InsoPartnerContact ref={contactRef} lang={lang} directMail={directMail} />
+      </InsoSectionCurtain>
 
       {/* FOOTER */}
-      <InsoFooter
-        lang={lang}
-        onDocuments={() => setLicensesModalOpen(true)}
-        onContactClick={togglePalette}
-      />
+      <InsoSectionCurtain zIndex={19} tone="footer" anchorId="footer" isLast>
+        <InsoFooter
+          lang={lang}
+          onDocuments={() => setLicensesModalOpen(true)}
+          onContactClick={togglePalette}
+        />
+      </InsoSectionCurtain>
       </InsoScrollPalette>
     </div>
   );

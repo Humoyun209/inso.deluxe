@@ -39,7 +39,7 @@ export const INSO_NEWS: NewsItem[] = [
       en: '3 min',
       zh: '3分钟',
     },
-    image: '/assets/pharma/sklad-3.webp',
+    image: '/assets/pharma/sklad2.webp',
     imageAlt: {
       ru: 'Вторая очередь центрального GDP-комплекса INSO Group',
       uz: 'INSO Group markaziy GDP majmuasining ikkinchi navbati',
@@ -101,7 +101,7 @@ export const INSO_NEWS: NewsItem[] = [
       en: '2 min',
       zh: '2分钟',
     },
-    image: '/assets/photos/partner-negotiation-1.jpg',
+    image: '/assets/pharma/sklad-1.png',
     imageAlt: {
       ru: 'Переговоры руководства INSO Group по международным контрактам',
       uz: 'INSO Group rahbariyatining xalqaro shartnomalar boʻyicha muzokaralari',
@@ -256,13 +256,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
             {t.subtitle}
           </p>
         </div>
-
-        {/* =================================================================
-            2. 3-COLUMN EDITORIAL NEWS GRID
-            - 100% clean photography without HUD overlays or dark badges
-            - Strict hierarchy and calm typographic styling
-            - Calm, clear "Read more" interaction
-           ================================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {INSO_NEWS.map((item) => (
             <article
@@ -271,7 +264,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
               onClick={() => setActiveArticle(item)}
             >
               <div>
-                {/* Clean, Unobstructed Photograph */}
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 border border-[var(--inso-border-subtle)] mb-4 sm:mb-5">
                   <Image
                     src={item.image}
@@ -282,7 +274,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
                   />
                 </div>
 
-                {/* Meta: Category & Date */}
                 <div className="flex items-center justify-between text-xs gap-3">
                   <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[0.6875rem] truncate">
                     {item.category[lang]}
@@ -292,18 +283,15 @@ export default function InsoNews({ lang }: { lang: Language }) {
                   </div>
                 </div>
 
-                {/* Article Title */}
                 <h3 className="text-lg sm:text-[1.1875rem] font-bold text-slate-900 tracking-tight leading-snug group-hover:text-[var(--inso-primary)] transition-colors mt-2.5 line-clamp-2">
                   {item.title[lang]}
                 </h3>
 
-                {/* Article Summary */}
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed font-normal line-clamp-3">
                   {item.summary[lang]}
                 </p>
               </div>
 
-              {/* Action Link */}
               <div className="pt-4">
                 <button
                   type="button"
@@ -317,10 +305,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
           ))}
         </div>
       </div>
-
-      {/* =====================================================================
-          3. ACCESSIBLE ARTICLE DETAIL MODAL
-         ===================================================================== */}
       {activeArticle && (
         <div
           role="dialog"
@@ -333,7 +317,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
             className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl border border-[var(--inso-border-subtle)] shadow-2xl overflow-y-auto p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={() => setActiveArticle(null)}
@@ -343,7 +326,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
               <X className="w-5 h-5" />
             </button>
 
-            {/* Modal Category & Date */}
             <div className="flex items-center gap-3 text-xs mb-3">
               <span className="font-semibold text-[var(--inso-badge-color)] uppercase tracking-wider text-[0.6875rem]">
                 {activeArticle.category[lang]}
@@ -357,7 +339,6 @@ export default function InsoNews({ lang }: { lang: Language }) {
               </span>
             </div>
 
-            {/* Modal Title */}
             <h3
               id="article-modal-title"
               className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug mb-5"
