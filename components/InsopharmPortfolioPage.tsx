@@ -40,6 +40,8 @@ import {
   MedicalAmbientBackground,
 } from '@/components/InsoBrandGraphics';
 
+const REAL_PRODUCTS = PRODUCTS.filter((p) => p.subbrandId === 'lps');
+
 // Minimalist, branded language badge aligned with pharma corporate aesthetic (no flags)
 function LanguageBadge({ code, active = false }: { code: Language; active?: boolean }) {
   return (
@@ -332,7 +334,7 @@ export default function InsopharmPortfolioPage({
   }, [mobileShowAllCategories, categories, selectedCategory]);
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((item) => {
+    return REAL_PRODUCTS.filter((item) => {
       const matchesSubbrand =
         selectedSubbrand === 'all' || item.subbrandId === selectedSubbrand;
       const matchesCategory =
@@ -669,7 +671,7 @@ export default function InsopharmPortfolioPage({
                           <SlidersHorizontal className="w-4 h-4 text-[#0D9488]" />
                           <span>{t.navCatalog}</span>
                           <span className="font-[family-name:var(--font-mono)] text-xs font-semibold text-slate-400">
-                            ({PRODUCTS.length})
+                            ({REAL_PRODUCTS.length})
                           </span>
                         </div>
                         <ChevronDown
@@ -837,7 +839,7 @@ export default function InsopharmPortfolioPage({
                     </button>
                   )}
                   <span className="font-[family-name:var(--font-mono)] text-[0.6875rem] font-bold px-2 py-1 rounded-lg bg-[#0B3B60]/10 text-[#0B3B60]">
-                    {filteredProducts.length}/{PRODUCTS.length}
+                    {filteredProducts.length}/{REAL_PRODUCTS.length}
                   </span>
                 </div>
               </div>
@@ -1092,7 +1094,15 @@ export default function InsopharmPortfolioPage({
                           : 'bg-slate-100 text-slate-600'
                       }`}
                     >
-                      {sb.skuCountLabel[lang] || sb.skuCountLabel.ru}
+                      {sb.id === 'lps'
+                        ? sb.skuCountLabel[lang] || sb.skuCountLabel.ru
+                        : lang === 'uz'
+                        ? 'Tez kunda'
+                        : lang === 'en'
+                        ? 'Soon'
+                        : lang === 'zh'
+                        ? '即将上线'
+                        : 'Скоро'}
                     </span>
                   </button>
                 );
@@ -1107,8 +1117,8 @@ export default function InsopharmPortfolioPage({
                 const isSelected = selectedCategory === cat.id;
                 const count =
                   cat.id === 'all'
-                    ? PRODUCTS.length
-                    : PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+                    ? REAL_PRODUCTS.length
+                    : REAL_PRODUCTS.filter((p) => p.categoryId === cat.id).length;
 
                 return (
                   <button
@@ -1172,8 +1182,8 @@ export default function InsopharmPortfolioPage({
               const isSelected = selectedCategory === cat.id;
               const count =
                 cat.id === 'all'
-                  ? PRODUCTS.length
-                  : PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+                  ? REAL_PRODUCTS.length
+                  : REAL_PRODUCTS.filter((p) => p.categoryId === cat.id).length;
 
               return (
                 <motion.button
@@ -1354,7 +1364,15 @@ export default function InsopharmPortfolioPage({
               className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center"
             >
               <p className="text-base font-semibold text-slate-800">
-                {lang === 'ru'
+                {selectedSubbrand !== 'all' && selectedSubbrand !== 'lps'
+                  ? lang === 'ru'
+                    ? 'Скоро в каталоге'
+                    : lang === 'uz'
+                    ? 'Tez kunda katalogda'
+                    : lang === 'zh'
+                    ? '产品目录即将上线'
+                    : 'Coming Soon in Catalog'
+                  : lang === 'ru'
                   ? 'По вашему запросу препараты не найдены'
                   : lang === 'uz'
                   ? 'Soʻrovingiz boʻyicha preparatlar topilmadi'

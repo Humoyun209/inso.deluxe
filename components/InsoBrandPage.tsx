@@ -114,7 +114,7 @@ const BRAND_PROFILES: Record<InternalBrandSlug, BrandEditorialProfile> = {
     partnerEmail: 'sales@inso.uz',
   },
   lps: {
-    heroImage: '/assets/pharma/brands/photo_2_2026-12-04_14-43-42.jpg',
+    heroImage: '/photos/lps/kontrisel.webp',
     overviewTitle: {
       ru: 'Инфузионные решения и препараты критических состояний',
       uz: 'Infuzion eritmalar va kritik holatlar terapiyasi',
@@ -439,431 +439,447 @@ export default function InsoBrandPage({
       <InsoHeader lang={lang} onSelectLang={handleSetLang} isSubpage />
 
       <main className="flex-1">
-        {/* =================================================================
-            2. DARK EDITORIAL BRAND HERO BANNER
-           ================================================================= */}
-        <section className="pt-6 sm:pt-8 lg:pt-10 pb-10 sm:pb-12">
-          <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Mobile Back + Brand Switcher */}
-            <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar">
-              <Link
-                href={`/?lang=${lang}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#132342] shrink-0"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{ui.backHome}</span>
-              </Link>
-              {(['inom', 'hb', 'lps', 'service'] as const).map((slug) => {
-                const b = BRANDS_SHOWCASE.find((item) => item.id === slug);
-                const active = slug === brandId;
-                return (
-                  <Link
-                    key={slug}
-                    href={`/brands/${slug}?lang=${lang}`}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border ${
-                      active
-                        ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
-                        : 'bg-white text-slate-700 border-slate-200'
-                    }`}
-                  >
-                    {b?.name ?? slug.toUpperCase()}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="relative rounded-2xl overflow-hidden bg-[#0D1B34] border border-white/10 shadow-[0_24px_60px_-24px_rgba(13,27,52,0.45)] isolate grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[360px] sm:min-h-[410px]">
-              {/* Right Background Visual */}
-              <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[48%] min-h-[220px] lg:min-h-full order-2 lg:order-none">
-                <Image
-                  src={profile.heroImage}
-                  alt={showcase.name}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover object-center brightness-[0.86]"
-                />
+        {!hasRealCatalog && !isService ? (
+          /* ---- MEDICINE BRANDS WITHOUT CATALOG: CLEAN "COMING SOON" VIEW ---- */
+          <section className="py-12 sm:py-16 lg:py-20">
+            <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="relative rounded-2xl overflow-hidden bg-[#0D1B34] border border-white/10 shadow-[0_24px_60px_-24px_rgba(13,27,52,0.45)] isolate px-7 py-14 sm:px-12 sm:py-20 text-center">
                 <div
                   aria-hidden="true"
-                  className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0D1B34] via-[#0D1B34]/65 via-30% to-transparent"
-                />
-                <div
-                  aria-hidden="true"
-                  className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#0D1B34]/75 via-transparent to-transparent"
-                />
-              </div>
-
-              {/* Left Text Panel */}
-              <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-7 overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -bottom-24 -left-16 w-[380px] h-[380px] opacity-[0.05] mix-blend-screen -z-10"
+                  className="pointer-events-none select-none absolute -bottom-28 -left-16 w-[420px] h-[420px] opacity-[0.05] mix-blend-screen -z-10"
                 >
                   <Image
                     src="/photos/bg-element.svg"
                     alt=""
-                    width={380}
-                    height={380}
+                    width={420}
+                    height={420}
                     className="w-full h-full object-contain"
                   />
                 </div>
 
-                <div className="space-y-4">
-                  <div
-                    className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
-                    style={{ color: showcase.accentColor }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-px w-6"
-                      style={{ backgroundColor: showcase.accentColor }}
-                    />
-                    <span>
-                      {showcase.index} · {showcase.tag[lang]}
-                    </span>
-                  </div>
+                <div className="max-w-xl mx-auto space-y-5">
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold uppercase tracking-[0.14em] text-[#F3EFE6]">
+                    <PackageCheck className="w-3.5 h-3.5 text-teal-300" />
+                    <span>{ui.catalogSoonTitle}</span>
+                  </span>
 
                   <h1 className="font-serif italic font-normal text-3xl sm:text-4xl lg:text-[3rem] leading-[1.08] tracking-tight text-[#F8F6F0]">
                     {showcase.name}
                   </h1>
 
-                  <p className="text-sm sm:text-base text-white/80 font-light leading-relaxed max-w-xl">
-                    {showcase.description[lang]}
+                  <p className="text-sm sm:text-base text-white/75 font-light leading-relaxed">
+                    {ui.catalogSoonDesc}
                   </p>
-                </div>
 
-                {/* Highlight Metrics + CTAs */}
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/12">
-                    {profile.highlights.map((h, i) => (
-                      <div key={i}>
-                        <div className="text-[0.6875rem] uppercase tracking-[0.14em] text-white/50">
-                          {h.label[lang]}
-                        </div>
-                        <div className="mt-1 text-xs sm:text-sm font-semibold text-white">
-                          {h.value[lang]}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3.5">
-                    <a
-                      href="#brand-catalog"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#F3EFE6] hover:bg-white text-[#0D1B34] px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-xs"
-                    >
-                      <span>{ui.toCatalog}</span>
-                      <ArrowDown className="w-4 h-4" />
-                    </a>
-
+                  <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                     <a
                       href={`mailto:${profile.partnerEmail}?subject=${encodeURIComponent(
                         `INSO Group · ${showcase.name}`
                       )}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#F3EFE6] hover:bg-white text-[#0D1B34] px-6 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-xs"
                     >
                       <span>{ui.discussBrand}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* =================================================================
-            3. BRIEF ABOUT BRAND & KEY DIRECTIONS
-           ================================================================= */}
-        <section className="py-10 sm:py-12 lg:py-14 border-t border-[#132342]/10 bg-[var(--inso-sheet-b,#EFECE4)]">
-          <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-6 space-y-4">
-              <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
-                <span>{ui.aboutSectionBadge}</span>
-              </div>
-              <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.125rem] leading-[1.12] tracking-tight text-[#132342]">
-                {profile.overviewTitle[lang]}
-              </h2>
-              <p className="text-sm sm:text-[0.9375rem] text-slate-700 leading-relaxed max-w-xl">
-                {profile.overviewBody[lang]}
-              </p>
-
-              <div className="pt-2 text-xs sm:text-sm text-slate-600">
-                <span className="font-semibold text-[#132342]">
-                  {subbrand.therapeuticAreas[lang] || subbrand.therapeuticAreas.ru}
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#132342]/65">
-                {ui.directionsLabel}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {showcase.tiles.map((tile, idx) => (
-                  <div
-                    key={`${tile.icon}-${idx}`}
-                    className="rounded-2xl bg-white/85 border border-[#132342]/10 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#0D1B34] text-white flex items-center justify-center shrink-0">
-                      <BrandTileIcon icon={tile.icon} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400">
-                        0{idx + 1}
-                      </div>
-                      <h3 className="mt-0.5 text-sm sm:text-[0.9375rem] font-bold text-[#132342] leading-snug">
-                        {tile.label[lang]}
-                      </h3>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =================================================================
-            4. BRAND CATALOG OR SERVICES CATALOG (#brand-catalog)
-           ================================================================= */}
-        <section id="brand-catalog" className="scroll-mt-24 py-12 sm:py-16">
-          <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-              <div className="space-y-2">
-                <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
-                  <span>{isService ? ui.serviceSectionBadge : ui.catalogSectionBadge}</span>
-                </div>
-                <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.12] tracking-tight text-[#132342]">
-                  {isService ? ui.serviceSectionTitle : `${ui.catalogSectionTitle} · ${showcase.name}`}
-                </h2>
-              </div>
-
-              {/* Filter & Search Bar for Real Medicine Catalog (LPS only) */}
-              {hasRealCatalog && (
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <div className="relative">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={ui.searchPlaceholder}
-                      className="w-full sm:w-64 pl-9 pr-3.5 py-2 rounded-full bg-white border border-[#132342]/15 text-xs sm:text-sm text-[#132342] placeholder:text-slate-400 focus:outline-none focus:border-[#0D1B34]"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {isService ? (
-              /* ---- INSO SERVICE: 6 TURNKEY SOLUTIONS GRID ---- */
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {SERVICES.map((srv) => {
-                  const title = srv.title[lang === 'zh' ? 'en' : lang];
-                  const desc = srv.description[lang === 'zh' ? 'en' : lang];
-                  const deliverables = srv.deliverables[lang === 'zh' ? 'en' : lang];
-                  const metric = srv.metric[lang === 'zh' ? 'en' : lang];
-
-                  return (
-                    <div
-                      key={srv.id}
-                      className="rounded-2xl bg-white border border-[#132342]/12 p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_-16px_rgba(17,36,77,0.16)]"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-bold tabular-nums px-2.5 py-1 rounded-full bg-[#0D1B34]/8 text-[#0D1B34]">
-                            {srv.number}
-                          </span>
-                          <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500">
-                            {metric}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-[#132342] leading-snug">
-                          {title}
-                        </h3>
-                        <p className="text-xs sm:text-[0.875rem] text-slate-600 leading-relaxed">
-                          {desc}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t border-slate-100 space-y-2">
-                        {deliverables.map((item) => (
-                          <div
-                            key={item}
-                            className="flex items-start gap-2 text-xs text-slate-700"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : !hasRealCatalog ? (
-              /* ---- INOM / HB: CATALOG COMING SOON NOTICE ---- */
-              <div className="rounded-2xl bg-white border border-[#132342]/12 px-6 py-12 sm:px-10 sm:py-16 text-center shadow-[0_8px_24px_-16px_rgba(17,36,77,0.12)]">
-                <div className="max-w-lg mx-auto space-y-4">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B34]/6 text-[#0D1B34] text-xs font-semibold uppercase tracking-[0.12em]">
-                    <PackageCheck className="w-3.5 h-3.5 text-teal-600" />
-                    <span>{showcase.name}</span>
-                  </span>
-
-                  <h3 className="font-serif italic font-normal text-2xl sm:text-3xl text-[#132342]">
-                    {ui.catalogSoonTitle}
-                  </h3>
-
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {ui.catalogSoonDesc}
-                  </p>
-
-                  <div className="pt-2">
                     <Link
-                      href={`/?lang=${lang}#contacts`}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0D1B34] hover:bg-[#1a335e] text-white px-6 py-2.5 text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+                      href={`/?lang=${lang}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
                     >
-                      <span>{ui.discussBrand}</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4" />
+                      <span>{ui.backHome}</span>
                     </Link>
                   </div>
                 </div>
               </div>
-            ) : (
-              /* ---- LPS REAL CATALOG: FILTER PILLS & PRODUCT CARDS ---- */
-              <div className="space-y-6">
-                {/* Filter Pills */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveFilter('all')}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                      activeFilter === 'all'
-                        ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
-                        : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
-                    }`}
+            </div>
+          </section>
+        ) : (
+          <>
+            {/* =================================================================
+                2. DARK EDITORIAL BRAND HERO BANNER (LPS & INSO Service)
+               ================================================================= */}
+            <section className="pt-6 sm:pt-8 lg:pt-10 pb-10 sm:pb-12">
+              <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Mobile Back + Brand Switcher */}
+                <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar">
+                  <Link
+                    href={`/?lang=${lang}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-[#132342] shrink-0"
                   >
-                    {ui.filterAll} ({brandProducts.length})
-                  </button>
-
-                  {showcase.tiles.map((tile) => {
-                    if (!tile.id) return null;
-                    const active = activeFilter === tile.id;
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>{ui.backHome}</span>
+                  </Link>
+                  {(['inom', 'hb', 'lps', 'service'] as const).map((slug) => {
+                    const b = BRANDS_SHOWCASE.find((item) => item.id === slug);
+                    const active = slug === brandId;
                     return (
-                      <button
-                        key={tile.id}
-                        type="button"
-                        onClick={() => setActiveFilter(tile.id as string)}
-                        className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      <Link
+                        key={slug}
+                        href={`/brands/${slug}?lang=${lang}`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border ${
                           active
                             ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
-                            : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
+                            : 'bg-white text-slate-700 border-slate-200'
                         }`}
                       >
-                        {tile.label[lang]}
-                      </button>
+                        {b?.name ?? slug.toUpperCase()}
+                      </Link>
                     );
                   })}
                 </div>
 
-                {filteredProducts.length === 0 ? (
-                  <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
-                    {ui.emptyResult}
+                <div className="relative rounded-2xl overflow-hidden bg-[#0D1B34] border border-white/10 shadow-[0_24px_60px_-24px_rgba(13,27,52,0.45)] isolate grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[360px] sm:min-h-[410px]">
+                  {/* Right Background Visual */}
+                  <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[48%] min-h-[220px] lg:min-h-full order-2 lg:order-none">
+                    <Image
+                      src={profile.heroImage}
+                      alt={showcase.name}
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 48vw, 100vw"
+                      className="object-cover object-center brightness-[0.88]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0D1B34] via-[#0D1B34]/65 via-30% to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#0D1B34]/75 via-transparent to-transparent"
+                    />
                   </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {filteredProducts.map((product) => {
-                      const title = product.name[lang] || product.name.ru;
-                      const inn = product.inn[lang] || product.inn.ru;
-                      const category = product.categoryLabel[lang] || product.categoryLabel.ru;
-                      const form = product.dosageForm[lang] || product.dosageForm.ru;
-                      const country = product.country[lang] || product.country.ru;
-                      const badgeTone = PACKAGE_ACCENTS[product.packageColor];
 
-                      return (
-                        <article
-                          key={product.id}
-                          className="rounded-2xl bg-white border border-[#132342]/12 overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-16px_rgba(17,36,77,0.16)] hover:shadow-[0_16px_36px_-18px_rgba(17,36,77,0.24)] transition-shadow"
-                        >
-                          {/* Optional Real Product Image (e.g. LPS real drug packs) */}
-                          {product.image ? (
-                            <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
-                              <Image
-                                src={product.image}
-                                alt={title}
-                                fill
-                                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                                className="object-cover object-center"
-                              />
-                              <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                                <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold bg-[#0D1B34]/85 text-white backdrop-blur-xs">
-                                  {category}
-                                </span>
-                                {product.comingSoon && (
-                                  <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold bg-amber-400 text-[#0D1B34]">
-                                    {ui.comingSoonBadge}
-                                  </span>
-                                )}
-                              </div>
+                  {/* Left Text Panel */}
+                  <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-7 overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none absolute -bottom-24 -left-16 w-[380px] h-[380px] opacity-[0.05] mix-blend-screen -z-10"
+                    >
+                      <Image
+                        src="/photos/bg-element.svg"
+                        alt=""
+                        width={380}
+                        height={380}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+
+                    <div className="space-y-4">
+                      <h1 className="font-serif italic font-normal text-3xl sm:text-4xl lg:text-[3rem] leading-[1.08] tracking-tight text-[#F8F6F0]">
+                        {showcase.name}
+                      </h1>
+
+                      <p className="text-sm sm:text-base text-white/80 font-light leading-relaxed max-w-xl">
+                        {showcase.description[lang]}
+                      </p>
+                    </div>
+
+                    {/* Highlight Metrics + CTAs */}
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/12">
+                        {profile.highlights.map((h, i) => (
+                          <div key={i}>
+                            <div className="text-[0.6875rem] uppercase tracking-[0.14em] text-white/50">
+                              {h.label[lang]}
                             </div>
-                          ) : (
-                            <div
-                              className={`px-5 py-3.5 bg-gradient-to-r ${badgeTone} border-b flex items-center justify-between gap-2`}
-                            >
-                              <span className="text-[0.6875rem] font-bold uppercase tracking-wider">
-                                {category}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-full bg-white/80 text-[0.625rem] font-bold">
-                                {product.dispenseType} · {product.standard}
-                              </span>
-                            </div>
-                          )}
-
-                          <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                            <div className="space-y-2">
-                              <div className="flex items-start justify-between gap-2">
-                                <h3 className="text-lg font-bold text-[#132342] leading-snug">
-                                  {title}
-                                </h3>
-                                <span className="text-[0.6875rem] font-semibold text-slate-500 shrink-0 pt-1">
-                                  {product.dosageStrength}
-                                </span>
-                              </div>
-                              <p className="text-xs font-medium text-[#0B3B60]">
-                                {inn}
-                              </p>
-                              <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
-                                {form} · {product.packSize}
-                              </p>
-                            </div>
-
-                            <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
-                              <div className="text-xs text-slate-500 flex items-center gap-1.5 min-w-0">
-                                <PackageCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                                <span className="truncate">
-                                  {product.comingSoon ? ui.comingSoonBadge : country}
-                                </span>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProduct(product)}
-                                className="inline-flex items-center gap-1.5 rounded-full bg-[#0D1B34]/8 hover:bg-[#0D1B34] text-[#0D1B34] hover:text-white px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
-                              >
-                                <span>{ui.detailsBtn}</span>
-                                <ArrowUpRight className="w-3.5 h-3.5" />
-                              </button>
+                            <div className="mt-1 text-xs sm:text-sm font-semibold text-white">
+                              {h.value[lang]}
                             </div>
                           </div>
-                        </article>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3.5">
+                        <a
+                          href="#brand-catalog"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#F3EFE6] hover:bg-white text-[#0D1B34] px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all shadow-xs"
+                        >
+                          <span>{ui.toCatalog}</span>
+                          <ArrowDown className="w-4 h-4" />
+                        </a>
+
+                        <a
+                          href={`mailto:${profile.partnerEmail}?subject=${encodeURIComponent(
+                            `INSO Group · ${showcase.name}`
+                          )}`}
+                          className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+                        >
+                          <span>{ui.discussBrand}</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =================================================================
+                3. BRIEF ABOUT BRAND & KEY DIRECTIONS
+               ================================================================= */}
+            <section className="py-10 sm:py-12 lg:py-14 border-t border-[#132342]/10 bg-[var(--inso-sheet-b,#EFECE4)]">
+              <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div className="lg:col-span-6 space-y-4">
+                  <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
+                    <span>{ui.aboutSectionBadge}</span>
+                  </div>
+                  <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.125rem] leading-[1.12] tracking-tight text-[#132342]">
+                    {profile.overviewTitle[lang]}
+                  </h2>
+                  <p className="text-sm sm:text-[0.9375rem] text-slate-700 leading-relaxed max-w-xl">
+                    {profile.overviewBody[lang]}
+                  </p>
+
+                  <div className="pt-2 text-xs sm:text-sm text-slate-600">
+                    <span className="font-semibold text-[#132342]">
+                      {subbrand.therapeuticAreas[lang] || subbrand.therapeuticAreas.ru}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#132342]/65">
+                    {ui.directionsLabel}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {showcase.tiles.map((tile, idx) => (
+                      <div
+                        key={`${tile.icon}-${idx}`}
+                        className="rounded-2xl bg-white/85 border border-[#132342]/10 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-[#0D1B34] text-white flex items-center justify-center shrink-0">
+                          <BrandTileIcon icon={tile.icon} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400">
+                            0{idx + 1}
+                          </div>
+                          <h3 className="mt-0.5 text-sm sm:text-[0.9375rem] font-bold text-[#132342] leading-snug">
+                            {tile.label[lang]}
+                          </h3>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* =================================================================
+                4. BRAND CATALOG OR SERVICES CATALOG (#brand-catalog)
+               ================================================================= */}
+            <section id="brand-catalog" className="scroll-mt-24 py-12 sm:py-16">
+              <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                  <div className="space-y-2">
+                    <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
+                      <span>{isService ? ui.serviceSectionBadge : ui.catalogSectionBadge}</span>
+                    </div>
+                    <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.12] tracking-tight text-[#132342]">
+                      {isService ? ui.serviceSectionTitle : `${ui.catalogSectionTitle} · ${showcase.name}`}
+                    </h2>
+                  </div>
+
+                  {/* Filter & Search Bar for Real Medicine Catalog (LPS only) */}
+                  {hasRealCatalog && (
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                      <div className="relative">
+                        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          type="search"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder={ui.searchPlaceholder}
+                          className="w-full sm:w-64 pl-9 pr-3.5 py-2 rounded-full bg-white border border-[#132342]/15 text-xs sm:text-sm text-[#132342] placeholder:text-slate-400 focus:outline-none focus:border-[#0D1B34]"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {isService ? (
+                  /* ---- INSO SERVICE: 6 TURNKEY SOLUTIONS GRID ---- */
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {SERVICES.map((srv) => {
+                      const title = srv.title[lang === 'zh' ? 'en' : lang];
+                      const desc = srv.description[lang === 'zh' ? 'en' : lang];
+                      const deliverables = srv.deliverables[lang === 'zh' ? 'en' : lang];
+                      const metric = srv.metric[lang === 'zh' ? 'en' : lang];
+
+                      return (
+                        <div
+                          key={srv.id}
+                          className="rounded-2xl bg-white border border-[#132342]/12 p-6 flex flex-col justify-between gap-5 shadow-[0_8px_24px_-16px_rgba(17,36,77,0.16)]"
+                        >
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-xs font-bold tabular-nums px-2.5 py-1 rounded-full bg-[#0D1B34]/8 text-[#0D1B34]">
+                                {srv.number}
+                              </span>
+                              <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500">
+                                {metric}
+                              </span>
+                            </div>
+                            <h3 className="text-lg font-bold text-[#132342] leading-snug">
+                              {title}
+                            </h3>
+                            <p className="text-xs sm:text-[0.875rem] text-slate-600 leading-relaxed">
+                              {desc}
+                            </p>
+                          </div>
+
+                          <div className="pt-4 border-t border-slate-100 space-y-2">
+                            {deliverables.map((item) => (
+                              <div
+                                key={item}
+                                className="flex items-start gap-2 text-xs text-slate-700"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       );
                     })}
                   </div>
+                ) : (
+                  /* ---- LPS REAL CATALOG: FILTER PILLS & PRODUCT CARDS ---- */
+                  <div className="space-y-6">
+                    {/* Filter Pills */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveFilter('all')}
+                        className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          activeFilter === 'all'
+                            ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
+                            : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
+                        }`}
+                      >
+                        {ui.filterAll} ({brandProducts.length})
+                      </button>
+
+                      {showcase.tiles.map((tile) => {
+                        if (!tile.id) return null;
+                        const active = activeFilter === tile.id;
+                        return (
+                          <button
+                            key={tile.id}
+                            type="button"
+                            onClick={() => setActiveFilter(tile.id as string)}
+                            className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
+                                : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
+                            }`}
+                          >
+                            {tile.label[lang]}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {filteredProducts.length === 0 ? (
+                      <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
+                        {ui.emptyResult}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {filteredProducts.map((product) => {
+                          const title = product.name[lang] || product.name.ru;
+                          const inn = product.inn[lang] || product.inn.ru;
+                          const category = product.categoryLabel[lang] || product.categoryLabel.ru;
+                          const form = product.dosageForm[lang] || product.dosageForm.ru;
+                          const country = product.country[lang] || product.country.ru;
+                          const badgeTone = PACKAGE_ACCENTS[product.packageColor];
+
+                          return (
+                            <article
+                              key={product.id}
+                              className="rounded-2xl bg-white border border-[#132342]/12 overflow-hidden flex flex-col justify-between shadow-[0_8px_24px_-16px_rgba(17,36,77,0.16)] hover:shadow-[0_16px_36px_-18px_rgba(17,36,77,0.24)] transition-shadow"
+                            >
+                              {product.image ? (
+                                <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+                                  <Image
+                                    src={product.image}
+                                    alt={title}
+                                    fill
+                                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                                    className="object-cover object-center"
+                                  />
+                                  <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                                    <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold bg-[#0D1B34]/85 text-white backdrop-blur-xs">
+                                      {category}
+                                    </span>
+                                    {product.comingSoon && (
+                                      <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold bg-amber-400 text-[#0D1B34]">
+                                        {ui.comingSoonBadge}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              ) : (
+                                <div
+                                  className={`px-5 py-3.5 bg-gradient-to-r ${badgeTone} border-b flex items-center justify-between gap-2`}
+                                >
+                                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider">
+                                    {category}
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-full bg-white/80 text-[0.625rem] font-bold">
+                                    {product.dispenseType} · {product.standard}
+                                  </span>
+                                </div>
+                              )}
+
+                              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                                <div className="space-y-2">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <h3 className="text-lg font-bold text-[#132342] leading-snug">
+                                      {title}
+                                    </h3>
+                                    <span className="text-[0.6875rem] font-semibold text-slate-500 shrink-0 pt-1">
+                                      {product.dosageStrength}
+                                    </span>
+                                  </div>
+                                  <p className="text-xs font-medium text-[#0B3B60]">
+                                    {inn}
+                                  </p>
+                                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                                    {form} · {product.packSize}
+                                  </p>
+                                </div>
+
+                                <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                                  <div className="text-xs text-slate-500 flex items-center gap-1.5 min-w-0">
+                                    <PackageCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                                    <span className="truncate">
+                                      {product.comingSoon ? ui.comingSoonBadge : country}
+                                    </span>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedProduct(product)}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0D1B34]/8 hover:bg-[#0D1B34] text-[#0D1B34] hover:text-white px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                                  >
+                                    <span>{ui.detailsBtn}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        </section>
+            </section>
+          </>
+        )}
       </main>
 
       {/* =================================================================
