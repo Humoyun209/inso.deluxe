@@ -57,11 +57,11 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
             {/* Primary Left Photo: Medical Promotion Team Meeting */}
             <div className="relative aspect-[4/3] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden bg-[#E7E5DF] border border-[#132342]/12 shadow-xs">
               <Image
-                src="/assets/photos/promo-team-meeting.jpg"
+                src="/assets/photos/promo-team-ecosystem.jpg"
                 alt={t.promoPhotoBadge}
                 fill
                 sizes="(min-width: 1024px) 32vw, 100vw"
-                className="object-cover object-[50%_22%] saturate-[0.95] contrast-[1.03]"
+                className="object-cover object-[52%_32%] saturate-[0.95] contrast-[1.03]"
               />
               <div
                 aria-hidden="true"

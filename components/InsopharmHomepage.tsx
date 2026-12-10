@@ -165,7 +165,7 @@ interface MilestoneItem {
 
 const INSO_MILESTONES: MilestoneItem[] = [
   {
-    year: '2017',
+    year: '2013',
     title: {
       ru: 'Старт в Ташкенте',
       uz: 'Toshkentda start',
@@ -940,8 +940,8 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <InsoNews lang={lang} />
       </InsoSectionCurtain>
 
-      {/* 07. PARTNER FAQ & 08. CONTACT FORM (#faq, #contacts) */}
-      <InsoSectionCurtain zIndex={16} tone="b" anchorId="faq">
+      {/* 07. PARTNER CONTACT FORM (#contacts) */}
+      <InsoSectionCurtain zIndex={16} tone="b" anchorId="contacts">
         <InsoPartnerContact lang={lang} directMail={directMail} />
       </InsoSectionCurtain>
 

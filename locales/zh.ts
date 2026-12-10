@@ -28,7 +28,7 @@ export const zh: Dictionary = {
     },
   },
   hero: {
-    sinceBadge: 'INSO Group · 始于2017年',
+    sinceBadge: 'INSO Group · 始于2013年',
     heroHeadline: '以优质创新的医药产品',
     heroHeadlineAccent: '守护我国人民的健康',
     heroDescription:
@@ -44,7 +44,7 @@ export const zh: Dictionary = {
   about: {
     badge: '03 · INSO 发展历程',
     title: '从首份直签合同到国家级医药控股集团',
-    lead: '2017年，我们以与国际制药厂商直接签署供货协议为起点在塔什干开启业务。如今，INSO Group已凝聚六大高度专业化的子品牌业务线。',
+    lead: '2013年，我们以与国际制药厂商直接签署供货协议为起点在塔什干开启业务。如今，INSO Group已凝聚六大高度专业化的子品牌业务线。',
     photoCaption: 'INSO Group 塔什干总部大楼',
     videoCaption: 'INSO Group 塔什干团队：日常运营、专业研判与伙伴协作现场',
   },
@@ -174,7 +174,7 @@ export const zh: Dictionary = {
     titleMain: '以实干与事实为准则的',
     titleAccent: '成长型医药团队',
     subtitle:
-      '自2017年以来，我们在塔什干总部及乌兹别克斯坦14个行政大区持续汇聚专业医药人才。2029年的目标是成为中亚医药行业最具吸引力的雇主品牌。',
+      '自2013年以来，我们在塔什干总部及乌兹别克斯坦14个行政大区持续汇聚专业医药人才。2029年的目标是成为中亚医药行业最具吸引力的雇主品牌。',
     ctaTitle: '加入我们的成长团队',
     ctaDesc: '塔什干总部、中央GDP物流园区及各区域办事处常年开放核心专业岗位。',
     ctaButton: '向HR部门投递简历',
@@ -240,7 +240,7 @@ export const zh: Dictionary = {
     address: '博吉沙莫尔街160号',
     telegram: 'Telegram',
     linkedin: 'LinkedIn',
-    copyright: '© 2017–2026 INSO Group',
+    copyright: '© 2013–2026 INSO Group',
     privacy: '隐私政策',
     top: '返回顶部',
   },

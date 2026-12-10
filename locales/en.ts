@@ -28,7 +28,7 @@ export const en: Dictionary = {
     },
   },
   hero: {
-    sinceBadge: 'INSO Group · Since 2017',
+    sinceBadge: 'INSO Group · Since 2013',
     heroHeadline: 'Preserving the health of our nation',
     heroHeadlineAccent: 'with high-quality and innovative products',
     heroDescription:
@@ -44,7 +44,7 @@ export const en: Dictionary = {
   about: {
     badge: '03 · INSO HISTORY',
     title: 'From First Contract to a Nationwide Pharma Holding',
-    lead: 'We began supplying medicines in Tashkent in 2017 through direct contracts with manufacturers. Today, INSO Group brings together six specialist brands.',
+    lead: 'We began supplying medicines in Tashkent in 2013 through direct contracts with manufacturers. Today, INSO Group brings together six specialist brands.',
     photoCaption: 'INSO Group Headquarters in Tashkent',
     videoCaption: 'INSO Group Tashkent team: daily operations, analytics, and partner meetings',
   },
@@ -174,7 +174,7 @@ export const en: Dictionary = {
     titleMain: 'A Team Built on',
     titleAccent: 'Merit, Facts, and Growth',
     subtitle:
-      'Since 2017, we have brought together specialists across Tashkent and 14 regions of Uzbekistan. Our 2029 goal is to become the pharmaceutical employer of choice in Central Asia.',
+      'Since 2013, we have brought together specialists across Tashkent and 14 regions of Uzbekistan. Our 2029 goal is to become the pharmaceutical employer of choice in Central Asia.',
     ctaTitle: 'Join Our Growing Team',
     ctaDesc:
       'Open roles across our Tashkent headquarters, central GDP logistics complex, and regional offices.',
@@ -241,7 +241,7 @@ export const en: Dictionary = {
     address: '160 Bogishamol Street',
     telegram: 'Telegram',
     linkedin: 'LinkedIn',
-    copyright: '© 2017–2026 INSO Group',
+    copyright: '© 2013–2026 INSO Group',
     privacy: 'Privacy Policy',
     top: 'Back to top',
   },

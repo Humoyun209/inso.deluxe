@@ -28,7 +28,7 @@ export const uz: Dictionary = {
     },
   },
   hero: {
-    sinceBadge: 'INSO Group · 2017-yildan beri',
+    sinceBadge: 'INSO Group · 2013-yildan beri',
     heroHeadline: 'Sifatli va innovatsion mahsulotlar bilan',
     heroHeadlineAccent: 'xalqimizni salomatligini saqlash',
     heroDescription:
@@ -44,7 +44,7 @@ export const uz: Dictionary = {
   about: {
     badge: '03 · INSO TARIXI',
     title: 'Ilk distribyutsiya shartnomasidan milliy farmxoldinggacha',
-    lead: '2017-yilda Toshkentda ishlab chiqaruvchilar bilan bevosita shartnomalar asosida dori yetkazib berishni boshladik. Bugun INSO Group oltita ixtisoslashgan sub-brendni birlashtiradi.',
+    lead: '2013-yilda Toshkentda ishlab chiqaruvchilar bilan bevosita shartnomalar asosida dori yetkazib berishni boshladik. Bugun INSO Group oltita ixtisoslashgan sub-brendni birlashtiradi.',
     photoCaption: 'INSO Groupning Toshkentdagi bosh ofisi',
     videoCaption: 'INSO Group Toshkent jamoasi: kundalik ish jarayoni, tahlil va hamkorlik uchrashuvlari',
   },
@@ -174,7 +174,7 @@ export const uz: Dictionary = {
     titleMain: 'Natija va dalillar asosida',
     titleAccent: 'oʻsadigan jamoa',
     subtitle:
-      '2017-yildan buyon Toshkent va Oʻzbekistonning 14 ta hududida kuchli mutaxassislarni birlashtiramiz. 2029-yilgacha maqsadimiz — Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish beruvchiga aylanish.',
+      '2013-yildan buyon Toshkent va Oʻzbekistonning 14 ta hududida kuchli mutaxassislarni birlashtiramiz. 2029-yilgacha maqsadimiz — Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish beruvchiga aylanish.',
     ctaTitle: 'Jamoamizga qoʻshiling',
     ctaDesc:
       'Toshkentdagi bosh ofis, markaziy GDP-majmua va hududiy vakolatxonalarda boʻsh ish oʻrinlari ochiq.',
@@ -241,7 +241,7 @@ export const uz: Dictionary = {
     address: 'Bogʻishamol koʻchasi, 160',
     telegram: 'Telegram',
     linkedin: 'LinkedIn',
-    copyright: '© 2017–2026 INSO Group',
+    copyright: '© 2013–2026 INSO Group',
     privacy: 'Maxfiylik siyosati',
     top: 'Sahifa boshiga',
   },

@@ -165,12 +165,6 @@ export default function InsoFooter({
                   {t.docs}
                 </a>
               )}
-              <a
-                href={anchorHref('#faq')}
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                {t.faq}
-              </a>
             </nav>
           </div>
 
