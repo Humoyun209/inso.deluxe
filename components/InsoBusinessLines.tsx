@@ -110,7 +110,7 @@ function BrandCtaButton({
   );
 }
 
-function BrandTilesRow({
+export function BrandTilesRow({
   brand,
   lang,
   activeCategoryKey,
@@ -177,7 +177,7 @@ function BrandTilesRow({
   );
 }
 
-function BrandFeaturedDrugsRow({
+export function BrandFeaturedDrugsRow({
   brand,
   lang,
   activeCategoryKey,

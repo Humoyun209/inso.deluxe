@@ -121,17 +121,17 @@ export default function InsoFooter({
                 {t.values}
               </a>
               <a
-                href={anchorHref('#subbrands')}
+                href={anchorHref('#credentials')}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.brands}
               </a>
-              <a
-                href={anchorHref('#career')}
+              <Link
+                href={`/career?lang=${lang}`}
                 className="text-white/80 hover:text-white transition-colors"
               >
                 {t.careers}
-              </a>
+              </Link>
             </nav>
           </div>
 

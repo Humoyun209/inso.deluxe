@@ -405,63 +405,8 @@ export const BRANDS_SHOWCASE: BrandShowcaseItem[] = [
     ],
   },
   {
-    id: 'greenwell',
-    index: '04',
-    name: 'Greenwell',
-    tag: {
-      ru: 'БАДЫ И НУТРИЦЕВТИКА',
-      uz: 'BFQ VA NUTRITSEVTIKA',
-      en: 'SUPPLEMENTS & NUTRA',
-      zh: '膳食营养补充剂',
-    },
-    description: {
-      ru: 'Премиальная американская линейка биологически активных добавок с технологией Vitaprotein® для ежедневной поддержки организма.',
-      uz: 'Organizmni kundalik qoʻllab-quvvatlash uchun Vitaprotein® texnologiyasiga ega AQShning premium BFQ liniyasi.',
-      en: 'Premium US dietary supplement line with Vitaprotein® targeted absorption technology for everyday vitality.',
-      zh: '源自美国、采用Vitaprotein®专利靶向吸收技术的高端膳食营养补充剂系列。',
-    },
-    tiles: [
-      {
-        icon: 'immunity',
-        label: { ru: 'Иммунитет', uz: 'Immunitet', en: 'Immunity', zh: '免疫防护' },
-      },
-      {
-        icon: 'energy',
-        label: { ru: 'Энергия и тонус', uz: 'Energiya va tonus', en: 'Energy & Tone', zh: '活力代谢' },
-      },
-      {
-        icon: 'vitaprotein',
-        label: { ru: 'Vitaprotein®', uz: 'Vitaprotein®', en: 'Vitaprotein®', zh: 'Vitaprotein®' },
-      },
-    ],
-    ctaLabel: {
-      ru: 'Перейти на сайт',
-      uz: 'Saytga oʻtish',
-      en: 'Visit Website',
-      zh: '访问官网',
-    },
-    href: 'https://greenwell.uz/',
-    sceneMode: 'full-body-vitality',
-    targetOrgan: 'vitality',
-    accentColor: '#5FCBA8',
-    glowColor: 'rgba(245, 196, 81, 0.26)',
-    callout: {
-      ru: 'ОБЩИЙ ИММУНИТЕТ · VITAPROTEIN®',
-      uz: 'UMUMIY IMMUNITET · VITAPROTEIN®',
-      en: 'SYSTEMIC IMMUNITY · VITAPROTEIN®',
-      zh: '全身免疫支持 · VITAPROTEIN®',
-    },
-    miniCardTitle: {
-      ru: 'Greenwell · Vitamin C + Rosehip',
-      uz: 'Greenwell · Vitamin C + Rosehip',
-      en: 'Greenwell · Vitamin C + Rosehip',
-      zh: 'Greenwell · Vitamin C + Rosehip',
-    },
-    miniCardImage: '/assets/pharma/brands/photo_1_2026-12-04_14-43-42.jpg',
-  },
-  {
     id: 'nl',
-    index: '05',
+    index: '04',
     name: 'Neues Leben',
     tag: {
       ru: 'ПРОИЗВОДСТВО ЛЕКАРСТВ',
@@ -527,7 +472,7 @@ export const BRANDS_SHOWCASE: BrandShowcaseItem[] = [
   },
   {
     id: 'service',
-    index: '06',
+    index: '05',
     name: 'INSO Service',
     tag: {
       ru: 'ЛОГИСТИКА И РЕГИСТРАЦИЯ',
@@ -578,5 +523,60 @@ export const BRANDS_SHOWCASE: BrandShowcaseItem[] = [
       zh: 'GDP 仓储枢纽 · 塔什干',
     },
     miniCardImage: '/assets/photos/gdp-pallet-amgv.jpg',
+  },
+  {
+    id: 'greenwell',
+    index: '06',
+    name: 'Greenwell',
+    tag: {
+      ru: 'БАДЫ И НУТРИЦЕВТИКА',
+      uz: 'BFQ VA NUTRITSEVTIKA',
+      en: 'SUPPLEMENTS & NUTRA',
+      zh: '膳食营养补充剂',
+    },
+    description: {
+      ru: 'Премиальная американская линейка биологически активных добавок с технологией Vitaprotein® для ежедневной поддержки организма.',
+      uz: 'Organizmni kundalik qoʻllab-quvvatlash uchun Vitaprotein® texnologiyasiga ega AQShning premium BFQ liniyasi.',
+      en: 'Premium US dietary supplement line with Vitaprotein® targeted absorption technology for everyday vitality.',
+      zh: '源自美国、采用Vitaprotein®专利靶向吸收技术的高端膳食营养补充剂系列。',
+    },
+    tiles: [
+      {
+        icon: 'immunity',
+        label: { ru: 'Иммунитет', uz: 'Immunitet', en: 'Immunity', zh: '免疫防护' },
+      },
+      {
+        icon: 'energy',
+        label: { ru: 'Энергия и тонус', uz: 'Energiya va tonus', en: 'Energy & Tone', zh: '活力代谢' },
+      },
+      {
+        icon: 'vitaprotein',
+        label: { ru: 'Vitaprotein®', uz: 'Vitaprotein®', en: 'Vitaprotein®', zh: 'Vitaprotein®' },
+      },
+    ],
+    ctaLabel: {
+      ru: 'Перейти на сайт',
+      uz: 'Saytga oʻtish',
+      en: 'Visit Website',
+      zh: '访问官网',
+    },
+    href: 'https://greenwell.uz/',
+    sceneMode: 'full-body-vitality',
+    targetOrgan: 'vitality',
+    accentColor: '#5FCBA8',
+    glowColor: 'rgba(245, 196, 81, 0.26)',
+    callout: {
+      ru: 'ОБЩИЙ ИММУНИТЕТ · VITAPROTEIN®',
+      uz: 'UMUMIY IMMUNITET · VITAPROTEIN®',
+      en: 'SYSTEMIC IMMUNITY · VITAPROTEIN®',
+      zh: '全身免疫支持 · VITAPROTEIN®',
+    },
+    miniCardTitle: {
+      ru: 'Greenwell · Vitamin C + Rosehip',
+      uz: 'Greenwell · Vitamin C + Rosehip',
+      en: 'Greenwell · Vitamin C + Rosehip',
+      zh: 'Greenwell · Vitamin C + Rosehip',
+    },
+    miniCardImage: '/assets/pharma/brands/photo_1_2026-12-04_14-43-42.jpg',
   },
 ];

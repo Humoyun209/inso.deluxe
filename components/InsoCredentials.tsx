@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Language } from '@/lib/insopharm-data';
 import { getDictionary } from '@/locales';
@@ -16,20 +17,27 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
   ];
 
   const photoBadgeClass =
-    'pointer-events-none absolute bottom-2.5 left-2.5 z-10 inline-flex items-center max-w-[calc(100%-1.25rem)] px-2.5 py-1 rounded-md bg-[#0D1B34]/78 backdrop-blur-md text-white/95 text-[0.6875rem] font-medium tracking-wide border border-white/10 truncate';
+    'pointer-events-none absolute bottom-2.5 left-2.5 z-10 inline-flex items-center max-w-[calc(100%-1.25rem)] px-2.5 py-1 rounded-md bg-[#0D1B34]/82 backdrop-blur-md text-white/95 text-[0.6875rem] font-medium tracking-wide border border-white/10 truncate';
+
+  const brandChips = [
+    { label: 'HB', href: `/brands/hb?lang=${lang}`, external: false },
+    { label: 'INOM', href: `/brands/inom?lang=${lang}`, external: false },
+    { label: 'LPS', href: `/brands/lps?lang=${lang}`, external: false },
+    { label: 'Neues Leben', href: 'https://www.neuesleben.uz/', external: true },
+  ];
 
   return (
     <section
       id="credentials"
       aria-labelledby="credentials-title"
-      className="scroll-mt-20 py-8 sm:py-10 lg:py-[clamp(1.5rem,3svh,2.75rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-[#132342]"
+      className="scroll-mt-20 py-7 sm:py-9 lg:py-[clamp(1.35rem,2.8svh,2.5rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-[#132342]"
     >
-      <div className="mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 lg:space-y-[clamp(1.35rem,2.8svh,2.5rem)]">
+      <div className="mx-auto max-w-[85rem] w-full px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6 lg:space-y-[clamp(1.2rem,2.4svh,2.1rem)]">
         {/* =================================================================
-            1. SECTION HEADER (Clean single-column headline without redundant copy)
+            1. SECTION HEADER
            ================================================================= */}
-        <div className="space-y-2">
-          <div className="hero-eyebrow !mb-2 text-xs font-semibold text-[#132342]/75 uppercase tracking-[0.16em]">
+        <div className="space-y-1.5">
+          <div className="hero-eyebrow !mb-1.5 text-xs font-semibold text-[#132342]/75 uppercase tracking-[0.16em]">
             <span>{t.badge}</span>
           </div>
           <h2
@@ -41,38 +49,38 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
         </div>
 
         {/* =================================================================
-            2. MIDDLE SPLIT GRID (Asymmetric 1+2 Photo Collage + Standards)
+            2. MIDDLE SPLIT GRID (1+2 Photo Collage Left + 3 Ecosystem Pillars Right)
            ================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.22fr_1fr] gap-7 lg:gap-12 items-center">
-          {/* Left Column (~55%): 1 Large Photo Left + 2 Stacked Photos Right (zero overlap, clean bottom) */}
-          <div className="grid grid-cols-1 sm:grid-cols-[1.42fr_1fr] gap-2.5 sm:gap-3 lg:h-[clamp(16.5rem,42svh,25.5rem)]">
-            {/* Primary Left Photo: Clean Unbranded Refrigerated Fleet at Warehouse Dock */}
-            <div className="relative aspect-[16/10] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden bg-[#E7E5DF] border border-[#132342]/12 shadow-xs">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_1fr] gap-7 lg:gap-11 items-center">
+          {/* Left Column: 1 Large Photo Left + 2 Stacked Photos Right */}
+          <div className="grid grid-cols-1 sm:grid-cols-[1.32fr_1fr] gap-2.5 sm:gap-3 lg:h-[clamp(18.5rem,45svh,26.5rem)]">
+            {/* Primary Left Photo: Medical Promotion Team Meeting */}
+            <div className="relative aspect-[4/3] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden bg-[#E7E5DF] border border-[#132342]/12 shadow-xs">
               <Image
-                src="/assets/pharma/warehouse-fleet-dock.jpg"
-                alt={t.fleetCaption}
+                src="/assets/photos/promo-team-meeting.jpg"
+                alt={t.promoPhotoBadge}
                 fill
-                sizes="(min-width: 1024px) 34vw, 100vw"
-                className="object-cover object-[54%_55%] saturate-[0.95] contrast-[1.03]"
+                sizes="(min-width: 1024px) 32vw, 100vw"
+                className="object-cover object-[50%_22%] saturate-[0.95] contrast-[1.03]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D1B34]/55 via-[#0D1B34]/15 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0D1B34]/60 via-[#0D1B34]/20 to-transparent"
               />
-              <span className={photoBadgeClass}>{t.fleetCaption}</span>
+              <span className={photoBadgeClass}>{t.promoPhotoBadge}</span>
             </div>
 
-            {/* Right Stacked Column: High-Bay Storage + GDP Scanning */}
+            {/* Right Stacked Column: Inso Service Product Box + GDP Serialization */}
             <div className="grid grid-cols-2 sm:grid-cols-1 sm:grid-rows-2 gap-2.5 sm:gap-3 sm:h-full">
               {[
                 {
-                  src: '/assets/pharma/warehouse-aisle.jpg',
-                  alt: t.aisleCaption,
-                  imgClass: 'object-center saturate-[0.9] contrast-[1.04]',
+                  src: '/assets/photos/inso-service-product-box.png',
+                  alt: t.servicePhotoBadge,
+                  imgClass: 'object-center saturate-[0.96] contrast-[1.04]',
                 },
                 {
                   src: '/assets/pharma/warehouse-scanning.jpg',
-                  alt: t.insetCaption,
+                  alt: t.gdpPhotoBadge,
                   imgClass: 'object-[35%_22%] saturate-[0.94] contrast-[1.03]',
                 },
               ].map((tile) => (
@@ -84,12 +92,12 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
                     src={tile.src}
                     alt={tile.alt}
                     fill
-                    sizes="(min-width: 1024px) 22vw, 50vw"
+                    sizes="(min-width: 1024px) 21vw, 50vw"
                     className={`object-cover ${tile.imgClass}`}
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D1B34]/55 via-[#0D1B34]/15 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D1B34]/60 via-[#0D1B34]/18 to-transparent"
                   />
                   <span className={photoBadgeClass}>{tile.alt}</span>
                 </div>
@@ -97,61 +105,92 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
             </div>
           </div>
 
-          {/* Right Column (~45%): Concise Standards & Actions */}
-          <div className="flex flex-col justify-center lg:pl-2">
-            {/* Block 1: Licensing & WHO GDP Standard */}
-            <div className="space-y-3">
-              <h3 className="text-xl xl:text-[1.375rem] font-bold text-[#132342] tracking-tight leading-snug">
-                {t.licenseTitle}
+          {/* Right Column: 3 Ecosystem Pillars (01 Service · 02 Promotion · 03 GDP Logistics) */}
+          <div className="flex flex-col justify-center">
+            {/* 01 · Inso Service */}
+            <div className="space-y-2 pb-4 xl:pb-4.5">
+              <h3 className="text-base sm:text-lg xl:text-[1.125rem] font-bold text-[#132342] tracking-tight leading-snug">
+                {t.serviceTitle}
               </h3>
-              <p className="text-sm xl:text-[0.9375rem] text-[#132342]/75 leading-relaxed font-normal">
-                {t.licenseDesc}
+              <p className="text-xs sm:text-[0.8125rem] xl:text-[0.875rem] text-[#132342]/75 leading-relaxed font-normal">
+                {t.serviceDesc}
               </p>
-              <div className="flex flex-wrap items-center gap-5 pt-1.5">
-                <a
-                  href="/license/inso_gdp.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#132342] hover:bg-[#1c335e] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Link
+                  href={`/brands/service?lang=${lang}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#132342] hover:bg-[#1c335e] text-white px-4 py-2 text-xs font-semibold transition-colors shadow-xs"
                 >
-                  <span>{t.pdfAction}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                  <span>{t.serviceBtn}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
 
                 <a
-                  href="mailto:registration@inso.uz?subject=Licence%20Package%20Request"
-                  className="text-xs sm:text-sm font-semibold text-[#132342] hover:text-[#132342]/75 underline underline-offset-4 decoration-[#132342]/35 hover:decoration-[#132342] transition-colors"
+                  href="mailto:registration@inso.uz?subject=CTD%20Registration%20Inquiry"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#132342] hover:opacity-75 underline underline-offset-4 decoration-[#132342]/30 hover:decoration-[#132342] transition-all"
                 >
-                  {t.licenseAction}
+                  <span>{t.serviceLink}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Subtle Hairline Divider */}
-            <div className="my-5 xl:my-6 border-t border-[#132342]/12" />
-
-            {/* Block 2: Nationwide Delivery */}
-            <div className="space-y-2.5">
-              <h3 className="text-xl xl:text-[1.375rem] font-bold text-[#132342] tracking-tight leading-snug">
-                {t.deliveryTitle}
+            {/* 02 · Медицинская промоция — 4 бренда */}
+            <div className="border-t border-[#132342]/12 py-4 xl:py-4.5 space-y-2">
+              <h3 className="text-base sm:text-lg xl:text-[1.125rem] font-bold text-[#132342] tracking-tight leading-snug">
+                {t.promoTitle}
               </h3>
-              <p className="text-sm xl:text-[0.9375rem] text-[#132342]/75 leading-relaxed font-normal">
-                {t.deliveryDesc}
+              <p className="text-xs sm:text-[0.8125rem] xl:text-[0.875rem] text-[#132342]/75 leading-relaxed font-normal">
+                {t.promoDesc}
               </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-                <a
-                  href="mailto:sales@inso.uz?subject=Regional%20Supply%20Inquiry"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#132342] hover:opacity-75 transition-opacity"
-                >
-                  <span>{t.deliveryAction}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {brandChips.map((chip) =>
+                  chip.external ? (
+                    <a
+                      key={chip.label}
+                      href={chip.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-0.5 rounded-md border border-[#132342]/18 bg-white/60 hover:bg-white text-[0.75rem] font-medium text-[#132342] transition-colors"
+                    >
+                      {chip.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={chip.label}
+                      href={chip.href}
+                      className="px-2.5 py-0.5 rounded-md border border-[#132342]/18 bg-white/60 hover:bg-white text-[0.75rem] font-medium text-[#132342] transition-colors"
+                    >
+                      {chip.label}
+                    </Link>
+                  )
+                )}
 
-                <a
-                  href="#about"
-                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#132342]/75 hover:text-[#132342] underline underline-offset-4 decoration-[#132342]/30 hover:decoration-[#132342] transition-colors"
+                <Link
+                  href={`/brands/lps?lang=${lang}`}
+                  className="inline-flex items-center gap-1 ml-1 text-xs font-semibold text-[#132342] hover:opacity-75 underline underline-offset-4 decoration-[#132342]/30 hover:decoration-[#132342] transition-all"
                 >
-                  <span>{t.photoLink}</span>
+                  <span>{t.promoLink}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* 03 · GDP-Дистрибуция и логистика */}
+            <div className="border-t border-[#132342]/12 pt-4 xl:pt-4.5 space-y-2">
+              <h3 className="text-base sm:text-lg xl:text-[1.125rem] font-bold text-[#132342] tracking-tight leading-snug">
+                {t.logisticsTitle}
+              </h3>
+              <p className="text-xs sm:text-[0.8125rem] xl:text-[0.875rem] text-[#132342]/75 leading-relaxed font-normal">
+                {t.logisticsDesc}
+              </p>
+              <div className="pt-0.5">
+                <a
+                  href="/license/inso_gdp.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#132342] hover:opacity-75 underline underline-offset-4 decoration-[#132342]/30 hover:decoration-[#132342] transition-all"
+                >
+                  <span>{t.pdfAction}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -167,14 +206,14 @@ export default function InsoCredentials({ lang }: { lang: Language }) {
             {metrics.map((metric, idx) => (
               <div
                 key={idx}
-                className={`py-5 sm:py-6 lg:py-[clamp(1.25rem,2.4svh,2rem)] px-3 sm:px-6 text-center ${
+                className={`py-4 sm:py-5 lg:py-[clamp(1rem,2svh,1.65rem)] px-3 sm:px-6 text-center ${
                   idx % 2 === 0 ? 'border-r border-[#132342]/12 lg:border-r-0' : ''
                 } ${idx < 2 ? 'border-b border-[#132342]/12 lg:border-b-0' : ''}`}
               >
-                <div className="font-serif italic font-normal text-3xl sm:text-4xl lg:text-[2.625rem] xl:text-[2.875rem] text-[#132342] tracking-[-0.02em] leading-[1.06]">
+                <div className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.5rem] text-[#132342] tracking-[-0.02em] leading-[1.08]">
                   {metric.val}
                 </div>
-                <div className="mt-2.5 text-xs sm:text-[0.84375rem] text-[#132342]/75 font-normal leading-snug max-w-[24ch] mx-auto">
+                <div className="mt-2 text-xs sm:text-[0.8125rem] text-[#132342]/75 font-normal leading-snug max-w-[26ch] mx-auto">
                   {metric.label}
                 </div>
               </div>

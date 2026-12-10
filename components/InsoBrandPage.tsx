@@ -41,6 +41,11 @@ import {
 } from '@/lib/insopharm-data';
 import InsoHeader from '@/components/InsoHeader';
 import InsoFooter from '@/components/InsoFooter';
+import InsoBrandStage from '@/components/InsoBrandStage';
+import {
+  BrandFeaturedDrugsRow,
+  BrandTilesRow,
+} from '@/components/InsoBusinessLines';
 
 export type InternalBrandSlug = 'inom' | 'hb' | 'lps' | 'service';
 
@@ -388,6 +393,8 @@ export default function InsoBrandPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [selectedLpsCategory, setSelectedLpsCategory] = useState('neuro');
+  const [selectedLpsDrugId, setSelectedLpsDrugId] = useState('zinsinat-lps');
 
   const handleSetLang = (nextLang: Language) => {
     setLang(nextLang);
@@ -400,6 +407,12 @@ export default function InsoBrandPage({
   const showcase = BRANDS_SHOWCASE.find((b) => b.id === brandId) ?? BRANDS_SHOWCASE[0];
   const subbrand = SUBBRANDS.find((s) => s.id === brandId) ?? SUBBRANDS[0];
   const profile = BRAND_PROFILES[brandId];
+
+  const handleSelectLpsCategory = (categoryKey: string) => {
+    setSelectedLpsCategory(categoryKey);
+    const firstDrug = showcase.featuredDrugs?.find((d) => d.categoryKey === categoryKey);
+    if (firstDrug) setSelectedLpsDrugId(firstDrug.id);
+  };
 
   const hasRealCatalog = brandId === 'lps';
   const brandProducts = useMemo(
@@ -616,55 +629,123 @@ export default function InsoBrandPage({
             </section>
 
             {/* =================================================================
-                3. BRIEF ABOUT BRAND & KEY DIRECTIONS
+                3. INTERACTIVE 3D SHOWCASE (ONLY LPS) OR OVERVIEW (SERVICE)
                ================================================================= */}
-            <section className="py-10 sm:py-12 lg:py-14 border-t border-[#132342]/10 bg-[var(--inso-sheet-b,#EFECE4)]">
-              <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                <div className="lg:col-span-6 space-y-4">
-                  <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
-                    <span>{ui.aboutSectionBadge}</span>
-                  </div>
-                  <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.125rem] leading-[1.12] tracking-tight text-[#132342]">
-                    {profile.overviewTitle[lang]}
-                  </h2>
-                  <p className="text-sm sm:text-[0.9375rem] text-slate-700 leading-relaxed max-w-xl">
-                    {profile.overviewBody[lang]}
-                  </p>
+            {brandId === 'lps' ? (
+              <section className="py-10 sm:py-12 lg:py-14">
+                <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="relative rounded-[1.75rem] bg-[#0D1B34] border border-white/10 p-6 sm:p-10 lg:p-12 text-white overflow-hidden isolate shadow-[0_24px_60px_-24px_rgba(13,27,52,0.45)]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10"
+                      style={{
+                        background: `radial-gradient(ellipse 60% 55% at 75% 45%, ${showcase.glowColor}, transparent 72%), radial-gradient(ellipse 55% 50% at 15% 25%, rgba(37, 78, 150, 0.24), transparent 70%)`,
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none absolute -bottom-24 -left-16 w-[420px] h-[420px] opacity-[0.04] mix-blend-screen -z-10"
+                    >
+                      <Image
+                        src="/photos/bg-element.svg"
+                        alt=""
+                        width={420}
+                        height={420}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
 
-                  <div className="pt-2 text-xs sm:text-sm text-slate-600">
-                    <span className="font-semibold text-[#132342]">
-                      {subbrand.therapeuticAreas[lang] || subbrand.therapeuticAreas.ru}
-                    </span>
-                  </div>
-                </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                      <div className="lg:col-span-6 space-y-5">
+                        <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
+                          <span aria-hidden="true" className="h-px w-6 bg-[#93C5FD]" />
+                          <span>{ui.aboutSectionBadge}</span>
+                        </div>
 
-                <div className="lg:col-span-6 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#132342]/65">
-                    {ui.directionsLabel}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {showcase.tiles.map((tile, idx) => (
-                      <div
-                        key={`${tile.icon}-${idx}`}
-                        className="rounded-2xl bg-white/85 border border-[#132342]/10 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs"
-                      >
-                        <div className="w-10 h-10 rounded-xl bg-[#0D1B34] text-white flex items-center justify-center shrink-0">
-                          <BrandTileIcon icon={tile.icon} />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400">
-                            0{idx + 1}
-                          </div>
-                          <h3 className="mt-0.5 text-sm sm:text-[0.9375rem] font-bold text-[#132342] leading-snug">
-                            {tile.label[lang]}
-                          </h3>
-                        </div>
+                        <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.1] tracking-tight text-[#F8F6F0]">
+                          {profile.overviewTitle[lang]}
+                        </h2>
+
+                        <p className="text-sm sm:text-[0.9375rem] text-white/80 font-light leading-relaxed max-w-xl">
+                          {profile.overviewBody[lang]}
+                        </p>
+
+                        <BrandTilesRow
+                          brand={showcase}
+                          lang={lang}
+                          activeCategoryKey={selectedLpsCategory}
+                          onSelectCategory={handleSelectLpsCategory}
+                        />
+
+                        <BrandFeaturedDrugsRow
+                          brand={showcase}
+                          lang={lang}
+                          activeCategoryKey={selectedLpsCategory}
+                          selectedDrugId={selectedLpsDrugId}
+                          onSelect={setSelectedLpsDrugId}
+                        />
                       </div>
-                    ))}
+
+                      <div className="lg:col-span-6">
+                        <InsoBrandStage
+                          brand={showcase}
+                          lang={lang}
+                          selectedDrugId={selectedLpsDrugId}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            ) : (
+              <section className="py-10 sm:py-12 lg:py-14 border-t border-[#132342]/10 bg-[var(--inso-sheet-b,#EFECE4)]">
+                <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="hero-eyebrow text-xs font-semibold text-[#132342]/70 uppercase tracking-[0.16em]">
+                      <span>{ui.aboutSectionBadge}</span>
+                    </div>
+                    <h2 className="font-serif italic font-normal text-2xl sm:text-3xl lg:text-[2.125rem] leading-[1.12] tracking-tight text-[#132342]">
+                      {profile.overviewTitle[lang]}
+                    </h2>
+                    <p className="text-sm sm:text-[0.9375rem] text-slate-700 leading-relaxed max-w-xl">
+                      {profile.overviewBody[lang]}
+                    </p>
+
+                    <div className="pt-2 text-xs sm:text-sm text-slate-600">
+                      <span className="font-semibold text-[#132342]">
+                        {subbrand.therapeuticAreas[lang] || subbrand.therapeuticAreas.ru}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 space-y-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#132342]/65">
+                      {ui.directionsLabel}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {showcase.tiles.map((tile, idx) => (
+                        <div
+                          key={`${tile.icon}-${idx}`}
+                          className="rounded-2xl bg-white/85 border border-[#132342]/10 p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs"
+                        >
+                          <div className="w-10 h-10 rounded-xl bg-[#0D1B34] text-white flex items-center justify-center shrink-0">
+                            <BrandTileIcon icon={tile.icon} />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400">
+                              0{idx + 1}
+                            </div>
+                            <h3 className="mt-0.5 text-sm sm:text-[0.9375rem] font-bold text-[#132342] leading-snug">
+                              {tile.label[lang]}
+                            </h3>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
 
             {/* =================================================================
                 4. BRAND CATALOG OR SERVICES CATALOG (#brand-catalog)

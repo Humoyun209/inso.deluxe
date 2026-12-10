@@ -50,12 +50,19 @@ export interface AboutLocale {
 export interface DistributionLocale {
   badge: string;
   title: string;
-  subtitle: string;
-  photoCaption: string;
-  fleetCaption: string;
-  aisleCaption: string;
-  insetCaption: string;
-  photoLink: string;
+  promoPhotoBadge: string;
+  servicePhotoBadge: string;
+  gdpPhotoBadge: string;
+  serviceTitle: string;
+  serviceDesc: string;
+  serviceBtn: string;
+  serviceLink: string;
+  promoTitle: string;
+  promoDesc: string;
+  promoLink: string;
+  logisticsTitle: string;
+  logisticsDesc: string;
+  pdfAction: string;
   metric1Val: string;
   metric1Label: string;
   metric2Val: string;
@@ -64,14 +71,6 @@ export interface DistributionLocale {
   metric3Label: string;
   metric4Val: string;
   metric4Label: string;
-  licenseTitle: string;
-  licenseDesc: string;
-  pdfAction: string;
-  licenseAction: string;
-  deliveryTitle: string;
-  deliveryDesc: string;
-  deliveryCities: string;
-  deliveryAction: string;
 }
 
 export interface BusinessLinesLocale {

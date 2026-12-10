@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState, useEffect, useRef } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
@@ -25,9 +25,7 @@ import InsoCredentials from '@/components/InsoCredentials';
 import InsoScrollPalette from '@/components/InsoScrollPalette';
 import InsoSectionCurtain from '@/components/InsoSectionCurtain';
 import InsoFooter from '@/components/InsoFooter';
-import InsoPartnerContact, { type InsoPartnerContactHandle } from '@/components/InsoPartnerContact';
-import InsoBusinessLines from '@/components/InsoBusinessLines';
-import InsoCareers from '@/components/InsoCareers';
+import InsoPartnerContact from '@/components/InsoPartnerContact';
 import InsoStoryVideo from '@/components/InsoStoryVideo';
 import InsoValues from '@/components/InsoValues';
 
@@ -55,9 +53,9 @@ const HERO_BRAND_ITEMS: {
   { id: 'inom', displayName: 'INSO Inom' },
   { id: 'hb', displayName: 'INSO Health Business' },
   { id: 'lps', displayName: 'Life Pharm Systems' },
-  { id: 'greenwell', displayName: 'Greenwell', externalUrl: 'https://greenwell.uz/' },
   { id: 'nl', displayName: 'Neues Leben', externalUrl: 'https://www.neuesleben.uz/' },
   { id: 'service', displayName: 'INSO Service' },
+  { id: 'greenwell', displayName: 'Greenwell', externalUrl: 'https://greenwell.uz/' },
 ];
 
 // Verified Company Licenses & Regulatory Documents
@@ -249,7 +247,6 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
   const [lang, setLang] = useState<Language>(initialLang);
   const [mobileBrandsDrawerOpen, setMobileBrandsDrawerOpen] = useState<boolean>(false);
   const [licensesModalOpen, setLicensesModalOpen] = useState<boolean>(false);
-  const contactRef = useRef<InsoPartnerContactHandle>(null);
 
   useEffect(() => {
     try {
@@ -933,41 +930,23 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
         <InsoCredentials lang={lang} />
       </InsoSectionCurtain>
 
-      {/* 04. SUBBRANDS & BUSINESS LINES (#subbrands, #brands) — Full-bleed Dark Curtain */}
-      <InsoSectionCurtain zIndex={14} tone="dark" anchorId="subbrands" allowTransform={false}>
-        <InsoBusinessLines lang={lang} />
-      </InsoSectionCurtain>
-
       {/* 05. LEADERSHIP (#leadership) */}
-      <InsoSectionCurtain zIndex={15} tone="a" anchorId="leadership">
+      <InsoSectionCurtain zIndex={14} tone="b" anchorId="leadership">
         <InsoLeadership lang={lang} />
       </InsoSectionCurtain>
 
       {/* 06. NEWS & PRESS CENTER (#news) — Business momentum after leadership */}
-      <InsoSectionCurtain zIndex={16} tone="b" anchorId="news">
+      <InsoSectionCurtain zIndex={15} tone="a" anchorId="news">
         <InsoNews lang={lang} />
       </InsoSectionCurtain>
 
-      {/* 08. CAREERS (#career) */}
-      <InsoSectionCurtain zIndex={17} tone="a" anchorId="career">
-        <InsoCareers
-          lang={lang}
-          onApply={(trackTitle) => {
-            contactRef.current?.applyPreset(
-              'career',
-              trackTitle ? `${dict.career.tracksTitle}: ${trackTitle}` : undefined
-            );
-          }}
-        />
-      </InsoSectionCurtain>
-
-      {/* 08. PARTNER FAQ & 09. CONTACT FORM (#faq, #contacts) */}
-      <InsoSectionCurtain zIndex={18} tone="b" anchorId="faq">
-        <InsoPartnerContact ref={contactRef} lang={lang} directMail={directMail} />
+      {/* 07. PARTNER FAQ & 08. CONTACT FORM (#faq, #contacts) */}
+      <InsoSectionCurtain zIndex={16} tone="b" anchorId="faq">
+        <InsoPartnerContact lang={lang} directMail={directMail} />
       </InsoSectionCurtain>
 
       {/* FOOTER */}
-      <InsoSectionCurtain zIndex={19} tone="footer" anchorId="footer" isLast>
+      <InsoSectionCurtain zIndex={17} tone="footer" anchorId="footer" isLast>
         <InsoFooter
           lang={lang}
           onDocuments={() => setLicensesModalOpen(true)}

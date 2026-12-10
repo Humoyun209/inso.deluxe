@@ -301,56 +301,6 @@ export const SUBBRANDS: SubbrandItem[] = [
     accentColor: 'sky',
   },
   {
-    id: 'greenwell',
-    name: 'Greenwell',
-    shortCode: 'GREENWELL',
-    badge: {
-      ru: '13 БАДов · Vitaprotein® США',
-      uz: '13 BFQ · Vitaprotein® AQSh',
-      en: '13 Supplements · US Vitaprotein®',
-    },
-    skuCountLabel: {
-      ru: '13 БАДов',
-      uz: '13 ta BFQ',
-      en: '13 supplements',
-    },
-    directionType: 'distribution',
-    description: {
-      ru: 'Дистрибуция американского бренда Greenwell: 13 биоактивных добавок нового поколения с технологией целевой доставки Vitaprotein® для поддержки энергии, иммунитета, сердца, суставов, сна и красоты.',
-      uz: 'Amerika brendi Greenwell distribyutsiyasi: energiya, immunitet, yurak, boʻgʻimlar, uyqu va goʻzallikni qoʻllab-quvvatlash uchun Vitaprotein® maqsadli yetkazish texnologiyasiga ega 13 ta yangi avlod biofaol qoʻshimchasi.',
-      en: 'Distribution of the US brand Greenwell: 13 new-generation supplements with Vitaprotein® targeted-delivery technology to support energy, immunity, heart, joints, sleep and beauty.',
-    },
-    therapeuticAreas: {
-      ru: 'Энергия, иммунитет, сердце и сосуды, суставы, сон и антистресс, кожа и волосы',
-      uz: 'Energiya, immunitet, yurak va qon tomirlar, boʻgʻimlar, uyqu va antistress, teri va sochlar',
-      en: 'Energy, immunity, heart & vessels, joints, sleep & anti-stress, skin & hair',
-    },
-    flagshipProducts: {
-      ru: [
-        'Coenzyme Q10',
-        'Omega 3',
-        'Magnesium + B',
-        'Vitamin D3',
-        'Relax & Sleep VP',
-      ],
-      uz: [
-        'Coenzyme Q10',
-        'Omega 3',
-        'Magnesium + B',
-        'Vitamin D3',
-        'Relax & Sleep VP',
-      ],
-      en: [
-        'Coenzyme Q10',
-        'Omega 3',
-        'Magnesium + B',
-        'Vitamin D3',
-        'Relax & Sleep VP',
-      ],
-    },
-    accentColor: 'emerald',
-  },
-  {
     id: 'nl',
     name: 'Neues Leben',
     shortCode: 'NL',
@@ -413,6 +363,56 @@ export const SUBBRANDS: SubbrandItem[] = [
       en: ['Molecule Scouting', 'CTD Registration', 'Turnkey Market Entry'],
     },
     accentColor: 'amber',
+  },
+  {
+    id: 'greenwell',
+    name: 'Greenwell',
+    shortCode: 'GREENWELL',
+    badge: {
+      ru: '13 БАДов · Vitaprotein® США',
+      uz: '13 BFQ · Vitaprotein® AQSh',
+      en: '13 Supplements · US Vitaprotein®',
+    },
+    skuCountLabel: {
+      ru: '13 БАДов',
+      uz: '13 ta BFQ',
+      en: '13 supplements',
+    },
+    directionType: 'distribution',
+    description: {
+      ru: 'Дистрибуция американского бренда Greenwell: 13 биоактивных добавок нового поколения с технологией целевой доставки Vitaprotein® для поддержки энергии, иммунитета, сердца, суставов, сна и красоты.',
+      uz: 'Amerika brendi Greenwell distribyutsiyasi: energiya, immunitet, yurak, boʻgʻimlar, uyqu va goʻzallikni qoʻllab-quvvatlash uchun Vitaprotein® maqsadli yetkazish texnologiyasiga ega 13 ta yangi avlod biofaol qoʻshimchasi.',
+      en: 'Distribution of the US brand Greenwell: 13 new-generation supplements with Vitaprotein® targeted-delivery technology to support energy, immunity, heart, joints, sleep and beauty.',
+    },
+    therapeuticAreas: {
+      ru: 'Энергия, иммунитет, сердце и сосуды, суставы, сон и антистресс, кожа и волосы',
+      uz: 'Energiya, immunitet, yurak va qon tomirlar, boʻgʻimlar, uyqu va antistress, teri va sochlar',
+      en: 'Energy, immunity, heart & vessels, joints, sleep & anti-stress, skin & hair',
+    },
+    flagshipProducts: {
+      ru: [
+        'Coenzyme Q10',
+        'Omega 3',
+        'Magnesium + B',
+        'Vitamin D3',
+        'Relax & Sleep VP',
+      ],
+      uz: [
+        'Coenzyme Q10',
+        'Omega 3',
+        'Magnesium + B',
+        'Vitamin D3',
+        'Relax & Sleep VP',
+      ],
+      en: [
+        'Coenzyme Q10',
+        'Omega 3',
+        'Magnesium + B',
+        'Vitamin D3',
+        'Relax & Sleep VP',
+      ],
+    },
+    accentColor: 'emerald',
   },
 ];
 

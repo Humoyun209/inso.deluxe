@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   ChevronDown,
   Globe,
@@ -28,6 +29,57 @@ const LANGUAGE_OPTIONS: {
   { code: 'zh', label: '中文', short: 'ZH' },
 ];
 
+type BrandMenuItem = {
+  id: string;
+  name: string;
+  href: string;
+  external?: boolean;
+  highlight?: boolean;
+  badge: Record<Language, string>;
+};
+
+const BRAND_MENU_ITEMS: BrandMenuItem[] = [
+  {
+    id: 'inom',
+    name: 'INSO Inom',
+    href: '/brands/inom',
+    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
+  },
+  {
+    id: 'hb',
+    name: 'INSO Health Business',
+    href: '/brands/hb',
+    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
+  },
+  {
+    id: 'lps',
+    name: 'Life Pharm Systems',
+    href: '/brands/lps',
+    highlight: true,
+    badge: { ru: 'Каталог', uz: 'Katalog', en: 'Catalog', zh: '目录' },
+  },
+  {
+    id: 'nl',
+    name: 'Neues Leben',
+    href: 'https://www.neuesleben.uz/',
+    external: true,
+    badge: { ru: 'Производство', uz: 'Ishlab chiqarish', en: 'Manufacturing', zh: '生产制造' },
+  },
+  {
+    id: 'service',
+    name: 'INSO Service',
+    href: '/brands/service',
+    badge: { ru: 'CTD · GDP', uz: 'CTD · GDP', en: 'CTD · GDP', zh: 'CTD · GDP' },
+  },
+  {
+    id: 'greenwell',
+    name: 'Greenwell',
+    href: 'https://greenwell.uz/',
+    external: true,
+    badge: { ru: 'Vitaprotein®', uz: 'Vitaprotein®', en: 'Vitaprotein®', zh: 'Vitaprotein®' },
+  },
+];
+
 export default function InsoHeader({
   lang,
   onSelectLang,
@@ -37,18 +89,34 @@ export default function InsoHeader({
   onSelectLang: (nextLang: Language) => void;
   isSubpage?: boolean;
 }) {
+  const [brandsDropdownOpen, setBrandsDropdownOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const nav = getDictionary(lang).common.nav;
   const navHref = (hash: string) => (isSubpage ? `/?lang=${lang}${hash}` : hash);
 
-  const navItems = [
-    { hash: '#about', label: nav.about },
-    { hash: '#subbrands', label: nav.brands },
-    { hash: '#news', label: nav.news },
-    { hash: '#career', label: nav.career },
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setBrandsDropdownOpen(false);
+        setLangDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const mobileMainLinks = [
+    { href: navHref('#values'), label: nav.about, isRoute: isSubpage },
+    { href: navHref('#credentials'), label: lang === 'ru' ? 'Экосистема' : lang === 'uz' ? 'Ekotizim' : lang === 'zh' ? '生态体系' : 'Ecosystem', isRoute: isSubpage },
+    { href: navHref('#news'), label: nav.news, isRoute: isSubpage },
+    { href: `/career?lang=${lang}`, label: nav.career, isRoute: true },
   ];
+
+  const brandUrl = (item: BrandMenuItem) =>
+    item.external ? item.href : `${item.href}?lang=${lang}`;
 
   const logoNode = (
     <Image
@@ -87,39 +155,152 @@ export default function InsoHeader({
           </motion.a>
         )}
 
-        {/* Zone 2: Main Menu on Header: О нас, Бренды, Новости, Карьера */}
+        {/* Zone 2: Main Menu on Header: О нас · Бренды ▾ · Новости · Карьера */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7 xl:gap-8 text-[1rem] font-semibold text-slate-800"
         >
-          {navItems.map((item) =>
-            isSubpage ? (
-              <Link
-                key={item.hash}
-                href={navHref(item.hash)}
-                className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <a
-                key={item.hash}
-                href={item.hash}
-                className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
-              >
-                {item.label}
-              </a>
-            )
+          {isSubpage ? (
+            <Link
+              href={navHref('#values')}
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+            >
+              {nav.about}
+            </Link>
+          ) : (
+            <a
+              href="#values"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+            >
+              {nav.about}
+            </a>
           )}
+
+          {/* Brands Dropdown Menu */}
+          <div
+            className="relative"
+            onMouseEnter={() => setBrandsDropdownOpen(true)}
+            onMouseLeave={() => setBrandsDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setBrandsDropdownOpen((prev) => !prev)}
+              aria-expanded={brandsDropdownOpen}
+              className="inso-nav-link inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-[1rem] cursor-pointer"
+            >
+              <span>{nav.brands}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#11244D]/70 transition-transform duration-200 ${
+                  brandsDropdownOpen ? 'rotate-180 text-[#11244D]' : ''
+                }`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {brandsDropdownOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-20 lg:hidden"
+                    onClick={() => setBrandsDropdownOpen(false)}
+                  />
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-30"
+                  >
+                    <div className="w-76 rounded-2xl bg-white/95 backdrop-blur-xl border border-[var(--inso-border-subtle)] shadow-[0_22px_48px_-14px_rgba(17,36,77,0.22)] p-2">
+                      <div className="space-y-0.5">
+                        {BRAND_MENU_ITEMS.map((item) => {
+                          const content = (
+                            <div className="w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-colors hover:bg-[var(--inso-bg-surface)] group">
+                              <span className="text-[0.875rem] font-semibold text-[#11244D] group-hover:text-[#0A1930] truncate">
+                                {item.name}
+                              </span>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <span
+                                  className={`text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full ${
+                                    item.highlight
+                                      ? 'bg-teal-600/12 text-teal-700'
+                                      : 'bg-slate-100 text-slate-500'
+                                  }`}
+                                >
+                                  {item.badge[lang]}
+                                </span>
+                                {item.external && (
+                                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#11244D] transition-colors" />
+                                )}
+                              </div>
+                            </div>
+                          );
+
+                          if (item.external) {
+                            return (
+                              <a
+                                key={item.id}
+                                href={brandUrl(item)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setBrandsDropdownOpen(false)}
+                              >
+                                {content}
+                              </a>
+                            );
+                          }
+
+                          return (
+                            <Link
+                              key={item.id}
+                              href={brandUrl(item)}
+                              onClick={() => setBrandsDropdownOpen(false)}
+                            >
+                              {content}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+                </>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {isSubpage ? (
+            <Link
+              href={navHref('#news')}
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+            >
+              {nav.news}
+            </Link>
+          ) : (
+            <a
+              href="#news"
+              className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+            >
+              {nav.news}
+            </a>
+          )}
+
+          <Link
+            href={`/career?lang=${lang}`}
+            className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
+          >
+            {nav.career}
+          </Link>
         </nav>
 
         {/* Zone 3: Branded Language Switcher + Primary CTA + Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* Branded Language Switcher matching site's pharma aesthetic */}
+          {/* Branded Language Switcher */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setLangDropdownOpen((prev) => !prev)}
+              onClick={() => {
+                setLangDropdownOpen((prev) => !prev);
+                setBrandsDropdownOpen(false);
+              }}
               aria-expanded={langDropdownOpen}
               aria-label="Select language"
               className="inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-white/60 hover:bg-white/90 backdrop-blur-md border border-[var(--inso-border-subtle)] hover:border-[var(--inso-primary)]/40 transition-all cursor-pointer shadow-2xs group"
@@ -285,14 +466,14 @@ export default function InsoHeader({
                   })}
                 </div>
 
-                {/* Primary Navigation List (4 Main Menu Items: О нас, Бренды, Новости, Карьера) */}
-                <nav aria-label="Mobile Navigation" className="space-y-2.5">
+                {/* Primary Navigation List */}
+                <nav aria-label="Mobile Navigation" className="space-y-3">
                   <div className="grid grid-cols-2 gap-2">
-                    {navItems.map((navItem) =>
-                      isSubpage ? (
+                    {mobileMainLinks.map((navItem) =>
+                      navItem.isRoute ? (
                         <Link
-                          key={navItem.hash}
-                          href={navHref(navItem.hash)}
+                          key={navItem.href}
+                          href={navItem.href}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center justify-between px-3.5 py-3 rounded-xl border border-slate-200/80 bg-white hover:border-[var(--inso-primary)]/40 text-xs sm:text-sm font-bold text-slate-900 transition-colors"
                         >
@@ -301,8 +482,8 @@ export default function InsoHeader({
                         </Link>
                       ) : (
                         <a
-                          key={navItem.hash}
-                          href={navItem.hash}
+                          key={navItem.href}
+                          href={navItem.href}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center justify-between px-3.5 py-3 rounded-xl border border-slate-200/80 bg-white hover:border-[var(--inso-primary)]/40 text-xs sm:text-sm font-bold text-slate-900 transition-colors"
                         >
@@ -311,6 +492,42 @@ export default function InsoHeader({
                         </a>
                       )
                     )}
+                  </div>
+
+                  {/* Mobile Quick Brand Links */}
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400 px-1">
+                      {nav.brands}
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {BRAND_MENU_ITEMS.map((item) =>
+                        item.external ? (
+                          <a
+                            key={item.id}
+                            href={brandUrl(item)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-[#11244D]"
+                          >
+                            <span className="truncate">{item.name}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.id}
+                            href={brandUrl(item)}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-[#11244D]"
+                          >
+                            <span className="truncate">{item.name}</span>
+                            <span className="text-[0.625rem] text-teal-700 font-semibold shrink-0">
+                              {item.highlight ? item.badge[lang] : ''}
+                            </span>
+                          </Link>
+                        )
+                      )}
+                    </div>
                   </div>
                 </nav>
 
