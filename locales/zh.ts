@@ -29,8 +29,8 @@ export const zh: Dictionary = {
   },
   hero: {
     sinceBadge: 'INSO Group · 始于2017年',
-    heroHeadline: '助力优质医药产品',
-    heroHeadlineAccent: '深耕乌兹别克斯坦市场',
+    heroHeadline: '以优质创新的医药产品',
+    heroHeadlineAccent: '守护我国人民的健康',
     heroDescription:
       '提供从注册审批、合规准入、专业学术推广到覆盖全国的医院及药房终端分销全流程服务。',
     heroPartnerBtn: '洽谈商务合作',

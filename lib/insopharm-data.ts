@@ -422,28 +422,28 @@ export const CORE_VALUES: CoreValueItem[] = [
     number: '01',
     isFoundation: true,
     title: {
-      ru: 'Верность принципам',
+      ru: 'Честность',
       uz: 'Halollik',
-      en: 'Integrity',
-      zh: '坚守原则',
+      en: 'Honesty',
+      zh: '诚信正直',
     },
     summary: {
-      ru: 'Ставим качество, безопасность и этику выше скорости и прибыли.',
-      uz: 'Tezlik yoki foyda uchun sifat, xavfsizlik va axloqiy tamoyillardan heç qaçon voz keçmaymiz.',
-      en: 'We never compromise on quality, safety or ethics for the sake of speed or profit.',
-      zh: '绝不因追求速度或利润而妥协药品质量、患者安全与职业道德底线。',
+      ru: 'Мы честны в отношениях с сотрудниками, партнёрами, клиентами и пациентами.',
+      uz: 'Xodimlar, hamkorlar, mijozlar va bemorlar bilan munosabatlarda halolmiz.',
+      en: 'We are honest in our relationships with employees, partners, clients, and patients.',
+      zh: '我们在与员工、合作伙伴、客户及患者的每一次合作中均秉持诚实守信。',
     },
     keywords: {
-      ru: 'КАЧЕСТВО · БЕЗОПАСНОСТЬ · ЭТИКА',
-      uz: 'SIFAT · XAVFSIZLIK · AXLOQ',
-      en: 'QUALITY · SAFETY · ETHICS',
-      zh: '质量 · 安全 · 伦理',
+      ru: 'ЧЕСТНОСТЬ · ОТКРЫТОСТЬ · ЭТИКА',
+      uz: 'HALOLLIK · OCHIQLIK · AXLOQ',
+      en: 'HONESTY · TRANSPARENCY · ETHICS',
+      zh: '诚实 · 透明 · 伦理',
     },
     description: {
-      ru: 'Ставим качество, безопасность и этику выше скорости и прибыли.',
-      uz: 'Tezlik yoki foyda uchun sifat, xavfsizlik va axloqiy tamoyillardan heç qaçon voz keçmaymiz.',
-      en: 'We never compromise on quality, safety or ethics for the sake of speed or profit.',
-      zh: '始终把质量、安全与职业操守置于速度与短期利润之上。',
+      ru: 'Мы честны в отношениях с сотрудниками, партнёрами, клиентами и пациентами.',
+      uz: 'Xodimlar, hamkorlar, mijozlar va bemorlar bilan munosabatlarda halolmiz.',
+      en: 'We are honest in our relationships with employees, partners, clients, and patients.',
+      zh: '我们在与员工、合作伙伴、客户及患者的每一次合作中均秉持诚实守信。',
     },
     weDo: {
       ru: [
@@ -556,10 +556,10 @@ export const CORE_VALUES: CoreValueItem[] = [
       zh: '可靠担当',
     },
     summary: {
-      ru: 'Держим слово и берём на себя полную ответственность за результат.',
-      uz: 'Sözimizda turamiz va natija uçun töliq javobgarlikni öz zimmamizga olamiz.',
-      en: 'We keep our word and take full responsibility for the outcome.',
-      zh: '言出必行，对既定目标与最终成果承担全部责任。',
+      ru: 'Держим слово и бережём доверие, чтобы обеспечить качественный результат.',
+      uz: 'Sifatli natijaga erişiş uçun sözimizda turamiz va işonçni asraymiz.',
+      en: 'We keep our word and protect trust to deliver quality results.',
+      zh: '信守承诺并珍惜信任，以确保交付高质量成果。',
     },
     keywords: {
       ru: 'ОБЯЗАТЕЛЬНОСТЬ · ОТВЕТСТВЕННОСТЬ',
@@ -568,10 +568,10 @@ export const CORE_VALUES: CoreValueItem[] = [
       zh: '信守承诺 · 全责担当',
     },
     description: {
-      ru: 'Держим слово и берём на себя полную ответственность за результат.',
-      uz: 'Sözimizda turamiz va natija uçun töliq javobgarlikni öz zimmamizga olamiz.',
-      en: 'We keep our word and take full responsibility for the outcome.',
-      zh: '信守每一项承诺，并对结果全权负责到底。',
+      ru: 'Держим слово и бережём доверие, чтобы обеспечить качественный результат.',
+      uz: 'Sifatli natijaga erişiş uçun sözimizda turamiz va işonçni asraymiz.',
+      en: 'We keep our word and protect trust to deliver quality results.',
+      zh: '信守承诺并珍惜信任，以确保交付高质量成果。',
     },
     weDo: {
       ru: [
@@ -2493,9 +2493,9 @@ export const FAQ_ITEMS: FAQItem[] = [
       en: 'What core values guide partner relations and workplace culture at INSO Group?',
     },
     answer: {
-      ru: 'Шесть ценностей холдинга: «Верность принципам», «Уважение», «Надёжность», «Смелость», «Целеустремлённость» и «Инновации». Качество, безопасность препаратов и этика всегда важнее скорости или краткосрочной прибыли.',
-      uz: 'Xoldingning oltita qadriyati: «Halollik», «Hurmat», «Işonç», «Jasorat», «Maqsadga intiliş» va «Innovatsiya». Sifat, xavfsizlik va axloqiy tamoyillar tezlik yoki foydadan doimo ustun.',
-      en: 'INSO Group’s six core values are: Integrity, Respect, Reliability, Courage, Purpose, and Innovation. Quality, patient safety, and ethics always come before speed or profit.',
+      ru: 'Шесть ценностей холдинга: «Честность», «Уважение», «Надёжность», «Смелость», «Целеустремлённость» и «Инновации». Мы честны в отношениях с сотрудниками, партнёрами, клиентами и пациентами, держим слово и отвечаем за результат.',
+      uz: 'Xoldingning oltita qadriyati: «Halollik», «Hurmat», «Işonç», «Jasorat», «Maqsadga intiliş» va «Innovatsiya». Xodimlar, hamkorlar va bemorlar bilan munosabatlarda halollik hamda sifatli natija doimo birinchi oʻrinda.',
+      en: 'INSO Group’s six core values are: Honesty, Respect, Reliability, Courage, Purpose, and Innovation. We are honest with employees, partners, clients, and patients, keep our word, and deliver quality results.',
     },
   },
 ];

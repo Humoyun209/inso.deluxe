@@ -29,8 +29,8 @@ export const en: Dictionary = {
   },
   hero: {
     sinceBadge: 'INSO Group · Since 2017',
-    heroHeadline: 'Bringing medicines',
-    heroHeadlineAccent: 'to the Uzbek market',
+    heroHeadline: 'Preserving the health of our nation',
+    heroHeadlineAccent: 'with high-quality and innovative products',
     heroDescription:
       'We support registration, promotion and delivery to pharmacies and clinics across Uzbekistan.',
     heroPartnerBtn: 'Discuss a partnership',

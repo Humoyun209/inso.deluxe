@@ -29,8 +29,8 @@ export const ru: Dictionary = {
   },
   hero: {
     sinceBadge: 'INSO Group · С 2017 года',
-    heroHeadline: 'Помогаем вывести препараты',
-    heroHeadlineAccent: 'на рынок Узбекистана',
+    heroHeadline: 'Сохранение здоровья нашего народа',
+    heroHeadlineAccent: 'с помощью качественной и инновационной продукции',
     heroDescription:
       'Сопровождаем регистрацию, продвижение и поставки в аптеки и клиники по всей стране.',
     heroPartnerBtn: 'Обсудить сотрудничество',

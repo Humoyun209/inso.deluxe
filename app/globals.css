@@ -527,11 +527,11 @@ nextjs-portal,
 }
 .hero-eyebrow::before { content: ''; height: 1px; width: 2rem; background: currentColor; }
 .hero-headline {
-  max-width: 23ch;
+  max-width: 28ch;
   font-family: Georgia, serif !important;
   font-style: italic !important;
   font-weight: 400 !important;
-  font-size: clamp(2.2rem, 3.8vw, 3.875rem);
+  font-size: clamp(1.85rem, 3.1vw, 3.25rem);
   line-height: 1.06;
   letter-spacing: -.03em;
   color: var(--inso-accent-italic);

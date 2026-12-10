@@ -29,8 +29,8 @@ export const uz: Dictionary = {
   },
   hero: {
     sinceBadge: 'INSO Group · 2017-yildan beri',
-    heroHeadline: 'Dori vositalarini',
-    heroHeadlineAccent: 'Oʻzbekiston bozoriga olib chiqamiz',
+    heroHeadline: 'Sifatli va innovatsion mahsulotlar bilan',
+    heroHeadlineAccent: 'xalqimizni salomatligini saqlash',
     heroDescription:
       'Roʻyxatdan oʻtkazish, targʻib qilish va butun mamlakat boʻylab dorixona hamda klinikalarga yetkazib berishda koʻmaklashamiz.',
     heroPartnerBtn: 'Hamkorlikni muhokama qilish',

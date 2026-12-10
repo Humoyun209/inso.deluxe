@@ -7,7 +7,7 @@ import { getDictionary } from '@/locales';
 
 const CULTURE_MEDIA = [
   {
-    // 01 · Верность принципам / Halollik / Integrity
+    // 01 · Честность / Halollik / Honesty
     src: '/assets/photos/team-specialists-women.jpg',
     objectPosition: 'object-[50%_20%]',
   },
@@ -138,8 +138,8 @@ export default function InsoValues({ lang }: { lang: Language }) {
             </div>
           </div>
 
-          {/* Right: Interactive 6 Corporate Values Accordion */}
-          <div className="lg:col-span-6 lg:min-h-[450px] flex flex-col justify-center">
+          {/* Right: 6 Corporate Values List (All Open) */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
             <div className="divide-y divide-[var(--inso-border-subtle)]">
               {CORE_VALUES.map((val, idx) => {
                 const active = idx === activeIndex;
@@ -148,14 +148,14 @@ export default function InsoValues({ lang }: { lang: Language }) {
                     key={val.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    aria-expanded={active}
-                    className="w-full text-left py-3 sm:py-3.5 group cursor-pointer"
+                    aria-pressed={active}
+                    className="w-full text-left py-2.5 sm:py-3 group cursor-pointer"
                   >
                     <div
                       className={`pl-4 sm:pl-5 border-l-[3px] transition-colors duration-200 ${
                         active
                           ? 'border-[var(--inso-primary)]'
-                          : 'border-transparent group-hover:border-slate-300'
+                          : 'border-slate-200/80 group-hover:border-slate-300'
                       }`}
                     >
                       <div className="flex items-baseline gap-3.5 min-w-0">
@@ -169,27 +169,23 @@ export default function InsoValues({ lang }: { lang: Language }) {
                           {val.number}
                         </span>
                         <span
-                          className={`font-serif italic text-lg sm:text-[1.3125rem] tracking-tight transition-colors duration-200 ${
+                          className={`font-serif italic text-lg sm:text-[1.25rem] tracking-tight transition-colors duration-200 ${
                             active
                               ? 'text-[var(--inso-accent-italic)] font-normal'
-                              : 'text-slate-500 group-hover:text-slate-800 font-normal'
+                              : 'text-slate-700 group-hover:text-[#132342] font-normal'
                           }`}
                         >
                           {val.title[lang] || val.title.en}
                         </span>
                       </div>
 
-                      <div
-                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-                          active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      <p
+                        className={`pl-7 pt-1 text-xs sm:text-[0.875rem] leading-relaxed font-normal max-w-lg transition-colors duration-200 ${
+                          active ? 'text-slate-700' : 'text-slate-500 group-hover:text-slate-600'
                         }`}
                       >
-                        <div className="overflow-hidden">
-                          <p className="pl-7 pt-1.5 text-sm text-slate-600 leading-relaxed font-normal max-w-md">
-                            {val.description[lang] || val.description.en}
-                          </p>
-                        </div>
-                      </div>
+                        {val.description[lang] || val.description.en}
+                      </p>
                     </div>
                   </button>
                 );
