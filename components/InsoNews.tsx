@@ -115,10 +115,10 @@ export const INSO_NEWS: NewsItem[] = [
       zh: '与12家欧洲知名制药厂商正式签署独家直接分销战略合作协议',
     },
     summary: {
-      ru: 'Холдинг расширяет терапевтический портфель в направлениях кардиологии, онкологии и неврологии с поставками в 13 регионов страны.',
-      uz: 'Xolding kardiologiya, onkologiya va nevrologiya yoʻnalishlaridagi dori portfelini kengaytirib, 13 ta hududga taʼminotni boshlaydi.',
-      en: 'The holding expands its therapeutic portfolio across cardiology, oncology, and neurology, establishing supply lines across all 13 regions of Uzbekistan.',
-      zh: '集团进一步扩充心血管、肿瘤及神经内科领域优质药品管线，覆盖乌兹别克斯坦全境13个大区的终端供应。',
+      ru: 'Холдинг расширяет терапевтический портфель в направлениях кардиологии, онкологии и неврологии с поставками в 14 регионов страны.',
+      uz: 'Xolding kardiologiya, onkologiya va nevrologiya yoʻnalishlaridagi dori portfelini kengaytirib, 14 ta hududga taʼminotni boshlaydi.',
+      en: 'The holding expands its therapeutic portfolio across cardiology, oncology, and neurology, establishing supply lines across all 14 regions of Uzbekistan.',
+      zh: '集团进一步扩充心血管、肿瘤及神经内科领域优质药品管线，覆盖乌兹别克斯坦全境14个大区的终端供应。',
     },
     paragraphs: {
       ru: [

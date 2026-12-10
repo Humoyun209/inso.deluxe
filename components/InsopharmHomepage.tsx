@@ -184,15 +184,15 @@ const INSO_MILESTONES: MilestoneItem[] = [
   {
     year: '2021',
     title: {
-      ru: '13 регионов Узбекистана',
-      uz: '13 ta hududiy vakolatxona',
-      en: '13 Regional Offices',
-      zh: '进驻乌兹别克斯坦13个大区',
+      ru: '14 регионов Узбекистана',
+      uz: '14 ta hududiy vakolatxona',
+      en: '14 Regional Offices',
+      zh: '进驻乌兹别克斯坦14个大区',
     },
     desc: {
       ru: 'Формирование собственной сети медицинских представителей во всех вилоятах страны и регулярные поставки в аптеки.',
       uz: 'Respublikaning barcha hududlarida tibbiy vakillar jamoalari va dorixonalar bilan muntazam taʼminot yoʻlga qoʻyildi.',
-      en: 'Proprietary field medical rep teams deployed across all 13 regions with direct pharmacy fulfillment.',
+      en: 'Proprietary field medical rep teams deployed across all 14 regions with direct pharmacy fulfillment.',
       zh: '在全国所有行政区域设立专职医药学术推广团队与办事处，实现向终端连锁药房的定期直供。',
     },
   },

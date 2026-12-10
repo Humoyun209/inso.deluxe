@@ -52,7 +52,7 @@ export const en: Dictionary = {
     badge: '04 · INFRASTRUCTURE & LOGISTICS',
     title: 'Full-Cycle Operations at INSO Group',
     subtitle:
-      'Class-A warehouse complex, validated cold chain, and 13 branches for direct nationwide supply.',
+      'Class-A warehouse complex, validated cold chain, and 14 branches for direct nationwide supply.',
     photoCaption: 'Central Logistics Complex in Tashkent, Class A Facility',
     fleetCaption: 'Cold-Chain Fleet +2…+8 °C',
     aisleCaption: 'Class-A Racking Storage',
@@ -62,7 +62,7 @@ export const en: Dictionary = {
     metric1Label: 'Class-A warehouse complex in Tashkent',
     metric2Val: '+2…+8 °C',
     metric2Label: 'Validated cold chain',
-    metric3Val: '13 regions',
+    metric3Val: '14 regions',
     metric3Label: 'Proprietary branches and fulfillment hubs',
     metric4Val: '12–24 h',
     metric4Label: 'Dispatch SLA to pharmacies and clinics',
@@ -73,7 +73,7 @@ export const en: Dictionary = {
     licenseAction: 'Request licence package',
     deliveryTitle: 'Medical Promotion & Logistics Across Uzbekistan',
     deliveryDesc:
-      'Dedicated medical representatives across 13 regions working with physicians and clinics, backed by a Class-A warehouse, +2…+8 °C cold chain, and 12–24 h dispatch.',
+      'Dedicated medical representatives across 14 regions working with physicians and clinics, backed by a Class-A warehouse, +2…+8 °C cold chain, and 12–24 h dispatch.',
     deliveryCities:
       'Tashkent, Samarkand, Fergana, Bukhara, Andijan, Namangan, and all provinces.',
     deliveryAction: 'Regional supply terms',
@@ -176,7 +176,7 @@ export const en: Dictionary = {
     titleMain: 'A Team Built on',
     titleAccent: 'Merit, Facts, and Growth',
     subtitle:
-      'Since 2017, we have brought together specialists across Tashkent and 13 regions of Uzbekistan. Our 2029 goal is to become the pharmaceutical employer of choice in Central Asia.',
+      'Since 2017, we have brought together specialists across Tashkent and 14 regions of Uzbekistan. Our 2029 goal is to become the pharmaceutical employer of choice in Central Asia.',
     ctaTitle: 'Join Our Growing Team',
     ctaDesc:
       'Open roles across our Tashkent headquarters, central GDP logistics complex, and regional offices.',
@@ -201,7 +201,7 @@ export const en: Dictionary = {
         id: 'promo',
         title: 'Medical Promotion & KAM',
         subbrand: 'INOM · Health Biotech · LPS',
-        location: 'Tashkent & 13 Regions',
+        location: 'Tashkent & 14 Regions',
       },
       {
         id: 'logistics',

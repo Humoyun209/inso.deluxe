@@ -28,10 +28,10 @@ export const COMPREHENSIVE_FAQ: FAQItemData[] = [
       zh: '乌兹别克斯坦各区域的供货配送时效与规则如何？',
     },
     answer: {
-      ru: 'Собственная сеть из 13 региональных филиалов и распределительных хабов обеспечивает регулярное снабжение аптек и медицинских учреждений во всех вилоятах страны. Стандартный регламент отгрузки и доставки составляет от 12 до 24 часов с момента подтверждения заявки. В Ташкенте и Ташкентской области действует экспресс-доставка день в день.',
-      uz: 'Respublikaning barcha viloyatlarida joylashgan 13 ta shaxsiy hududiy filial va taqsimlash markazlari dorixona hamda klinikalarni muntazam taʼminlaydi. Buyurtma tasdiqlangach, standart yetkazib berish muddati 12–24 soatni tashkil etadi. Toshkent shahri va viloyatida buyurtma berilgan kunning oʻzidayoq yetkaziladi.',
-      en: 'Our proprietary network of 13 regional hubs ensures consistent replenishment for pharmacies and hospitals in all provinces. Standard dispatch-to-delivery protocol is 12 to 24 hours from order confirmation. Same-day express fulfillment is available throughout Tashkent and the surrounding metropolitan region.',
-      zh: '我们在全国设立了13个自有区域分公司与现代物流枢纽，保障各省市医院及连锁药房的稳定供给。常规订单在确认后12至24小时内即可送达终端。在塔什干市及塔什干州，支持当日极速配发。',
+      ru: 'Собственная сеть из 14 региональных филиалов и распределительных хабов обеспечивает регулярное снабжение аптек и медицинских учреждений во всех вилоятах страны. Стандартный регламент отгрузки и доставки составляет от 12 до 24 часов с момента подтверждения заявки. В Ташкенте и Ташкентской области действует экспресс-доставка день в день.',
+      uz: 'Respublikaning barcha viloyatlarida joylashgan 14 ta shaxsiy hududiy filial va taqsimlash markazlari dorixona hamda klinikalarni muntazam taʼminlaydi. Buyurtma tasdiqlangach, standart yetkazib berish muddati 12–24 soatni tashkil etadi. Toshkent shahri va viloyatida buyurtma berilgan kunning oʻzidayoq yetkaziladi.',
+      en: 'Our proprietary network of 14 regional hubs ensures consistent replenishment for pharmacies and hospitals in all provinces. Standard dispatch-to-delivery protocol is 12 to 24 hours from order confirmation. Same-day express fulfillment is available throughout Tashkent and the surrounding metropolitan region.',
+      zh: '我们在全国设立了14个自有区域分公司与现代物流枢纽，保障各省市医院及连锁药房的稳定供给。常规订单在确认后12至24小时内即可送达终端。在塔什干市及塔什干州，支持当日极速配发。',
     },
     topic: 'distribution',
     actionText: {

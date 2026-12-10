@@ -52,7 +52,7 @@ export const uz: Dictionary = {
     badge: '04 · INFRATUZILMA VA LOGISTIKA',
     title: 'INSO Groupning toʻliq ish sikli',
     subtitle:
-      '«A» toifali shaxsiy ombor, sovuqlik zanjiri va mamlakat bo‘ylab 13 ta hududiy filial.',
+      '«A» toifali shaxsiy ombor, sovuqlik zanjiri va mamlakat bo‘ylab 14 ta hududiy filial.',
     photoCaption: 'Toshkentdagi markaziy logistika majmuasi, «A» toifasi',
     fleetCaption: 'Avtopark +2…+8 °C',
     aisleCaption: 'Saqlash · «A» toifa',
@@ -62,7 +62,7 @@ export const uz: Dictionary = {
     metric1Label: 'Toshkentdagi «A» toifali ombor majmuasi',
     metric2Val: '+2…+8 °C',
     metric2Label: 'Validatsiyalangan sovuqlik zanjiri',
-    metric3Val: '13 hudud',
+    metric3Val: '14 hudud',
     metric3Label: 'Shaxsiy filiallar va taqsimlash markazlari',
     metric4Val: '12–24 soat',
     metric4Label: 'Dorixona va klinikalarga yetkazib berish',
@@ -73,7 +73,7 @@ export const uz: Dictionary = {
     licenseAction: 'Litsenziya toʻplamini soʻrash',
     deliveryTitle: 'Butun Oʻzbekiston boʻylab promotsiya va logistika',
     deliveryDesc:
-      '13 ta hududda tibbiy vakillar orqali shifokorlar va klinikalar bilan tizimli hamkorlik, «A» toifali ombor, +2…+8 °C sovuqlik zanjiri va 12–24 soatda yetkazib berish.',
+      '14 ta hududda tibbiy vakillar orqali shifokorlar va klinikalar bilan tizimli hamkorlik, «A» toifali ombor, +2…+8 °C sovuqlik zanjiri va 12–24 soatda yetkazib berish.',
     deliveryCities:
       'Toshkent, Samarqand, Fargʻona, Buxoro, Andijon, Namangan va barcha viloyatlar.',
     deliveryAction: 'Yetkazib berish shartlari',
@@ -176,7 +176,7 @@ export const uz: Dictionary = {
     titleMain: 'Natija va dalillar asosida',
     titleAccent: 'oʻsadigan jamoa',
     subtitle:
-      '2017-yildan buyon Toshkent va Oʻzbekistonning 13 ta hududida kuchli mutaxassislarni birlashtiramiz. 2029-yilgacha maqsadimiz — Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish beruvchiga aylanish.',
+      '2017-yildan buyon Toshkent va Oʻzbekistonning 14 ta hududida kuchli mutaxassislarni birlashtiramiz. 2029-yilgacha maqsadimiz — Markaziy Osiyo farmatsevtika sohasidagi eng yaxshi ish beruvchiga aylanish.',
     ctaTitle: 'Jamoamizga qoʻshiling',
     ctaDesc:
       'Toshkentdagi bosh ofis, markaziy GDP-majmua va hududiy vakolatxonalarda boʻsh ish oʻrinlari ochiq.',
@@ -201,7 +201,7 @@ export const uz: Dictionary = {
         id: 'promo',
         title: 'Tibbiy targʻibot va KAM',
         subbrand: 'INOM · Health Biotech · LPS',
-        location: 'Toshkent va 13 viloyat',
+        location: 'Toshkent va 14 hudud',
       },
       {
         id: 'logistics',

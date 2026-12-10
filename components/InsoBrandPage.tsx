@@ -62,10 +62,10 @@ const BRAND_PROFILES: Record<InternalBrandSlug, BrandEditorialProfile> = {
       zh: '面向日常门诊与临床治疗的零售及医疗制剂组合',
     },
     overviewBody: {
-      ru: 'INSO Inom формирует портфель востребованных рецептурных (Rx), безрецептурных (OTC) препаратов и нутрицевтиков. Фокус подразделения — гепатология, гастроэнтерология, терапия и амбулаторная практика с промоцией через собственные медицинские команды в 13 регионах Узбекистана.',
-      uz: 'INSO Inom talabgir retseptli (Rx), retseptsiz (OTC) dori vositalari hamda nutritsevtiklar portfelini shakllantirmoqda. Yoʻnalish gepatologiya, gastroenterologiya, terapiya va Oʻzbekistonning 13 ta hududida tizimli tibbiy targʻibotga qaratilgan.',
-      en: 'INSO Inom is building a portfolio of high-demand Rx, OTC, and nutraceutical products across hepatology, gastroenterology, therapy, and outpatient care, backed by proprietary medical representative teams across all 13 regions of Uzbekistan.',
-      zh: 'INSO Inom 正在构建涵盖处方药（Rx）、非处方药（OTC）与膳食营养素的临床组合，聚焦肝病、消化与日常门诊领域，并依托全国13个大区团队开展学术推广。',
+      ru: 'INSO Inom формирует портфель востребованных рецептурных (Rx), безрецептурных (OTC) препаратов и нутрицевтиков. Фокус подразделения — гепатология, гастроэнтерология, терапия и амбулаторная практика с промоцией через собственные медицинские команды в 14 регионах Узбекистана.',
+      uz: 'INSO Inom talabgir retseptli (Rx), retseptsiz (OTC) dori vositalari hamda nutritsevtiklar portfelini shakllantirmoqda. Yoʻnalish gepatologiya, gastroenterologiya, terapiya va Oʻzbekistonning 14 ta hududida tizimli tibbiy targʻibotga qaratilgan.',
+      en: 'INSO Inom is building a portfolio of high-demand Rx, OTC, and nutraceutical products across hepatology, gastroenterology, therapy, and outpatient care, backed by proprietary medical representative teams across all 14 regions of Uzbekistan.',
+      zh: 'INSO Inom 正在构建涵盖处方药（Rx）、非处方药（OTC）与膳食营养素的临床组合，聚焦肝病、消化与日常门诊领域，并依托全国14个大区团队开展学术推广。',
     },
     highlights: [
       {
@@ -78,7 +78,7 @@ const BRAND_PROFILES: Record<InternalBrandSlug, BrandEditorialProfile> = {
       },
       {
         label: { ru: 'Охват', uz: 'Qamrov', en: 'Coverage', zh: '市场覆盖' },
-        value: { ru: 'Ташкент и 13 регионов', uz: 'Toshkent va 13 hudud', en: 'Tashkent & 13 regions', zh: '塔什干及全国13区' },
+        value: { ru: 'Ташкент и 14 регионов', uz: 'Toshkent va 14 hudud', en: 'Tashkent & 14 regions', zh: '塔什干及全国14区' },
       },
     ],
     partnerEmail: 'sales@inso.uz',

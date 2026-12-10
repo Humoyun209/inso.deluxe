@@ -52,7 +52,7 @@ export const zh: Dictionary = {
     badge: '04 · 基础设施与仓储物流',
     title: 'INSO Group 全链条医药运营体系',
     subtitle:
-      '自建甲级医药仓储、全程冷链温控与覆盖全国的13个区域枢纽直供网络。',
+      '自建甲级医药仓储、全程冷链温控与覆盖全国的14个区域枢纽直供网络。',
     photoCaption: '位于塔什干的中央甲级医药仓储物流综合体',
     fleetCaption: '冷链车队 +2…+8 °C',
     aisleCaption: '甲级高架立体库区',
@@ -62,7 +62,7 @@ export const zh: Dictionary = {
     metric1Label: '塔什干甲级现代化仓储综合体',
     metric2Val: '+2…+8 °C',
     metric2Label: '全程验证冷链温控体系',
-    metric3Val: '13个区域',
+    metric3Val: '14个区域',
     metric3Label: '自营分公司与区域分拨中心',
     metric4Val: '12–24小时',
     metric4Label: '药房与医疗机构标准配送时效',
@@ -73,7 +73,7 @@ export const zh: Dictionary = {
     licenseAction: '申请完整资质文件包',
     deliveryTitle: '覆盖乌兹别克斯坦全境的医学推广与冷链物流',
     deliveryDesc:
-      '覆盖全国13个大区的学术代表团队对接医生与医院，依托甲级医药仓储、+2…+8 °C全程冷链体系实现12–24小时高效配送。',
+      '覆盖全国14个大区的学术代表团队对接医生与医院，依托甲级医药仓储、+2…+8 °C全程冷链体系实现12–24小时高效配送。',
     deliveryCities:
       '塔什干、撒马尔罕、费尔干纳、布哈拉、安集延、纳曼干及乌兹别克斯坦全部行政区。',
     deliveryAction: '区域供货合作细则',
@@ -176,7 +176,7 @@ export const zh: Dictionary = {
     titleMain: '以实干与事实为准则的',
     titleAccent: '成长型医药团队',
     subtitle:
-      '自2017年以来，我们在塔什干总部及乌兹别克斯坦13个行政大区持续汇聚专业医药人才。2029年的目标是成为中亚医药行业最具吸引力的雇主品牌。',
+      '自2017年以来，我们在塔什干总部及乌兹别克斯坦14个行政大区持续汇聚专业医药人才。2029年的目标是成为中亚医药行业最具吸引力的雇主品牌。',
     ctaTitle: '加入我们的成长团队',
     ctaDesc: '塔什干总部、中央GDP物流园区及各区域办事处常年开放核心专业岗位。',
     ctaButton: '向HR部门投递简历',
@@ -200,7 +200,7 @@ export const zh: Dictionary = {
         id: 'promo',
         title: '医学学术推广与大客户管理 (KAM)',
         subbrand: 'INOM · Health Biotech · LPS',
-        location: '塔什干及全国13个大区',
+        location: '塔什干及全国14个大区',
       },
       {
         id: 'logistics',

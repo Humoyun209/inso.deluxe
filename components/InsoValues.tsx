@@ -49,18 +49,18 @@ export default function InsoValues({ lang }: { lang: Language }) {
     <section
       id="values"
       aria-labelledby="values-title"
-      className="scroll-mt-20 py-8 sm:py-10 lg:py-[clamp(1.75rem,3.5svh,3rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-[#132342]"
+      className="scroll-mt-20 py-7 sm:py-9 lg:py-[clamp(1.5rem,3svh,2.5rem)] lg:min-h-[min(calc(100svh-5rem),54rem)] lg:flex lg:flex-col lg:justify-center text-[#132342]"
     >
-      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9 lg:space-y-[clamp(1.75rem,3.4svh,2.75rem)]">
+      <div className="max-w-[85rem] w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6 lg:space-y-[clamp(1.25rem,2.4svh,2rem)]">
         {/* Editorial Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end">
-          <div className="lg:col-span-6 space-y-2">
-            <div className="hero-eyebrow !mb-2 text-xs font-semibold text-[#132342]/75 uppercase tracking-[0.16em]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
+          <div className="lg:col-span-6 space-y-1.5">
+            <div className="hero-eyebrow !mb-1.5 text-xs font-semibold text-[#132342]/75 uppercase tracking-[0.16em]">
               <span>{copy.valuesBadge}</span>
             </div>
             <h2
               id="values-title"
-              className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.5rem] font-normal tracking-tight leading-[1.1] font-serif italic text-[var(--inso-accent-italic)]"
+              className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.25rem] font-normal tracking-tight leading-[1.1] font-serif italic text-[var(--inso-accent-italic)]"
             >
               <em className="font-serif italic font-normal text-[var(--inso-accent-italic)]">
                 {copy.valuesMain} {copy.valuesAccent}
@@ -68,7 +68,7 @@ export default function InsoValues({ lang }: { lang: Language }) {
             </h2>
           </div>
 
-          <p className="lg:col-span-6 text-sm sm:text-[0.9375rem] xl:text-base text-slate-600 font-normal leading-relaxed max-w-xl lg:pb-1">
+          <p className="lg:col-span-6 text-xs sm:text-sm xl:text-[0.9375rem] text-slate-600 font-normal leading-relaxed max-w-xl lg:pb-0.5">
             {copy.valuesDesc}
           </p>
         </div>
@@ -149,18 +149,18 @@ export default function InsoValues({ lang }: { lang: Language }) {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-pressed={active}
-                    className="w-full text-left py-2.5 sm:py-3 group cursor-pointer"
+                    className="w-full text-left py-1.5 sm:py-2 group cursor-pointer"
                   >
                     <div
-                      className={`pl-4 sm:pl-5 border-l-[3px] transition-colors duration-200 ${
+                      className={`pl-3.5 sm:pl-4 border-l-[3px] transition-colors duration-200 ${
                         active
                           ? 'border-[var(--inso-primary)]'
                           : 'border-slate-200/80 group-hover:border-slate-300'
                       }`}
                     >
-                      <div className="flex items-baseline gap-3.5 min-w-0">
+                      <div className="flex items-baseline gap-2.5 min-w-0">
                         <span
-                          className={`text-xs font-semibold tabular-nums transition-colors duration-200 shrink-0 ${
+                          className={`text-[0.6875rem] font-semibold tabular-nums transition-colors duration-200 shrink-0 ${
                             active
                               ? 'text-[var(--inso-primary)]'
                               : 'text-slate-400 group-hover:text-slate-600'
@@ -169,7 +169,7 @@ export default function InsoValues({ lang }: { lang: Language }) {
                           {val.number}
                         </span>
                         <span
-                          className={`font-serif italic text-lg sm:text-[1.25rem] tracking-tight transition-colors duration-200 ${
+                          className={`font-serif italic text-base sm:text-[1.0625rem] leading-snug tracking-tight transition-colors duration-200 ${
                             active
                               ? 'text-[var(--inso-accent-italic)] font-normal'
                               : 'text-slate-700 group-hover:text-[#132342] font-normal'
@@ -180,7 +180,7 @@ export default function InsoValues({ lang }: { lang: Language }) {
                       </div>
 
                       <p
-                        className={`pl-7 pt-1 text-xs sm:text-[0.875rem] leading-relaxed font-normal max-w-lg transition-colors duration-200 ${
+                        className={`pl-6 pt-0.5 text-xs sm:text-[0.8125rem] leading-snug font-normal max-w-xl transition-colors duration-200 ${
                           active ? 'text-slate-700' : 'text-slate-500 group-hover:text-slate-600'
                         }`}
                       >

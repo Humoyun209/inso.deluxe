@@ -366,9 +366,9 @@ export const SUBBRANDS: SubbrandItem[] = [
     },
     directionType: 'distribution',
     description: {
-      ru: 'Дистрибуция по прямым контрактам с зарубежными производителями: склад 10 000 м² по стандартам GDP, рефрижераторный автопарк, 13 региональных офисов и регистрация препаратов под ключ.',
-      uz: 'Xorijiy ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar asosida distribyutsiya: GDP standartlariga mos 10 000 m² ombor, refrijerator avtoparki, 13 ta hududiy ofis va preparatlarni roʻyxatdan oʻtkazish xizmati.',
-      en: 'Distribution under direct contracts with foreign manufacturers: a 10,000 m² GDP-compliant warehouse, a refrigerated fleet, 13 regional offices and turnkey product registration.',
+      ru: 'Дистрибуция по прямым контрактам с зарубежными производителями: склад 10 000 м² по стандартам GDP, рефрижераторный автопарк, 14 региональных офисов и регистрация препаратов под ключ.',
+      uz: 'Xorijiy ishlab chiqaruvchilar bilan toʻgʻridan-toʻgʻri shartnomalar asosida distribyutsiya: GDP standartlariga mos 10 000 m² ombor, refrijerator avtoparki, 14 ta hududiy ofis va preparatlarni roʻyxatdan oʻtkazish xizmati.',
+      en: 'Distribution under direct contracts with foreign manufacturers: a 10,000 m² GDP-compliant warehouse, a refrigerated fleet, 14 regional offices and turnkey product registration.',
     },
     therapeuticAreas: {
       ru: 'Кардиология, неврология и вестибулярные расстройства, антибиотики, обезболивание, офтальмология; БАД — сон и стресс',
@@ -2266,19 +2266,19 @@ export const SERVICES: ServiceItem[] = [
       en: 'Medical Promotion & Field Force',
     },
     description: {
-      ru: 'Продвигаем препараты среди врачей и аптек через команды медицинских представителей субрендов INSO Inom, HB, LPS и Neues Leben через сеть из 13 региональных офисов.',
-      uz: '13 ta hududiy ofis va tibbiy vakillar jamoalari orqali shifokorlar hamda dorixonalar o‘rtasida preparatlarni targ‘ib qilamiz.',
-      en: 'We promote medicines among physicians and pharmacies through dedicated medical representative teams across 13 regional offices.',
+      ru: 'Продвигаем препараты среди врачей и аптек через команды медицинских представителей субрендов INSO Inom, HB, LPS и Neues Leben через сеть из 14 региональных офисов.',
+      uz: '14 ta hududiy ofis va tibbiy vakillar jamoalari orqali shifokorlar hamda dorixonalar o‘rtasida preparatlarni targ‘ib qilamiz.',
+      en: 'We promote medicines among physicians and pharmacies through dedicated medical representative teams across 14 regional offices.',
     },
     deliverables: {
-      ru: ['13 региональных офисов по стране', 'Профильные команды медпредставителей', 'Научные конференции и работа с ЛПУ'],
-      uz: ['Mamlakat bo‘ylab 13 ta hududiy ofis', 'Ixtisoslashgan tibbiy vakillar jamoasi', 'Ilmiy konferensiyalar va shifoxonalar qamrovi'],
-      en: ['13 regional offices nationwide', 'Specialized medical rep teams', 'Scientific symposia & hospital reach'],
+      ru: ['14 региональных офисов по стране', 'Профильные команды медпредставителей', 'Научные конференции и работа с ЛПУ'],
+      uz: ['Mamlakat bo‘ylab 14 ta hududiy ofis', 'Ixtisoslashgan tibbiy vakillar jamoasi', 'Ilmiy konferensiyalar va shifoxonalar qamrovi'],
+      en: ['14 regional offices nationwide', 'Specialized medical rep teams', 'Scientific symposia & hospital reach'],
     },
     metric: {
-      ru: '13 региональных офисов',
-      uz: '13 ta hududiy ofis',
-      en: '13 regional representative offices',
+      ru: '14 региональных офисов',
+      uz: '14 ta hududiy ofis',
+      en: '14 regional representative offices',
     },
   },
   {
@@ -2375,9 +2375,9 @@ export const RESEARCH_ITEMS: ResearchItem[] = [
     },
     articlesCount: 29,
     latestTopic: {
-      ru: 'Практический семинар: Управление холодовой цепью (+2...+8 °C) на GDP-складе 10 000 м² и региональная логистика в 13 филиалах.',
-      uz: 'Amaliy seminar: 10 000 m² GDP-omborda sovuqlik zanjirini (+2...+8 °C) boshqarish va 13 ta hududiy ofis logistikasi.',
-      en: 'Workshop: Cold-chain integrity (+2...+8 °C) across our 10,000 m² GDP warehouse and 13 regional branches.',
+      ru: 'Практический семинар: Управление холодовой цепью (+2...+8 °C) на GDP-складе 10 000 м² и региональная логистика в 14 филиалах.',
+      uz: 'Amaliy seminar: 10 000 m² GDP-omborda sovuqlik zanjirini (+2...+8 °C) boshqarish va 14 ta hududiy ofis logistikasi.',
+      en: 'Workshop: Cold-chain integrity (+2...+8 °C) across our 10,000 m² GDP warehouse and 14 regional branches.',
     },
     date: 'Ноябрь 2026',
     summary: {
@@ -2421,9 +2421,9 @@ export const FAQ_ITEMS: FAQItem[] = [
       en: 'Which sub-brands belong to INSO Group and how are business lines structured?',
     },
     answer: {
-      ru: 'В холдинг INSO Group входят шесть профильных субрендов, закрывающих весь путь от производителя до пациента: INSO Inom (21 позиция для стационаров и аптек + линейка БАД), INSO Health Care Business / HB (19 препаратов кардионеврологии и парентерального питания), Life Pharm Systems / LPS (10 госпитальных препаратов), Greenwell (13 БАДов из США с технологией Vitaprotein®), Neues Leben / NL (прямая GDP-дистрибуция, склад 10 000 м² и 13 офисов) и INSO Service (поиск молекул, регистрация и консалтинг под ключ).',
-      uz: 'INSO Group xoldingi oltita sub-brendni birlashtiradi: INSO Inom (21 pozitsiya), INSO Health Care Business / HB (19 preparat), Life Pharm Systems / LPS (10 shifoxona preparati), Greenwell (Vitaprotein® texnologiyali 13 ta AQSh BFQ), Neues Leben / NL (10 000 m² GDP ombor va 13 ta hududiy ofis) hamda INSO Service (molekulalarni izlash va roʻyxatdan oʻtkazish).',
-      en: 'INSO Group unites six specialized sub-brands covering the entire journey from manufacturer to patient: INSO Inom (21 hospital/retail SKUs & supplements), INSO Health Care Business / HB (19 cardio-neurology & parenteral nutrition SKUs), Life Pharm Systems / LPS (10 hospital/ICU medicines), Greenwell (13 US supplements with Vitaprotein® technology), Neues Leben / NL (10,000 m² GDP warehouse & 13 regional offices), and INSO Service (molecule sourcing & turnkey registration).',
+      ru: 'В холдинг INSO Group входят шесть профильных субрендов, закрывающих весь путь от производителя до пациента: INSO Inom (21 позиция для стационаров и аптек + линейка БАД), INSO Health Care Business / HB (19 препаратов кардионеврологии и парентерального питания), Life Pharm Systems / LPS (10 госпитальных препаратов), Greenwell (13 БАДов из США с технологией Vitaprotein®), Neues Leben / NL (прямая GDP-дистрибуция, склад 10 000 м² и 14 офисов) и INSO Service (поиск молекул, регистрация и консалтинг под ключ).',
+      uz: 'INSO Group xoldingi oltita sub-brendni birlashtiradi: INSO Inom (21 pozitsiya), INSO Health Care Business / HB (19 preparat), Life Pharm Systems / LPS (10 shifoxona preparati), Greenwell (Vitaprotein® texnologiyali 13 ta AQSh BFQ), Neues Leben / NL (10 000 m² GDP ombor va 14 ta hududiy ofis) hamda INSO Service (molekulalarni izlash va roʻyxatdan oʻtkazish).',
+      en: 'INSO Group unites six specialized sub-brands covering the entire journey from manufacturer to patient: INSO Inom (21 hospital/retail SKUs & supplements), INSO Health Care Business / HB (19 cardio-neurology & parenteral nutrition SKUs), Life Pharm Systems / LPS (10 hospital/ICU medicines), Greenwell (13 US supplements with Vitaprotein® technology), Neues Leben / NL (10,000 m² GDP warehouse & 14 regional offices), and INSO Service (molecule sourcing & turnkey registration).',
     },
   },
   {
@@ -2452,14 +2452,14 @@ export const FAQ_ITEMS: FAQItem[] = [
       en: 'GDP Logistics (10,000 m²)',
     },
     question: {
-      ru: 'Как обеспечивается хранение на складе 10 000 м² и доставка через 13 региональных офисов?',
-      uz: '10 000 m² GDP-omborda saqlash va 13 ta hududiy ofis orqali yetkazib berish qanday ta’minlanadi?',
-      en: 'How do you maintain GDP storage across 10,000 m² and distribute through 13 regional offices?',
+      ru: 'Как обеспечивается хранение на складе 10 000 м² и доставка через 14 региональных офисов?',
+      uz: '10 000 m² GDP-omborda saqlash va 14 ta hududiy ofis orqali yetkazib berish qanday ta’minlanadi?',
+      en: 'How do you maintain GDP storage across 10,000 m² and distribute through 14 regional offices?',
     },
     answer: {
-      ru: 'Дистрибуционный контур холдинга располагает складским комплексом 10 000 м² по стандартам GDP с круглосуточным мониторингом температуры (+2…+8 °C и +15…+25 °C), собственным рефрижераторным автопарком и 13 региональными офисами, что гарантирует быструю и надёжную доставку от производителя до аптек и стационаров по всему Узбекистану.',
-      uz: 'GDP standartlariga mos 10 000 m² ombor majmuasi, +2…+8 °C sovuqlik zanjiri, maxsus refrijerator avtoparki va 13 ta hududiy ofis preparatlarni ishlab chiqaruvchidan bemorgacha ishonchli yetkazishni kafolatlaydi.',
-      en: 'Our distribution backbone features a 10,000 m² GDP-compliant warehouse with 24/7 thermal telemetry (+2…+8 °C and +15…+25 °C), a proprietary refrigerated fleet, and 13 regional offices across Uzbekistan.',
+      ru: 'Дистрибуционный контур холдинга располагает складским комплексом 10 000 м² по стандартам GDP с круглосуточным мониторингом температуры (+2…+8 °C и +15…+25 °C), собственным рефрижераторным автопарком и 14 региональными офисами, что гарантирует быструю и надёжную доставку от производителя до аптек и стационаров по всему Узбекистану.',
+      uz: 'GDP standartlariga mos 10 000 m² ombor majmuasi, +2…+8 °C sovuqlik zanjiri, maxsus refrijerator avtoparki va 14 ta hududiy ofis preparatlarni ishlab chiqaruvchidan bemorgacha ishonchli yetkazishni kafolatlaydi.',
+      en: 'Our distribution backbone features a 10,000 m² GDP-compliant warehouse with 24/7 thermal telemetry (+2…+8 °C and +15…+25 °C), a proprietary refrigerated fleet, and 14 regional offices across Uzbekistan.',
     },
   },
   {
