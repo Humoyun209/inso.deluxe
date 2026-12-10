@@ -2,9 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&display=swap');
 
 /* =========================================================================
-   INSO BRAND SYSTEM (Brandbook v1.0) — INDIGO (DEFAULT) & EMERALD (LEGACY)
+   INSO BRAND SYSTEM (Brandbook v1.0) — INDIGO
    ========================================================================= */
-:root, [data-palette="indigo"] {
+:root {
   /* Brandbook Official Tokens */
   --inso-navy: #11244D;
   --inso-midnight: #0A1930;
@@ -49,52 +49,6 @@
   --inso-masthead-border: rgba(232, 226, 217, 0.9);
   --scroll-thumb: #11244D;
   --scroll-track: #F7F4EE;
-}
-
-[data-palette="emerald"] {
-  /* Legacy Emerald Theme Tokens */
-  --inso-navy: #12393b;
-  --inso-midnight: #183f43;
-  --inso-ivory: #fafaf6;
-  --inso-white: #FFFFFF;
-  --inso-graphite: #183f48;
-  --inso-slate: #456b63;
-  --inso-teal: #26736f;
-  --inso-mint: #9ce2ce;
-  --inso-sky: #cfe2da;
-  --inso-stone: #b9d0c7;
-  --inso-line: #c6d8ce;
-  --inso-control-border: #accbc4;
-
-  /* Theme Mapping */
-  --inso-primary: #16494a;
-  --inso-primary-hover: #12393b;
-  --inso-bg-surface: #fafaf6;
-  --inso-body-text: #183f48;
-  --inso-heading-text: #183f48;
-  --inso-muted-text: #456b63;
-  --inso-sheet-a: #fafaf6;
-  --inso-sheet-b: #ebf3f0;
-  --inso-border-subtle: #b9d0c7;
-  --inso-badge-color: #30665e;
-  --inso-accent-italic: #26736f;
-  --inso-dark-accent: #9ce2ce;
-  --inso-nav-accent: #287e70;
-  --inso-action-bg: linear-gradient(115deg, #205962, #176b60);
-  --inso-action-shadow: rgb(26 84 81 / 18%);
-  --inso-footer-bg: linear-gradient(140deg, #183f43, #16494a 55%, #205d53);
-  --inso-vision-bg: linear-gradient(to bottom right, #12393b, #1a4e4c, #25665a);
-  --inso-tag-bg: #16494a;
-  --inso-tag-text: #FFFFFF;
-  --inso-scroll-wash-base: #edf4f3;
-  --inso-scroll-light-accent: rgba(98, 177, 165, 0.18);
-  --inso-hero-dark-bg: #173e3c;
-  --inso-hero-tint: #173c3b;
-  --inso-hero-film-overlay: linear-gradient(90deg, rgb(8 31 33 / 70%), rgb(8 31 33 / 38%) 54%, rgb(8 31 33 / 9%)), linear-gradient(0deg, rgb(4 26 27 / 72%), transparent 36%);
-  --inso-masthead-bg: rgba(250, 250, 246, 0.94);
-  --inso-masthead-border: rgba(185, 208, 199, 0.7);
-  --scroll-thumb: #42796f;
-  --scroll-track: #edf4ef;
 }
 
 @media (pointer: fine) and (forced-colors: none) {

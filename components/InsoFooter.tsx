@@ -9,12 +9,10 @@ import { getDictionary } from '@/locales';
 export default function InsoFooter({
   lang,
   onDocuments,
-  onContactClick,
   isSubpage = false,
 }: {
   lang: Language;
   onDocuments?: () => void;
-  onContactClick?: () => void;
   isSubpage?: boolean;
 }) {
   const t = getDictionary(lang).footer;
@@ -49,7 +47,6 @@ export default function InsoFooter({
           </h2>
           <a
             href={anchorHref('#contacts')}
-            onClick={onContactClick}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[var(--inso-primary)] px-6 py-3 text-sm font-semibold hover:bg-[var(--inso-bg-surface)] transition-all shadow-sm shrink-0 w-fit group"
           >
             <span>{t.ctaButton}</span>

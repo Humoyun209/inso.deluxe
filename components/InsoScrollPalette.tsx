@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
-const indigoTones: Record<string, string> = {
+const sectionTones: Record<string, string> = {
   credentials: '#F7F4EE',
   about: '#F5F2EA',
   subbrands: '#F7F4EE',
@@ -9,17 +9,6 @@ const indigoTones: Record<string, string> = {
   career: '#F7F4EE',
   faq: '#F5F2EA',
   contacts: '#F7F4EE',
-};
-
-const emeraldTones: Record<string, string> = {
-  credentials: '#daf0ea',
-  about: '#eef5f3',
-  subbrands: '#e8f2ef',
-  leadership: '#eaf4f0',
-  news: '#eef5f3',
-  career: '#e8f3ef',
-  faq: '#e2eff4',
-  contacts: '#e3f0ec',
 };
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -98,12 +87,10 @@ export default function InsoScrollPalette({ children, animatedHero }: { children
           stage.style.setProperty('--exit-inset', heroInset + 'px');
         }
       }
-      const isEmerald = document.documentElement.getAttribute('data-palette') === 'emerald';
-      const tones = isEmerald ? emeraldTones : indigoTones;
-      const washInitial = isEmerald ? '#edf4f3' : '#F7F4EE';
+      const washInitial = '#F7F4EE';
       chapters = [
         { top: layoutTop(surface) - window.innerHeight * 0.65, tone: washInitial },
-        ...sections.map(section => ({ top: layoutTop(section), tone: tones[section.id] ?? washInitial })),
+        ...sections.map(section => ({ top: layoutTop(section), tone: sectionTones[section.id] ?? washInitial })),
       ];
       let lastTop = -Infinity;
       let column = 0;
@@ -119,23 +106,12 @@ export default function InsoScrollPalette({ children, animatedHero }: { children
     [surface, ...sections, ...elements].forEach(el => observer.observe(el));
     if (hero) observer.observe(hero);
 
-    const attrObserver = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.attributeName === 'data-palette') {
-          measure();
-          paint();
-        }
-      }
-    });
-    attrObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
-
     measure();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
     preference.addEventListener('change', schedule);
     return () => {
       observer.disconnect();
-      attrObserver.disconnect();
       window.cancelAnimationFrame(ticket);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);

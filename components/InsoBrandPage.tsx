@@ -12,12 +12,10 @@ import {
   Brain,
   Building2,
   CheckCircle2,
-  ChevronDown,
   Droplets,
   Factory,
   FileCheck2,
   FlaskConical,
-  Globe,
   Globe2,
   HeartPulse,
   PackageCheck,
@@ -41,6 +39,7 @@ import {
   type Language,
   type ProductItem,
 } from '@/lib/insopharm-data';
+import InsoHeader from '@/components/InsoHeader';
 import InsoFooter from '@/components/InsoFooter';
 
 export type InternalBrandSlug = 'inom' | 'hb' | 'lps' | 'service';
@@ -63,15 +62,15 @@ const BRAND_PROFILES: Record<InternalBrandSlug, BrandEditorialProfile> = {
       zh: '面向日常门诊与临床治疗的零售及医疗制剂组合',
     },
     overviewBody: {
-      ru: 'INSO Inom объединяет 21 востребованную позицию рецептурных (Rx), безрецептурных (OTC) препаратов и нутрицевтиков. Фокус подразделения — гепатология, гемостаз, женское и мужское здоровье, гастроэнтерология и амбулаторная терапия с промоцией через собственные медицинские команды в 13 регионах Узбекистана.',
-      uz: 'INSO Inom 21 ta talabgir retseptli (Rx), retseptsiz (OTC) dori vositasi va nutritsevtiklarni birlashtiradi. Yoʻnalish gepatologiya, gemostaz, ayollar va erkaklar salomatligi, gastroenterologiya hamda Oʻzbekistonning 13 ta hududida tizimli tibbiy targʻibotga qaratilgan.',
-      en: 'INSO Inom brings together 21 high-demand Rx, OTC, and nutraceutical products across hepatology, haemostasis, women’s and men’s health, gastroenterology, and outpatient care, backed by proprietary medical representative teams across all 13 regions of Uzbekistan.',
-      zh: 'INSO Inom 旗下涵盖21个高临床需求品种，包括处方药（Rx）、非处方药（OTC）及专业膳食营养素，聚焦肝病护肝、止血抗纤溶、男女生殖健康与消化系统领域，并依托遍布乌兹别克斯坦13个大区的学术团队开展推广。',
+      ru: 'INSO Inom формирует портфель востребованных рецептурных (Rx), безрецептурных (OTC) препаратов и нутрицевтиков. Фокус подразделения — гепатология, гастроэнтерология, терапия и амбулаторная практика с промоцией через собственные медицинские команды в 13 регионах Узбекистана.',
+      uz: 'INSO Inom talabgir retseptli (Rx), retseptsiz (OTC) dori vositalari hamda nutritsevtiklar portfelini shakllantirmoqda. Yoʻnalish gepatologiya, gastroenterologiya, terapiya va Oʻzbekistonning 13 ta hududida tizimli tibbiy targʻibotga qaratilgan.',
+      en: 'INSO Inom is building a portfolio of high-demand Rx, OTC, and nutraceutical products across hepatology, gastroenterology, therapy, and outpatient care, backed by proprietary medical representative teams across all 13 regions of Uzbekistan.',
+      zh: 'INSO Inom 正在构建涵盖处方药（Rx）、非处方药（OTC）与膳食营养素的临床组合，聚焦肝病、消化与日常门诊领域，并依托全国13个大区团队开展学术推广。',
     },
     highlights: [
       {
-        label: { ru: 'Ассортимент', uz: 'Assortiment', en: 'Portfolio', zh: '产品管线' },
-        value: { ru: '21 позиция (Rx / OTC / БАД)', uz: '21 pozitsiya (Rx / OTC / BFQ)', en: '21 SKUs (Rx / OTC)', zh: '21个核心品规' },
+        label: { ru: 'Статус каталога', uz: 'Katalog holati', en: 'Catalog Status', zh: '目录状态' },
+        value: { ru: 'Скоро в каталоге', uz: 'Tez kunda katalogda', en: 'Coming soon', zh: '即将上线' },
       },
       {
         label: { ru: 'Производство', uz: 'Ishlab chiqarish', en: 'Manufacturing', zh: '制造标准' },
@@ -100,8 +99,8 @@ const BRAND_PROFILES: Record<InternalBrandSlug, BrandEditorialProfile> = {
     },
     highlights: [
       {
-        label: { ru: 'Ассортимент', uz: 'Assortiment', en: 'Portfolio', zh: '产品管线' },
-        value: { ru: '19 госпитальных препаратов', uz: '19 gospital preparat', en: '19 hospital medicines', zh: '19款住院核心制剂' },
+        label: { ru: 'Статус каталога', uz: 'Katalog holati', en: 'Catalog Status', zh: '目录状态' },
+        value: { ru: 'Скоро в каталоге', uz: 'Tez kunda katalogda', en: 'Coming soon', zh: '即将上线' },
       },
       {
         label: { ru: 'Фокус', uz: 'Yoʻnalish', en: 'Clinical Focus', zh: '核心领域' },
@@ -260,6 +259,8 @@ const UI_TEXT: Record<
     requestQuote: string;
     close: string;
     emptyResult: string;
+    catalogSoonTitle: string;
+    catalogSoonDesc: string;
   }
 > = {
   ru: {
@@ -283,9 +284,12 @@ const UI_TEXT: Record<
     packLabel: 'Упаковка / Стандарт',
     storageLabel: 'Условия хранения',
     detailsBtn: 'Подробнее',
-    requestQuote: 'Запросить прайс / условия',
+    requestQuote: 'Запросить условия',
     close: 'Закрыть',
     emptyResult: 'По вашему запросу препараты не найдены.',
+    catalogSoonTitle: 'Скоро в каталоге',
+    catalogSoonDesc:
+      'Актуальный перечень препаратов и регистрационные досье данного направления готовятся к публикации. Свяжитесь с нашим коммерческим отделом для получения информации о текущих позициях.',
   },
   uz: {
     backHome: 'Bosh sahifa',
@@ -308,9 +312,12 @@ const UI_TEXT: Record<
     packLabel: 'Qadoq / Standart',
     storageLabel: 'Saqlash sharoiti',
     detailsBtn: 'Batafsil',
-    requestQuote: 'Narx va shartlarni so‘rash',
+    requestQuote: 'Shartlarni so‘rash',
     close: 'Yopish',
     emptyResult: 'So‘rovingiz bo‘yicha mahsulot topilmadi.',
+    catalogSoonTitle: 'Tez kunda katalogda',
+    catalogSoonDesc:
+      'Ushbu yo‘nalishdagi preparatlar ro‘yxati va ro‘yxatga olish hujjatlari tez orada saytga joylashtiriladi. Mavjud pozitsiyalar bo‘yicha ma’lumot olish uchun tijorat bo‘limimizga murojaat qiling.',
   },
   en: {
     backHome: 'Home',
@@ -333,9 +340,12 @@ const UI_TEXT: Record<
     packLabel: 'Packaging / Standard',
     storageLabel: 'Storage',
     detailsBtn: 'Details',
-    requestQuote: 'Request Pricing & Terms',
+    requestQuote: 'Request Terms',
     close: 'Close',
     emptyResult: 'No products matched your filter.',
+    catalogSoonTitle: 'Coming Soon in Catalog',
+    catalogSoonDesc:
+      'The verified product portfolio and dossier specifications for this division are currently being prepared for publication. Contact our commercial team for current availability.',
   },
   zh: {
     backHome: '返回首页',
@@ -358,18 +368,14 @@ const UI_TEXT: Record<
     packLabel: '包装 / 质量标准',
     storageLabel: '储存条件',
     detailsBtn: '查看详情',
-    requestQuote: '获取报价与合作细则',
+    requestQuote: '获取合作细则',
     close: '关闭',
     emptyResult: '未找到符合筛选条件的品种。',
+    catalogSoonTitle: '产品目录即将上线',
+    catalogSoonDesc:
+      '该子品牌的正式产品目录与注册资料正在整理更新中。如需了解当前可供应品种或开展合作，请直接联系我们的商务团队。',
   },
 };
-
-const LANGUAGE_OPTIONS: { code: Language; label: string; short: string }[] = [
-  { code: 'ru', label: 'Русский', short: 'RU' },
-  { code: 'uz', label: 'O‘zbekcha', short: 'UZ' },
-  { code: 'en', label: 'English', short: 'EN' },
-  { code: 'zh', label: '中文', short: 'ZH' },
-];
 
 export default function InsoBrandPage({
   brandId,
@@ -379,29 +385,35 @@ export default function InsoBrandPage({
   initialLang?: Language;
 }) {
   const [lang, setLang] = useState<Language>(initialLang);
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+
+  const handleSetLang = (nextLang: Language) => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem('inso_lang', nextLang);
+    } catch {}
+  };
 
   const ui = UI_TEXT[lang];
   const showcase = BRANDS_SHOWCASE.find((b) => b.id === brandId) ?? BRANDS_SHOWCASE[0];
   const subbrand = SUBBRANDS.find((s) => s.id === brandId) ?? SUBBRANDS[0];
   const profile = BRAND_PROFILES[brandId];
 
+  const hasRealCatalog = brandId === 'lps';
   const brandProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.subbrandId === brandId),
-    [brandId]
+    () => (hasRealCatalog ? PRODUCTS.filter((p) => p.subbrandId === 'lps') : []),
+    [hasRealCatalog]
   );
 
   const filteredProducts = useMemo(() => {
+    if (!hasRealCatalog) return [];
     const q = searchQuery.trim().toLowerCase();
     return brandProducts.filter((p) => {
-      if (brandId === 'lps' && activeFilter !== 'all') {
+      if (activeFilter !== 'all') {
         const organIds = LPS_ORGAN_FILTER_MAP[activeFilter] ?? [];
         if (!p.organTag || !organIds.includes(p.organTag.id)) return false;
-      } else if (activeFilter === 'Rx' || activeFilter === 'OTC') {
-        if (p.dispenseType !== activeFilter) return false;
       }
 
       if (!q) return true;
@@ -415,151 +427,16 @@ export default function InsoBrandPage({
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [brandProducts, brandId, activeFilter, searchQuery, lang]);
+  }, [brandProducts, hasRealCatalog, activeFilter, searchQuery, lang]);
 
   const isService = brandId === 'service';
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[var(--inso-bg-surface,#F7F4EE)] text-[#132342] font-sans">
       {/* =================================================================
-          1. STICKY MASTHEAD (Matching Main Site Identity)
+          1. STICKY MASTHEAD (Exact Same Main Site Header)
          ================================================================= */}
-      <header className="inso-masthead sticky top-0 z-40 h-18 sm:h-20 backdrop-blur-md">
-        <div className="max-w-[85rem] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
-            <Link
-              href={`/?lang=${lang}`}
-              aria-label="INSO Group"
-              className="inline-flex items-center shrink-0 hover:opacity-85 transition-opacity"
-            >
-              <Image
-                src="/logos/INSO-Group_A_GROUP_horizontal_black.png"
-                alt="INSO Group"
-                width={150}
-                height={52}
-                priority
-                className="h-9 sm:h-11 w-auto object-contain"
-              />
-            </Link>
-          </div>
-
-          {/* Desktop Brand Switcher + Quick Links */}
-          <nav
-            aria-label="Brand Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-semibold text-slate-800"
-          >
-            <Link
-              href={`/?lang=${lang}`}
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#132342] transition-colors whitespace-nowrap"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{ui.backHome}</span>
-            </Link>
-            <span className="h-4 w-px bg-[#132342]/15" aria-hidden="true" />
-            {(['inom', 'hb', 'lps', 'service'] as const).map((slug) => {
-              const b = BRANDS_SHOWCASE.find((item) => item.id === slug);
-              const active = slug === brandId;
-              return (
-                <Link
-                  key={slug}
-                  href={`/brands/${slug}?lang=${lang}`}
-                  className={`whitespace-nowrap transition-colors py-1 border-b-2 ${
-                    active
-                      ? 'text-[#0D1B34] border-[#0D1B34]'
-                      : 'text-slate-500 border-transparent hover:text-[#132342]'
-                  }`}
-                >
-                  {b?.name ?? slug.toUpperCase()}
-                </Link>
-              );
-            })}
-            <a
-              href="https://greenwell.uz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-500 hover:text-[#132342] transition-colors whitespace-nowrap"
-            >
-              <span>Greenwell</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </a>
-            <a
-              href="https://www.neuesleben.uz/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-500 hover:text-[#132342] transition-colors whitespace-nowrap"
-            >
-              <span>Neues Leben</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </a>
-          </nav>
-
-          {/* Language Switcher + CTA */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setLangDropdownOpen((prev) => !prev)}
-                aria-expanded={langDropdownOpen}
-                aria-label="Select language"
-                className="inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-white/70 hover:bg-white backdrop-blur-md border border-[var(--inso-border-subtle)] transition-all cursor-pointer shadow-2xs"
-              >
-                <Globe className="w-4 h-4 text-[var(--inso-primary)]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--inso-primary)]">
-                  {lang.toUpperCase()}
-                </span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-[var(--inso-primary)]/70 transition-transform ${
-                    langDropdownOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {langDropdownOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-20"
-                    onClick={() => setLangDropdownOpen(false)}
-                  />
-                  <div className="absolute right-0 mt-2 w-40 rounded-2xl bg-white/95 backdrop-blur-xl border border-[var(--inso-border-subtle)] shadow-xl p-1.5 z-30">
-                    {LANGUAGE_OPTIONS.map((item) => {
-                      const active = lang === item.code;
-                      return (
-                        <button
-                          key={item.code}
-                          type="button"
-                          onClick={() => {
-                            setLang(item.code);
-                            setLangDropdownOpen(false);
-                            try {
-                              window.localStorage.setItem('inso_lang', item.code);
-                            } catch {}
-                          }}
-                          className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between text-left text-xs font-semibold cursor-pointer ${
-                            active
-                              ? 'bg-[var(--inso-primary)] text-white'
-                              : 'text-slate-700 hover:bg-slate-100'
-                          }`}
-                        >
-                          <span>{item.label}</span>
-                          <span className="text-[0.625rem] opacity-75">{item.short}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-            </div>
-
-            <Link
-              href={`/?lang=${lang}#contacts`}
-              className="hidden sm:inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#132342] hover:bg-[#1c335e] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs"
-            >
-              <span>{ui.contactUs}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <InsoHeader lang={lang} onSelectLang={handleSetLang} isSubpage />
 
       <main className="flex-1">
         {/* =================================================================
@@ -761,8 +638,8 @@ export default function InsoBrandPage({
                 </h2>
               </div>
 
-              {/* Filter & Search Bar for Medicine Catalogs */}
-              {!isService && (
+              {/* Filter & Search Bar for Real Medicine Catalog (LPS only) */}
+              {hasRealCatalog && (
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <div className="relative">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -824,8 +701,36 @@ export default function InsoBrandPage({
                   );
                 })}
               </div>
+            ) : !hasRealCatalog ? (
+              /* ---- INOM / HB: CATALOG COMING SOON NOTICE ---- */
+              <div className="rounded-2xl bg-white border border-[#132342]/12 px-6 py-12 sm:px-10 sm:py-16 text-center shadow-[0_8px_24px_-16px_rgba(17,36,77,0.12)]">
+                <div className="max-w-lg mx-auto space-y-4">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1B34]/6 text-[#0D1B34] text-xs font-semibold uppercase tracking-[0.12em]">
+                    <PackageCheck className="w-3.5 h-3.5 text-teal-600" />
+                    <span>{showcase.name}</span>
+                  </span>
+
+                  <h3 className="font-serif italic font-normal text-2xl sm:text-3xl text-[#132342]">
+                    {ui.catalogSoonTitle}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {ui.catalogSoonDesc}
+                  </p>
+
+                  <div className="pt-2">
+                    <Link
+                      href={`/?lang=${lang}#contacts`}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0D1B34] hover:bg-[#1a335e] text-white px-6 py-2.5 text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+                    >
+                      <span>{ui.discussBrand}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             ) : (
-              /* ---- INOM / HB / LPS: FILTER PILLS & PRODUCT CARDS ---- */
+              /* ---- LPS REAL CATALOG: FILTER PILLS & PRODUCT CARDS ---- */
               <div className="space-y-6">
                 {/* Filter Pills */}
                 <div className="flex flex-wrap items-center gap-2">
@@ -841,44 +746,24 @@ export default function InsoBrandPage({
                     {ui.filterAll} ({brandProducts.length})
                   </button>
 
-                  {brandId === 'lps'
-                    ? showcase.tiles.map((tile) => {
-                        if (!tile.id) return null;
-                        const active = activeFilter === tile.id;
-                        return (
-                          <button
-                            key={tile.id}
-                            type="button"
-                            onClick={() => setActiveFilter(tile.id as string)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
-                                : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
-                            }`}
-                          >
-                            {tile.label[lang]}
-                          </button>
-                        );
-                      })
-                    : (['Rx', 'OTC'] as const).map((disp) => {
-                        const count = brandProducts.filter((p) => p.dispenseType === disp).length;
-                        if (count === 0) return null;
-                        const active = activeFilter === disp;
-                        return (
-                          <button
-                            key={disp}
-                            type="button"
-                            onClick={() => setActiveFilter(disp)}
-                            className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
-                                : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
-                            }`}
-                          >
-                            {disp} ({count})
-                          </button>
-                        );
-                      })}
+                  {showcase.tiles.map((tile) => {
+                    if (!tile.id) return null;
+                    const active = activeFilter === tile.id;
+                    return (
+                      <button
+                        key={tile.id}
+                        type="button"
+                        onClick={() => setActiveFilter(tile.id as string)}
+                        className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[#0D1B34] text-white border-[#0D1B34]'
+                            : 'bg-white text-slate-700 border-[#132342]/15 hover:border-[#0D1B34]/40'
+                        }`}
+                      >
+                        {tile.label[lang]}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {filteredProducts.length === 0 ? (
