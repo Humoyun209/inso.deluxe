@@ -26,7 +26,7 @@ import InsoScrollPalette from '@/components/InsoScrollPalette';
 import InsoSectionCurtain from '@/components/InsoSectionCurtain';
 import InsoFooter from '@/components/InsoFooter';
 import InsoPartnerContact from '@/components/InsoPartnerContact';
-import InsoStoryVideo from '@/components/InsoStoryVideo';
+import InsoStoryStack from '@/components/InsoHistoryStack';
 import InsoValues from '@/components/InsoValues';
 
 // Minimalist, branded language badge aligned with pharma corporate aesthetic (no flags)
@@ -847,7 +847,7 @@ export default function InsopharmHomepage({ initialLang, directMail, animatedHer
             </div>
 
             <div className="lg:col-span-7">
-              <InsoStoryVideo lang={lang} caption={dict.about.videoCaption} />
+              <InsoStoryStack lang={lang} />
             </div>
           </div>
 
