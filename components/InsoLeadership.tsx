@@ -16,6 +16,7 @@ interface Portrait {
   role: Label;
   fullRole: Record<Language, string>;
   bio: Record<Language, string>;
+  hidden?: boolean;
 }
 
 const portraits: Portrait[] = [
@@ -42,6 +43,7 @@ const portraits: Portrait[] = [
     file: 'cho',
     name: 'Madina Mirsodiqova',
     role: 'HR Director',
+    hidden: true,
     fullRole: {
       ru: 'Директор по персоналу (Director of HR)',
       uz: 'Inson resurslari direktori (Director of HR)',
@@ -85,12 +87,14 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
   return diff;
 }
 
+const visiblePortraits = portraits.filter((p) => !p.hidden);
+
 export default function InsoLeadership({ lang }: { lang: Language }) {
   const [index, setIndex] = useState(0);
   const [windowWidth, setWindowWidth] = useState(1024);
   const containerRef = useRef<HTMLDivElement>(null);
   const t = getDictionary(lang).leadership;
-  const total = portraits.length;
+  const total = visiblePortraits.length;
 
   useEffect(() => {
     const updateSize = () => setWindowWidth(window.innerWidth);
@@ -158,16 +162,21 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
         <div className="relative w-full flex flex-col items-center">
           {/* Card Track */}
           <div className="relative w-full h-[470px] sm:h-[510px] md:h-[530px] flex items-center justify-center overflow-visible select-none touch-pan-y">
-            {portraits.map((person, i) => {
+            {visiblePortraits.map((person, i) => {
               const diff = getCircularOffset(i, index, total);
               const isActive = diff === 0;
               const isVisible = Math.abs(diff) <= 1;
 
               if (!isVisible) return null;
 
-              const xTranslate = diff === 0 ? 0 : diff * linearOffset;
-              const scale = isActive ? 1 : 0.88;
-              const opacity = isActive ? 1 : isMobile ? 0.35 : 0.55;
+              const isPairDesktop = total === 2 && !isMobile;
+              const xTranslate = isPairDesktop
+                ? (i === 0 ? -1 : 1) * (isTablet ? 182 : 200)
+                : diff === 0
+                ? 0
+                : diff * linearOffset;
+              const scale = isActive ? 1 : isPairDesktop ? 0.94 : 0.88;
+              const opacity = isActive ? 1 : isPairDesktop ? 0.85 : isMobile ? 0.35 : 0.55;
               const zIndex = isActive ? 20 : 10;
 
               return (
@@ -270,13 +279,13 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
               </span>
               <span className="text-slate-400 text-sm tabular-nums">/ {String(total).padStart(2, '0')}</span>
               <span className="text-xs text-[var(--inso-muted-text)] font-medium ml-2 hidden sm:inline">
-                {localize(portraits[index].name, lang)}
+                {localize(visiblePortraits[index].name, lang)}
               </span>
             </div>
 
             {/* Indicator dots */}
             <div className="flex items-center gap-1.5">
-              {portraits.map((_, dotIdx) => (
+              {visiblePortraits.map((_, dotIdx) => (
                 <button
                   key={dotIdx}
                   type="button"
