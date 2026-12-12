@@ -97,8 +97,6 @@ export default function InsoHistoryStack({ lang }: { lang: Language }) {
             key={panel.id}
             type="button"
             onClick={() => setActiveId(panel.id)}
-            onMouseEnter={() => setActiveId(panel.id)}
-            onFocus={() => setActiveId(panel.id)}
             aria-label={panel.alt[lang]}
             aria-pressed={isActive}
             className={`group relative overflow-hidden rounded-2xl border border-[#132342]/12 bg-[#0D1B34] shadow-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--inso-primary)] ${
@@ -108,7 +106,7 @@ export default function InsoHistoryStack({ lang }: { lang: Language }) {
             } ${
               isActive
                 ? 'flex-[3.6] sm:flex-[3.8]'
-                : 'flex-[1] hover:flex-[1.15]'
+                : 'flex-[1] hover:flex-[1.08]'
             }`}
           >
             <Image
