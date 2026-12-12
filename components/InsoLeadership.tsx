@@ -25,18 +25,18 @@ const portraits: Portrait[] = [
     id: 'ceo',
     file: 'ceo',
     name: 'Rustam Haqberdiyev',
-    role: 'CEO',
+    role: 'INSO Group',
     fullRole: {
-      ru: 'Генеральный директор INSO Group (CEO)',
-      uz: 'INSO Group bosh direktori (CEO)',
-      en: 'CEO & General Director, INSO Group',
-      zh: 'INSO Group 总经理兼首席执行官 (CEO)',
+      ru: 'Генеральный директор (CEO)',
+      uz: 'Bosh direktor (CEO)',
+      en: 'Chief Executive Officer (CEO)',
+      zh: '首席执行官 (CEO)',
     },
     bio: {
-      ru: 'Стратегическое лидерство, масштабирование бизнеса и реализация видения холдинга на рынках Центральной Азии.',
-      uz: 'Strategik yetakchilik, biznesni kengaytirish va Markaziy Osiyo bozorlarida xolding maqsadlarini amalga oshirish.',
-      en: 'Strategic leadership, business scaling, and executing the group’s vision across Central Asian markets.',
-      zh: '制定集团长期发展战略，推动商业规模化扩张，深化中亚医药市场的战略布局与落地。',
+      ru: 'Стратегическое управление и масштабирование холдинга на рынках Центральной Азии.',
+      uz: 'Xoldingni strategik boshqarish va Markaziy Osiyo bozorlarida biznesni kengaytirish.',
+      en: 'Strategic leadership and scaling of INSO Group across Central Asian markets.',
+      zh: '制定集团长期发展战略，推动中亚医药市场的业务扩张与落地。',
     },
   },
   {
@@ -49,60 +49,55 @@ const portraits: Portrait[] = [
       en: 'Dilnozaxon Mirpulatova',
       zh: 'Dilnozaxon Mirpulatova',
     },
-    role: {
-      ru: 'Директор INOM',
-      uz: 'INOM direktori',
-      en: 'Director of INOM',
-      zh: 'INOM 总监',
-    },
+    role: 'INSO Inom',
     fullRole: {
-      ru: 'Директор направления INSO Inom',
-      uz: 'INSO Inom yoʻnalishi direktori',
+      ru: 'Директор INSO Inom',
+      uz: 'INSO Inom direktori',
       en: 'Director, INSO Inom',
-      zh: 'INSO Inom 业务板块总监',
+      zh: 'INSO Inom 总监',
     },
     bio: {
-      ru: 'Управление продуктовым портфелем INOM, развитие медицинской промоции и укрепление партнёрской сети в 14 регионах страны.',
-      uz: 'INOM mahsulot portfelini boshqarish, tibbiy targʻibotni rivojlantirish va 14 ta hududda hamkorlik tarmogʻini kengaytirish.',
-      en: 'Leading the INOM product portfolio, field medical promotion, and partner network across 14 regions of Uzbekistan.',
-      zh: '统筹管理INOM产品管线，推进乌兹别克斯坦全国14个大区的学术推广与商业合作拓展。',
+      ru: 'Развитие портфеля препаратов INSO Inom и медицинской промоции в 14 регионах страны.',
+      uz: 'INSO Inom preparatlar portfeli va 14 ta hududdagi tibbiy targʻibotni rivojlantirish.',
+      en: 'Leading the INSO Inom product portfolio and field promotion across 14 regions.',
+      zh: '统筹管理 INSO Inom 产品管线及乌兹别克斯坦全国14个大区的临床推广。',
     },
   },
   {
     id: 'cho',
     file: 'cho',
     name: 'Madina Mirsodiqova',
-    role: 'HR Director',
+    role: 'HR',
     hidden: true,
     fullRole: {
-      ru: 'Директор по персоналу (Director of HR)',
-      uz: 'Inson resurslari direktori (Director of HR)',
+      ru: 'Директор по персоналу (HR)',
+      uz: 'Inson resurslari direktori (HR)',
       en: 'Director of HR',
-      zh: '人力资源总监 (Director of HR)',
+      zh: '人力资源总监 (HR)',
     },
     bio: {
-      ru: 'Формирование экспертной команды, развитие талантов и поддержание корпоративной культуры роста.',
-      uz: 'Kuchli jamoani shakllantirish, iqtidorlarni rivojlantirish va ishonch madaniyati.',
-      en: 'Building high-impact teams, talent nurturing, and fostering an organizational culture of trust.',
-      zh: '吸纳与培养行业高精尖医药人才，建设卓越团队与充满信任的现代企业组织文化。',
+      ru: 'Формирование экспертной команды и развитие корпоративной культуры роста.',
+      uz: 'Kuchli jamoani shakllantirish va ishonch madaniyatini rivojlantirish.',
+      en: 'Building high-impact teams and fostering a culture of trust.',
+      zh: '吸纳行业专业人才，建设以信任为核心的现代企业文化。',
     },
   },
   {
     id: 'consulting',
     file: 'feruz',
     name: 'Feruz Abdurashidov',
-    role: 'Consulting',
+    role: 'INSO Consulting',
     fullRole: {
-      ru: 'Директор направления INSO Consulting',
-      uz: 'INSO Consulting yoʻnalishi direktori',
+      ru: 'Директор INSO Consulting',
+      uz: 'INSO Consulting direktori',
       en: 'Director, INSO Consulting',
-      zh: 'INSO Consulting 咨询板块总监',
+      zh: 'INSO Consulting 总监',
     },
     bio: {
-      ru: 'Экспертное сопровождение регистрации лекарственных средств, регуляторный консалтинг и стратегическое лицензирование фармпроизводителей.',
-      uz: 'Dori vositalarini roʻyxatdan oʻtkazish boʻyicha ekspert koʻmagi, regulyator konsalting va farmatsevtika litsenziyalash.',
-      en: 'Expert regulatory affairs, pharmaceutical product registration, and strategic licensing for international manufacturers.',
-      zh: '医药产品国家注册准入专家服务、法规事务顾问及国际制药企业战略授权与合规辅导。',
+      ru: 'Регистрация препаратов, регуляторный консалтинг и лицензирование производителей.',
+      uz: 'Dori vositalarini roʻyxatdan oʻtkazish, regulyator konsalting va litsenziyalash.',
+      en: 'Pharmaceutical product registration, regulatory affairs, and licensing.',
+      zh: '提供药品国家注册准入、法规事务咨询及药企战略授权辅导。',
     },
   },
 ];
@@ -266,20 +261,20 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
                     </div>
 
                     {/* Bottom Info Overlay directly inside the card */}
-                    <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-20 bg-gradient-to-t from-[#0A1930]/95 via-[#0A1930]/80 via-50% to-transparent flex flex-col justify-end text-left text-white">
-                      {/* Full Name in Georgia serif italic */}
-                      <h3 className="text-xl sm:text-[1.375rem] lg:text-[1.5rem] font-normal tracking-tight leading-snug font-serif italic text-white">
+                    <div className="absolute bottom-0 inset-x-0 px-5 pb-5 pt-16 sm:px-6 sm:pb-6 z-20 bg-gradient-to-t from-[#0A1930] via-[#0A1930]/88 via-65% to-transparent flex flex-col justify-end text-left text-white">
+                      {/* Full Name in Georgia serif italic (consistent single-line fit) */}
+                      <h3 className="text-[1.125rem] sm:text-[1.2rem] md:text-[1.28rem] font-normal tracking-tight leading-snug font-serif italic text-white">
                         <em className="font-serif italic font-normal text-[var(--inso-dark-accent)]">
                           {localize(person.name, lang)}
                         </em>
                       </h3>
 
-                      {/* Full Role */}
-                      <p className="text-xs sm:text-sm text-slate-200 mt-1 font-light line-clamp-1">
+                      {/* Full Role (zero truncation) */}
+                      <p className="text-xs sm:text-[0.84375rem] text-slate-200 mt-1 font-light leading-snug">
                         {person.fullRole[lang]}
                       </p>
 
-                      {/* Bio on active card */}
+                      {/* Bio on active card (zero truncation) */}
                       <AnimatePresence mode="wait">
                         {isActive && (
                           <motion.p
@@ -287,7 +282,7 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -4 }}
                             transition={{ duration: 0.2 }}
-                            className="text-xs text-slate-300 leading-relaxed mt-2.5 font-light line-clamp-2 border-t border-white/15 pt-2"
+                            className="text-xs text-slate-300 leading-relaxed mt-2.5 font-light border-t border-white/15 pt-2"
                           >
                             {person.bio[lang]}
                           </motion.p>
