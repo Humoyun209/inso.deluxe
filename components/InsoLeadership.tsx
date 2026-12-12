@@ -12,6 +12,7 @@ type Label = string | Record<Language, string>;
 interface Portrait {
   id: string;
   file: string;
+  imageSrc?: string;
   name: Label;
   role: Label;
   fullRole: Record<Language, string>;
@@ -36,6 +37,35 @@ const portraits: Portrait[] = [
       uz: 'Strategik yetakchilik, biznesni kengaytirish va Markaziy Osiyo bozorlarida xolding maqsadlarini amalga oshirish.',
       en: 'Strategic leadership, business scaling, and executing the group’s vision across Central Asian markets.',
       zh: '制定集团长期发展战略，推动商业规模化扩张，深化中亚医药市场的战略布局与落地。',
+    },
+  },
+  {
+    id: 'inom',
+    file: 'inom-director',
+    imageSrc: '/assets/directors/inom-director.jpg',
+    name: {
+      ru: 'Дилнозахон Мирпулатова',
+      uz: 'Dilnozaxon Mirpulatova',
+      en: 'Dilnozaxon Mirpulatova',
+      zh: 'Dilnozaxon Mirpulatova',
+    },
+    role: {
+      ru: 'Директор INOM',
+      uz: 'INOM direktori',
+      en: 'Director of INOM',
+      zh: 'INOM 总监',
+    },
+    fullRole: {
+      ru: 'Директор направления INSO Inom',
+      uz: 'INSO Inom yoʻnalishi direktori',
+      en: 'Director, INSO Inom',
+      zh: 'INSO Inom 业务板块总监',
+    },
+    bio: {
+      ru: 'Управление продуктовым портфелем INOM, развитие медицинской промоции и укрепление партнёрской сети в 14 регионах страны.',
+      uz: 'INOM mahsulot portfelini boshqarish, tibbiy targʻibotni rivojlantirish va 14 ta hududda hamkorlik tarmogʻini kengaytirish.',
+      en: 'Leading the INOM product portfolio, field medical promotion, and partner network across 14 regions of Uzbekistan.',
+      zh: '统筹管理INOM产品管线，推进乌兹别克斯坦全国14个大区的学术推广与商业合作拓展。',
     },
   },
   {
@@ -220,7 +250,7 @@ export default function InsoLeadership({ lang }: { lang: Language }) {
                   >
                     {/* Portrait Image */}
                     <Image
-                      src={`/assets/directors/${person.file}.webp`}
+                      src={person.imageSrc ?? `/assets/directors/${person.file}.webp`}
                       alt={localize(person.name, lang)}
                       fill
                       priority={isActive}
