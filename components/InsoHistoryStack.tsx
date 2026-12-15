@@ -6,7 +6,7 @@ import { useReducedMotion } from 'motion/react';
 import type { Language } from '@/lib/insopharm-data';
 
 interface HistoryPanel {
-  id: 'team-car' | 'handshake' | 'lps-lobby';
+  id: 'eurouz' | 'handshake' | 'lps-lobby';
   step: string;
   src: string;
   alt: Record<Language, string>;
@@ -16,22 +16,22 @@ interface HistoryPanel {
 
 const HISTORY_PANELS: HistoryPanel[] = [
   {
-    id: 'team-car',
+    id: 'eurouz',
     step: '01',
-    src: '/assets/photos/history-team-car.jpg',
+    src: '/assets/photos/history-eurouz.jpg',
     alt: {
-      ru: 'Первая команда INSO Group с регистрационными документами',
-      uz: 'INSO Groupning ilk jamoasi va hujjatlar',
-      en: 'Early INSO Group team with registration dossiers',
-      zh: 'INSO Group早期团队与注册文件合影',
+      ru: 'Вручение сертификата членства INSO Group в EUROUZ',
+      uz: 'INSO Groupga EUROUZ aʼzolik sertifikati topshirilishi',
+      en: 'INSO Group receiving EUROUZ membership certificate',
+      zh: 'INSO Group 获颁 EUROUZ 会员证书现场',
     },
     tag: {
-      ru: 'Первая команда · Ташкент',
-      uz: 'Ilk jamoa · Toshkent',
-      en: 'Early Team · Tashkent',
-      zh: '创始团队 · 塔什干',
+      ru: 'Членство в EUROUZ · INSO Group',
+      uz: 'EUROUZ aʼzoligi · INSO Group',
+      en: 'EUROUZ Membership · INSO Group',
+      zh: 'EUROUZ 成员资质 · INSO Group',
     },
-    objectPosition: 'object-[50%_20%]',
+    objectPosition: 'object-[50%_28%]',
   },
   {
     id: 'handshake',

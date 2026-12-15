@@ -111,7 +111,7 @@ export default function InsoHeader({
   const mobileMainLinks = [
     { href: navHref('#values'), label: nav.about, isRoute: isSubpage },
     { href: navHref('#credentials'), label: lang === 'ru' ? 'Экосистема' : lang === 'uz' ? 'Ekotizim' : lang === 'zh' ? '生态体系' : 'Ecosystem', isRoute: isSubpage },
-    { href: navHref('#news'), label: nav.news, isRoute: isSubpage },
+    { href: isSubpage ? `/news?lang=${lang}` : '#news', label: nav.news, isRoute: isSubpage },
     { href: `/career?lang=${lang}`, label: nav.career, isRoute: true },
   ];
 
@@ -269,7 +269,7 @@ export default function InsoHeader({
 
           {isSubpage ? (
             <Link
-              href={navHref('#news')}
+              href={`/news?lang=${lang}`}
               className="inso-nav-link whitespace-nowrap shrink-0 text-[1rem]"
             >
               {nav.news}
