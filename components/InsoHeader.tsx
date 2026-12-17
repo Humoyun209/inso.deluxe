@@ -40,34 +40,8 @@ type BrandMenuItem = {
 
 const BRAND_MENU_ITEMS: BrandMenuItem[] = [
   {
-    id: 'inom',
-    name: 'INSO Inom',
-    href: '/brands/inom',
-    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
-  },
-  {
-    id: 'hb',
-    name: 'INSO Health Business',
-    href: '/brands/hb',
-    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
-  },
-  {
-    id: 'lps',
-    name: 'Life Pharm Systems',
-    href: '/brands/lps',
-    highlight: true,
-    badge: { ru: 'Каталог', uz: 'Katalog', en: 'Catalog', zh: '目录' },
-  },
-  {
-    id: 'nl',
-    name: 'Neues Leben',
-    href: 'https://www.neuesleben.uz/',
-    external: true,
-    badge: { ru: 'Производство', uz: 'Ishlab chiqarish', en: 'Manufacturing', zh: '生产制造' },
-  },
-  {
     id: 'service',
-    name: 'INSO Service',
+    name: 'Inso Service',
     href: '/brands/service',
     badge: { ru: 'CTD · GDP', uz: 'CTD · GDP', en: 'CTD · GDP', zh: 'CTD · GDP' },
   },
@@ -77,6 +51,32 @@ const BRAND_MENU_ITEMS: BrandMenuItem[] = [
     href: 'https://greenwell.uz/',
     external: true,
     badge: { ru: 'Vitaprotein®', uz: 'Vitaprotein®', en: 'Vitaprotein®', zh: 'Vitaprotein®' },
+  },
+  {
+    id: 'hb',
+    name: 'Inso Healthcare Business',
+    href: '/brands/hb',
+    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
+  },
+  {
+    id: 'lps',
+    name: 'Life Pharma Systems',
+    href: '/brands/lps',
+    highlight: true,
+    badge: { ru: 'Каталог', uz: 'Katalog', en: 'Catalog', zh: '目录' },
+  },
+  {
+    id: 'inom',
+    name: 'Inso Inom',
+    href: '/brands/inom',
+    badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
+  },
+  {
+    id: 'nl',
+    name: 'Neues Leben',
+    href: 'https://www.neuesleben.uz/',
+    external: true,
+    badge: { ru: 'Производство', uz: 'Ishlab chiqarish', en: 'Manufacturing', zh: '生产制造' },
   },
 ];
 

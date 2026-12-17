@@ -50,12 +50,12 @@ const HERO_BRAND_ITEMS: {
   displayName: string;
   externalUrl?: string;
 }[] = [
-  { id: 'inom', displayName: 'INSO Inom' },
-  { id: 'hb', displayName: 'INSO Health Business' },
-  { id: 'lps', displayName: 'Life Pharm Systems' },
-  { id: 'nl', displayName: 'Neues Leben', externalUrl: 'https://www.neuesleben.uz/' },
-  { id: 'service', displayName: 'INSO Service' },
+  { id: 'service', displayName: 'Inso Service' },
   { id: 'greenwell', displayName: 'Greenwell', externalUrl: 'https://greenwell.uz/' },
+  { id: 'hb', displayName: 'Inso Healthcare Business' },
+  { id: 'lps', displayName: 'Life Pharma Systems' },
+  { id: 'inom', displayName: 'Inso Inom' },
+  { id: 'nl', displayName: 'Neues Leben', externalUrl: 'https://www.neuesleben.uz/' },
 ];
 
 // Verified Company Licenses & Regulatory Documents
