@@ -52,12 +52,12 @@ export const uz: Dictionary = {
     badge: '04 · XOLDING EKOTIZIMI',
     title: 'INSO Groupning toʻliq ish sikli',
     promoPhotoBadge: 'Promotsiya · HB, INOM, LPS, Neues Leben',
-    servicePhotoBadge: 'Inso Service · Molekula izlash va registratsiya',
+    servicePhotoBadge: 'INSO Service · Molekula izlash va registratsiya',
     gdpPhotoBadge: 'GDP nazorati va Asl Belgisi',
-    serviceTitle: '01 · Inso Service — Molekulalarni izlash va registratsiya',
+    serviceTitle: '01 · INSO Service — Molekulalarni izlash va registratsiya',
     serviceDesc:
       'Jahon bozorida istiqbolli molekulalarni tanlash, CTD standartida hujjatlar tayyorlash, klinik tadqiqotlar, sertifikatlash, OʻzR SSVda davlat roʻyxatidan oʻtkazish va Asl Belgisi markirovkasi.',
-    serviceBtn: 'Inso Service xizmatlari',
+    serviceBtn: 'INSO Service xizmatlari',
     serviceLink: 'Registratsiyani soʻrash',
     promoTitle: '02 · Tibbiy promotsiya — 4 ta brend',
     promoDesc:
@@ -67,7 +67,7 @@ export const uz: Dictionary = {
     logisticsDesc:
       'Toshkentdagi «A» toifali shaxsiy ombor majmuasi, validatsiyalangan +2…+8 °C sovuqlik zanjiri, bojxona rasmiylashtiruvi va dorixona hamda klinikalarga 12–24 soatda yetkazib berish.',
     pdfAction: 'GDP sertifikati (PDF)',
-    metric1Val: 'Inso Service',
+    metric1Val: 'INSO Service',
     metric1Label: 'Molekula izlash va registratsiya',
     metric2Val: '4 brend',
     metric2Label: 'HB · INOM · LPS · Neues Leben',

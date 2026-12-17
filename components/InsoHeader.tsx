@@ -41,7 +41,7 @@ type BrandMenuItem = {
 const BRAND_MENU_ITEMS: BrandMenuItem[] = [
   {
     id: 'service',
-    name: 'Inso Service',
+    name: 'INSO Service',
     href: '/brands/service',
     badge: { ru: 'CTD · GDP', uz: 'CTD · GDP', en: 'CTD · GDP', zh: 'CTD · GDP' },
   },
@@ -54,7 +54,7 @@ const BRAND_MENU_ITEMS: BrandMenuItem[] = [
   },
   {
     id: 'hb',
-    name: 'Inso Healthcare Business',
+    name: 'Healthcare Business',
     href: '/brands/hb',
     badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
   },
@@ -67,7 +67,7 @@ const BRAND_MENU_ITEMS: BrandMenuItem[] = [
   },
   {
     id: 'inom',
-    name: 'Inso Inom',
+    name: 'INSO Inom',
     href: '/brands/inom',
     badge: { ru: 'Скоро', uz: 'Tez kunda', en: 'Soon', zh: '即将上线' },
   },

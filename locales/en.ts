@@ -52,12 +52,12 @@ export const en: Dictionary = {
     badge: '04 · HOLDING ECOSYSTEM',
     title: 'Full-Cycle Operations at INSO Group',
     promoPhotoBadge: 'Promotion · HB, INOM, LPS, Neues Leben',
-    servicePhotoBadge: 'Inso Service · Molecule Scouting & Registration',
+    servicePhotoBadge: 'INSO Service · Molecule Scouting & Registration',
     gdpPhotoBadge: 'GDP & Asl Belgisi Control',
-    serviceTitle: '01 · Inso Service — Molecule Scouting & Registration',
+    serviceTitle: '01 · INSO Service — Molecule Scouting & Registration',
     serviceDesc:
       'Global scouting and selection of active molecules, CTD dossier compilation, clinical studies, certification, Ministry of Health registration in Uzbekistan, and Asl Belgisi serialization.',
-    serviceBtn: 'Inso Service Capabilities',
+    serviceBtn: 'INSO Service Capabilities',
     serviceLink: 'Request Registration',
     promoTitle: '02 · Medical Promotion — 4 Brands',
     promoDesc:
@@ -67,7 +67,7 @@ export const en: Dictionary = {
     logisticsDesc:
       'Proprietary Class-A warehouse complex in Tashkent, validated +2…+8 °C cold chain, customs clearance, and 12–24 h dispatch to pharmacies and hospitals.',
     pdfAction: 'GDP Certificate (PDF)',
-    metric1Val: 'Inso Service',
+    metric1Val: 'INSO Service',
     metric1Label: 'Molecule scouting & registration',
     metric2Val: '4 brands',
     metric2Label: 'HB · INOM · LPS · Neues Leben',

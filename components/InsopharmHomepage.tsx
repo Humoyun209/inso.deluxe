@@ -50,11 +50,11 @@ const HERO_BRAND_ITEMS: {
   displayName: string;
   externalUrl?: string;
 }[] = [
-  { id: 'service', displayName: 'Inso Service' },
+  { id: 'service', displayName: 'INSO Service' },
   { id: 'greenwell', displayName: 'Greenwell', externalUrl: 'https://greenwell.uz/' },
-  { id: 'hb', displayName: 'Inso Healthcare Business' },
+  { id: 'hb', displayName: 'Healthcare Business' },
   { id: 'lps', displayName: 'Life Pharma Systems' },
-  { id: 'inom', displayName: 'Inso Inom' },
+  { id: 'inom', displayName: 'INSO Inom' },
   { id: 'nl', displayName: 'Neues Leben', externalUrl: 'https://www.neuesleben.uz/' },
 ];
 

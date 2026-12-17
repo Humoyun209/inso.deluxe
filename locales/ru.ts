@@ -52,12 +52,12 @@ export const ru: Dictionary = {
     badge: '04 · ЭКОСИСТЕМА ХОЛДИНГА',
     title: 'Полный цикл работы INSO Group',
     promoPhotoBadge: 'Промоция · HB, INOM, LPS, Neues Leben',
-    servicePhotoBadge: 'Inso Service · Поиск молекул и регистрация',
+    servicePhotoBadge: 'INSO Service · Поиск молекул и регистрация',
     gdpPhotoBadge: 'GDP-контроль и Asl Belgisi',
-    serviceTitle: '01 · Inso Service — Поиск молекул и регистрация',
+    serviceTitle: '01 · INSO Service — Поиск молекул и регистрация',
     serviceDesc:
       'Скаутинг и отбор молекул на мировом рынке, подготовка досье по стандарту CTD, клинические исследования, сертификация, регистрация в Минздраве РУз и маркировка Asl Belgisi.',
-    serviceBtn: 'Услуги Inso Service',
+    serviceBtn: 'Услуги INSO Service',
     serviceLink: 'Запросить регистрацию',
     promoTitle: '02 · Медицинская промоция — 4 бренда',
     promoDesc:
@@ -67,7 +67,7 @@ export const ru: Dictionary = {
     logisticsDesc:
       'Собственный складской комплекс класса «А» в Ташкенте, валидированная холодовая цепь +2…+8 °C, таможенная очистка и отгрузка в аптеки и клиники за 12–24 часа.',
     pdfAction: 'Сертификат GDP (PDF)',
-    metric1Val: 'Inso Service',
+    metric1Val: 'INSO Service',
     metric1Label: 'Поиск молекул и регистрация',
     metric2Val: '4 бренда',
     metric2Label: 'HB · INOM · LPS · Neues Leben',

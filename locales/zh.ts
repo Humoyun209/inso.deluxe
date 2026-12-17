@@ -52,12 +52,12 @@ export const zh: Dictionary = {
     badge: '04 · 集团全链路生态',
     title: 'INSO Group 全链条医药运营体系',
     promoPhotoBadge: '学术推广 · HB, INOM, LPS, Neues Leben',
-    servicePhotoBadge: 'Inso Service · 分子遴选与国家注册',
+    servicePhotoBadge: 'INSO Service · 分子遴选与国家注册',
     gdpPhotoBadge: 'GDP质控与 Asl Belgisi 追溯',
-    serviceTitle: '01 · Inso Service — 潜力分子遴选与法规注册',
+    serviceTitle: '01 · INSO Service — 潜力分子遴选与法规注册',
     serviceDesc:
       '面向全球筛选高价值医药分子、按CTD标准编制申报资料、临床研判、质检认证、乌兹别克斯坦卫生部注册准入及Asl Belgisi药品追溯赋码。',
-    serviceBtn: 'Inso Service 专业服务',
+    serviceBtn: 'INSO Service 专业服务',
     serviceLink: '咨询注册准入',
     promoTitle: '02 · 专业医学学术推广 — 4大核心品牌',
     promoDesc:
@@ -67,7 +67,7 @@ export const zh: Dictionary = {
     logisticsDesc:
       '塔什干自建甲级（Class A）现代化医药仓储、+2…+8 °C全链路验证冷链、高效清关及覆盖全国药房与医院的12–24小时标准直供配送。',
     pdfAction: 'GDP资质认证 (PDF)',
-    metric1Val: 'Inso Service',
+    metric1Val: 'INSO Service',
     metric1Label: '潜力分子遴选与注册准入',
     metric2Val: '4大品牌',
     metric2Label: 'HB · INOM · LPS · Neues Leben',
